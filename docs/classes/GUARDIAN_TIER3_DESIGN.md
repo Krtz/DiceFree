@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round18 (2026-11-30). ALL SIX skill rank caps approved totaling150, Guardian Challenge20-rank first-playtest taunt/cooldown progression approved; Intercede's six-second Physical/Magical direct-and-DoT protection and Resolve interactions confirmed; remaining skill coefficients, per-level rank gates, quest and Unity implementation still open.
+**Status:** DESIGN IN PROGRESS through Guardian Round19 (2026-11-30). All six skill rank caps total150; Provoking Strike, Intercede, Challenge and now Bulwark first-playtest core progression approved. Iron Guard/Hold the Line remaining coefficients, per-level rank gates, quest and Unity implementation still open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -660,3 +660,35 @@ Designer offered the following **Guardian Challenge** rank1/rank20 table and ask
 Proceed to **Bulwark rank1..30**: choose Guardian Resolve spend (source TierII currently spends25 per cast), mitigation percentage at first/max rank, duration, cooldown and whether each rank improves the effect, with no silent copy of TierII values. Then **Iron Guard rank1..25** Resolve price/defense/stored-damage shockwave, followed by **Hold the Line rank1..25** flat PDEF/MDEF ally aura coefficients, and exact Guardian Lv1..150 skill rank purchase gates.
 
 **Documentation only: no Unity source, assets, class implementation, builds, tests, branch merges, quests or deployment modified.**
+
+## GUARDIAN-020 — 2026-11-30 Round 19 USER APPROVES 30-RANK GUARDIAN BULWARK FIRST-PLAYTEST VALUES
+
+### Exact user sign-off
+
+Following the designer's proposed table for **Guardian Bulwark** (rank1 Resolve cost25, Physical and Magical damage reduction30%, duration4s, cooldown22s; rank30 Resolve cost25, Physical and Magical damage reduction55%, duration4s, cooldown16s; damage reduction increases and cooldown decreases every purchased rank), user answers **"Sure"**. These endpoints and described progression are therefore **USER-APPROVED FIRST-PLAYTEST targets**, subject to later actual-playtest balancing. They replace older uncertainty about Guardian Bulwark's cost/duration/CD and mitigation coefficients.
+
+| Guardian Bulwark mechanic | Purchased rank 1 | Purchased rank 30 (cap) |
+| --- | ---: | ---: |
+| Resolve cost per activation | **25** | **25** |
+| Incoming PHYSICAL damage reduction | **30%** | **55%** |
+| Incoming MAGICAL damage reduction | **30%** | **55%** |
+| Defensive duration | **4 seconds** | **4 seconds** |
+| Cooldown | **22 seconds** | **16 seconds** |
+
+### Per-rank math and expected behavior
+
+- Bulwark has **exactly 30 purchased ranks** as previously approved Round17, and costs **25 Resolve at EVERY purchased rank**. Resource cost does not decrease with purchases, and activating it is a spender, not a Resolve generator. Enforce adequate current Resolve and existing resource use/activation rules.
+- For purchased skill rank `r=1..30`, first-playtest smooth interpolation: `t=(r-1)/29`; `PhysicalReduction(r)=MagicalReduction(r)=0.30+0.25*t`; `CooldownSeconds(r)=22-6*t`. The rank-linked reduction improves at **EVERY rank** and cooldown gets shorter at **EVERY rank**, with no integer truncation of fractional intermediate rank steps. `DurationSeconds(r)=4`, `ResolveCost(r)=25`, unchanged.
+- The Physical/Magical values are **separate channel-specific reductions, not summed to 60%..110%**. Each qualifying incoming Physical or Magical packet receives the ONE matching channel's Bulwark percentage reduction for that four-second buff window. Example at r30: a 1000 raw Physical packet entering this reduction stage would be reduced 55% to 450 damage **at that stage**, before any further independently applicable defenses or shields according to the existing global pipeline. Do not equate this example with an unconditional final HP loss amount.
+- Preserve the existing source Defender Resolve acquisition logic: eligible hostile received raw incoming damage earns premitigation Resolve despite Bulwark subsequently reducing HP damage; the Bulwark mitigation should not incorrectly reduce the premitigation **raw basis** for resource gain. The normal rolling incoming-hit budget and max100 Resource limit remain in force. This skill itself gives no direct Resolve on activation.
+- Guardian Bulwark evolves the **same grounded nonmagical sword-and-shield dedicated defensive ability** as TierII Defender Bulwark, but the Guardian rank30 endpoints are newly chosen and **must not be silently substituted for the TierII parent values**. Existing Defender TierII Bulwark remains its own implementation, 25 Resolve cost,22s cooldown and4s duration per current source. No TierII gameplay change is authorized by this decision.
+- For overlap with Intercede: guardian personal Intercede flat PDEF/MDEF and Bulwark percent mitigation apply under the shared combat pipeline, without double-processing same packet. Special cases, mitigation stacking order and damage immunity rules should follow global system, not be invented here. The approved **Physical+Magical direct/DoT** damage eligibility for ally-target Intercede remains independent of Bulwark's four-second protection.
+- Do not extrapolate extra physical counterattack damage, reflected damage, taunt, ally-wide buff, cost refund, cooldown reset or animation locking into Guardian Bulwark merely from these numbers. **Bulwark is self-focused damage mitigation**; ally-protection is Intercede and Hold the Line.
+
+### Guardian rank economy and remaining skill balance
+
+All six caps remain locked at `ProvokingStrike30 + Intercede20 + Challenge20 + IronGuard25 + Bulwark30 + HoldTheLine25 = 150`. Challenge at r1->20 5m enemy AoE, forced taunt2->4s, cooldown15->10s and +10 Resolve once on effective cast (Hold the Line gain bonus applies). Guardian Hold the Line r1..25 retains +3.5% earned Resolve per rank, maximum+87.5%, 12m ally Physical+Magical DEF aura whose flat defense amount/rank is still OPEN. Intercede r1..20 retains 20%..60% RAW premitigation ally redirection including Physical and Magical direct and DoT, 10m initial cast, full6s effect regardless of later range, personal flat PDEF/MDEF+100..+500, self-target incoming-gain bonus+20%..+60%, multiplicative self bonus with Hold the Line and no upfront cost; ordinary resource throttling persists. Provoking Strike's damage coefficients and Challenge's exact threat formula OPEN.
+
+**Next design focus NOT yet approved:** Guardian **Iron Guard** rank1..25: fixed2s action-locked defensive stance storing eligible PRE-MITIGATION incoming hostile damage, then PHYSICAL centered shockwave at expiry. Need decide exact Resolve cost, cooldown, physical/magical defensive buff scaling, captured raw-damage-to-shockwave coefficient by rank, maximum storage/shockwave cap (if any), and AoE radius. Later Hold the Line flat PDEF/MDEF aura rank scaling, precise first-unlock/150-level purchase gates and quest/mentor.
+
+**Documentation only: NO Unity combat C#, assets, playtests, builds, branch merges, quests or deployment changed in this round.**
