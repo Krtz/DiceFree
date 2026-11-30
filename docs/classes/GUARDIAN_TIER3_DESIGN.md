@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round17 (2026-11-30). ALL SIX Guardian skill rank caps approved totaling exactly150; Intercede 10m initial cast with six seconds of distance-independent Physical/Magical direct-and-DoT protection, and multiplicative self-Intercede × Hold-the-Line incoming Resolve stacking approved; coefficients, full per-level rank gates, quest and Unity implementation still open.
+**Status:** DESIGN IN PROGRESS through Guardian Round18 (2026-11-30). ALL SIX skill rank caps approved totaling150, Guardian Challenge20-rank first-playtest taunt/cooldown progression approved; Intercede's six-second Physical/Magical direct-and-DoT protection and Resolve interactions confirmed; remaining skill coefficients, per-level rank gates, quest and Unity implementation still open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -632,3 +632,31 @@ With self-cast **Intercede rank20 (+60% damage-taken-only Resolve income)** conc
 Now that all six caps add to150, focus on first-playtest numeric design of **Challenge rank1->20** (AoE enemy taunt duration, cooldown/radius, real threat and whether +10 generator flat or rank-scaled), then price/scope **Bulwark rank1->30** and **Iron Guard rank1->25**, and define Hold the Line's flat ally PDEF/MDEF per rank. Finally draft/audit the exact Guardian Lv1..150 rank unlock and skill-point gate schedule. All numbers remain DRAFT until separately agreed.
 
 **DOCUMENTATION ONLY. No Unity gameplay code, class assets/scenes, playtests/builds, branches merges, quests or deployment modified in this approval round.**
+
+## GUARDIAN-019 — 2026-11-30 Round 18 USER APPROVES 20-RANK CHALLENGE FIRST-PLAYTEST PROGRESSION
+
+### Exact user signoff
+
+Designer offered the following **Guardian Challenge** rank1/rank20 table and asked "**Would you approve these values as our first-playtest Challenge progression?**" The user replied **"Yes"**. Therefore the following numeric endpoints and their stated per-rank improvements are now USER-APPROVED FIRST-PLAYTEST values, adjustable later only after discussion/playtesting. This replaces historical statements that Guardian Challenge cooldown/duration/radius were all open.
+
+| Guardian Challenge mechanic | Purchased rank 1 | Purchased rank 20 (cap) |
+| --- | ---: | ---: |
+| **AoE enemy-taunt radius** | **5 meters** | **5 meters** |
+| **Forced-target taunt duration** on an eligible susceptible enemy | **2.0 seconds** | **4.0 seconds** |
+| **Cooldown** | **15 seconds** | **10 seconds** |
+| **Resolve generated** when >=1 enemy genuinely affected | **+10 once** | **+10 once** |
+| Genuine ordinary threat | **Substantial, including against enemies immune to forced targeting** | **Substantial, including against enemies immune to forced targeting** |
+
+- **All 20 Challenge ranks are already allocated in the Guardian 150-point rank cap** approved Round17: ProvokingStrike30, Intercede20, Challenge20, IronGuard25, Bulwark30, HoldTheLine25.
+- **Duration improves at EACH purchased rank; cooldown decreases at EACH purchased rank**, with suggested simple linear first-playtest interpolation preserving the approved endpoints: `t=(r-1)/19`, `TauntDuration(r)=2+2*t` seconds, `Cooldown(r)=15-5*t` seconds, for purchased Challenge rank `r=1..20`. Keep fractional seconds internally; don't prematurely round cooldown or duration so several rank buys do nothing. These formulas are faithful implementation directions for the user-approved smooth progression; exact display precision is a later presentation decision.
+- **Taunt area remains a 5m enemy-radius at ALL Challenge ranks**, measured around Guardian, independent of the **12m Guardian Hold the Line PDEF/MDEF ally aura**, **10m Intercede ally-target cast reach** and **5m existing TierII Defender Challenge enemy taunt**. Increasing the Guardian support aura did not increase the taunt radius. Do NOT accidentally reuse the support-aura constant when implementing Challenge.
+- **Resolve gain is a FLAT +10 PER EFFECTIVE CAST, not rank-scaling and not +10 per enemy**: one or more genuinely affected enemy targets is required. Empty/ineffective casts do NOT grant free Resolve. The already approved Guardian Hold the Line **+3.5% resource generation per purchased HoldTheLine rank** amplifies tagged successful Challenge +10 (up to factor1.875 at Hold rank25); **self-cast Intercede incoming-hit bonus does NOT amplify skill-generated Challenge Resolve**. Never award Resolve once per enemy hit.
+- Challenge is a genuine **AoE enemy-focused forced-target taunt PLUS substantial ordinary threat**, including real threat against foes **immune to forced targeting**. For immune bosses, do not claim forced-target duration applies; immunity still suppresses forced taunt while appropriate ordinary threat can be applied. **Actual threat coefficient, target-selection logic, precise boss immunity success classification for the +10 resource condition, threat-per-rank curve, any enemy-CC edge cases, and whether Resolve is granted if ONLY ordinary threat succeeds on an immune enemy remain OPEN** pending explicit design or threat implementation audit. The user approved "substantial ordinary threat", not a fixed raw threat numerical value. Existing TierII `TryChallenge` success behavior remains reference, not a secretly changed boss rule.
+- **No new damage, Resolve spend, sprint/dash, extra spell effect or expanded AoE radius** was approved. Keep Guardian's stationary classic knight combat identity and all earlier ally protection mechanics.
+- No changes to other established rules: Intercede 20 ranks, six-second duration/20-second CD, zero activation cost, 10m initial cast then distance-independent ally protection, Physical+Magical direct/DoT raw pre-mitigation split 20%..60%, Guardian personal flat +100..+500 PDEF/MDEF, self-cast incoming-hit bonus+20%..+60%, and multiplicative factor with Hold the Line on eligible incoming damage only. Defender TierII existing skills unchanged except separately approved 12m aura+Shield Sweep support-radius pending code implementation.
+
+### Next Guardian numeric design questions (NOT approved in this round)
+
+Proceed to **Bulwark rank1..30**: choose Guardian Resolve spend (source TierII currently spends25 per cast), mitigation percentage at first/max rank, duration, cooldown and whether each rank improves the effect, with no silent copy of TierII values. Then **Iron Guard rank1..25** Resolve price/defense/stored-damage shockwave, followed by **Hold the Line rank1..25** flat PDEF/MDEF ally aura coefficients, and exact Guardian Lv1..150 skill rank purchase gates.
+
+**Documentation only: no Unity source, assets, class implementation, builds, tests, branch merges, quests or deployment modified.**
