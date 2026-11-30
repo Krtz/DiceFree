@@ -372,3 +372,29 @@ This is the **latest authoritative decision** and explicitly settles the previou
 Review `Hold the Line` Guardian passive Resolve amplification (retain source-inspired scaling, replace with personal PDEF/MDEF only, or tune smaller), how its bonus stacks with self-cast Intercede on incoming-hit Resolve, plus Intercede rank cap, exact PDEF/MDEF buff at rank1/max, and redirect packet/mitigation order. **Do NOT assign new values without user approval.**
 
 Documentation only; no gameplay/Unity changes, build, testing, branch merge or deployment.
+
+## GUARDIAN-011 — 2026-11-30 Round 10 USER APPROVES RETAINING DEFENDER HOLD THE LINE RESOLVE-GENERATION SCALING, PLAYTEST FIRST
+
+### Exact user decision and what it overrides
+
+Asked whether Guardian Hold the Line should retain a passive Resolve-generation bonus from the implemented TierII Defender, versus focus entirely on Physical/Magical Defense, and whether to cap that bonus around +25%, user replies **"Retain it, it's fine! And if it's not we fix it later"**.
+
+**USER APPROVES RETAINING THE EXISTING DEFENDER HOLD THE LINE RESOLVE GENERATION MODIFIER AT +3.5% PER PURCHASED HOLD THE LINE SKILL RANK** for the separate TierIII Guardian evolution, with first-playtest tuning allowed later. This expressly **rejects automatically reducing/capping it to the designer's proposed +25% maximum now**. Do not silently clamp to +25%, substitute a constant +3.5% total, or remove this income multiplier when changing Guardian's aura to PDEF/MDEF.
+
+### Guardian Hold the Line approved behavior
+
+- **Resolve-gain factor from Hold the Line at purchased rank rH:** `HoldTheLineResolveFactor(rH) = 1 + 0.035*rH` (where rH = Guardian's purchased Hold the Line rank). Rank0 has no passive factor. Applies to eligible Resolve gains in the same scope as the *implemented TierII* `DefenderSkillCaster.ResolveGainFactor`: both **qualified incoming PRE-MITIGATION hostile damage** generation (including legitimate redirected damage while ally-targeted Intercede is active) and **skill-tagged Resolve generation** such as successful Provoking Strike and effective Challenge. A shield-absorbed valid enemy impact still counts per existing hit rules. The multiplier acts on generation, **not** max Resolve100, spending costs, cooldowns or outgoing skill damage.
+- Guardian version of **Hold the Line's party aura grants Physical Defense AND Magical Defense**, not original TierII Defender's elemental resistance aura, as separately approved Round3. The normal parent TII Defender implementation/elemental-resistance aura remain unchanged.
+- **No final Guardian Hold the Line skill rank cap yet.** The scaling is per purchased rank, regardless of cap when selected. As **illustrations, not rank-cap approvals**, r1 -> +3.5%, r5 -> +17.5%, r10 -> +35%, r15 -> +52.5%, r20 -> +70%. Do not impose TII Defender cap10 automatically; Guardian has **150 total rank purchases**, Provoking Strike cap30, remaining five caps sum120 still unallocated.
+- Preserve the **existing incoming-hit rolling gain budget** concept (TierII max12 budget restored12/s, resource overall0..100), no per-hit/DoT exploit. Preserve source amplification of **explicit skill gains** independently of incoming-hit throttle, not multiply the timer itself. Exact Guardian reuse of source numeric budget and status ordering still requires final Guardian combat balance/implementation review.
+- **Intercede ally cast:** 0 activation Resolve, redirect actual eligible hostile damage (20% rank1 to60% at max Intercede rank, 6s duration/20s CD) to Guardian, and **that incoming damage earns Resolve** and qualifies for Hold the Line's generator multiplier, subject to normal budget/caps. No double credit.
+- **Intercede SELF cast:** 0 activation Resolve, no self-to-self redirection, Guardian self-defense buff plus **extra incoming-hit Resolve-generation modifier +20% at Intercede rank1 to +60% at cap**, matching its damage-redirect percentage at the same rank for 6s. Both the Hold the Line factor and self-cast Intercede modifier are USER APPROVED, but their exact stacking/combination (multiplicative `(1+.035*rH)*(1+pI)` versus additive `1+.035*rH+pI`) is **NOT YET explicitly selected**, so do not claim one was voted upon. Neither choice should bypass the established rolling incoming-hit budget or resource cap. The Intercede self-mode modifier applies only to actual incoming damage, **not** Provoking Strike or Challenge tagged gains.
+- **Challenge retains +10 Resolve ONCE on a truly affected hostile target** (source TII behavior; not +10 per enemy), and Provoking Strike retains user-approved +5..+10 on hit across30 ranks, before Hold the Line amplification. TierIII costs/ranks/cooldowns for other skills still require design. Passive does not grant Resolve when nothing eligible happens.
+
+### Playtest stance and next design items
+
+User explicitly prefers **retaining the known +3.5%/rank bonus now and rebalancing later only if empirical playtesting warrants it**, rather than spending another design round nerfing it preemptively. Keep the bonus visibly tunable through skill rank.
+
+Continue with **INTERCEDE rank cap** and **Guardian's flat PDEF/MDEF buff at first and final rank** (self-target and ally-target behavior already approved), **range/damage transfer order**, and eventually finalize **Hold the Line / self-Intercede stacking order** and per-Guardian source burst-budget treatment. Do not silently approve any numbers not submitted.
+
+**Documentation only: no Unity C#, skill assets, builds/tests, quests, class stats, merges or deployments.**
