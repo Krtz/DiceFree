@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round16 (2026-11-30). Six selected skill concepts, Intercede 10m initial cast with six seconds of distance-independent Physical/Magical direct-and-DoT protection, and multiplicative self-Intercede × Hold-the-Line incoming Resolve stacking approved; remaining skill caps, quest and Unity implementation open.
+**Status:** DESIGN IN PROGRESS through Guardian Round17 (2026-11-30). ALL SIX Guardian skill rank caps approved totaling exactly150; Intercede 10m initial cast with six seconds of distance-independent Physical/Magical direct-and-DoT protection, and multiplicative self-Intercede × Hold-the-Line incoming Resolve stacking approved; coefficients, full per-level rank gates, quest and Unity implementation still open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -591,3 +591,44 @@ Let `h` = Guardian's PURCHASED Hold the Line rank (its maximum rank still OPEN),
 Now that Intercede's income stacking, packet type, raw split and distance persistence are locked, proceed to distribute **remaining100 skill ranks** among **Challenge, Iron Guard, Bulwark, Hold the Line** and determine corresponding defensive coefficients and Resolve expenditures. Alternatively finalize initial cast line-of-sight and global out-of-range behavior. Avoid inventing costs, caps or formulas before user review.
 
 **DESIGN DOCUMENTATION ONLY. No Unity gameplay code, class assets, scenes, tests, builds, quest content, branch merge, or deployment modified.**
+
+## GUARDIAN-018 — 2026-11-30 Round 17 USER APPROVES ALL SIX GUARDIAN SKILL RANK CAPS, EXACTLY 150 TOTAL
+
+### Explicit user acceptance
+
+The previous Guardian design round proposed the following full 150-rank first-playtest budget and asked **"Would you approve this 150-rank distribution as our first-playtest setup?"** The user replies **"Sure"**. Therefore the following **ALL-SIX SKILL RANK CAPS ARE NOW USER APPROVED FOR FIRST PLAYTEST**, superseding every earlier statement claiming the four remaining caps or 100-rank distribution are OPEN:
+
+| Guardian TierIII skill | Maximum purchased skill rank | Approval |
+| --- | ---: | --- |
+| **Provoking Strike** | **30** | Previously approved in GUARDIAN-008, unchanged |
+| **Intercede** | **20** | Previously approved in GUARDIAN-012, unchanged |
+| **Challenge** | **20** | **NEWLY approved in Round17** |
+| **Iron Guard** | **25** | **NEWLY approved in Round17** |
+| **Bulwark** | **30** | **NEWLY approved in Round17** |
+| **Hold the Line** | **25** | **NEWLY approved in Round17** |
+| **TOTAL** | **150** | **ALL RANKS ALLOCATED, 0 UNASSIGNED** |
+
+Arithmetic validation: `30+20+20+25+30+25=150`. TierIII Guardian remains a **separate Level1-to150 class manifestation** unlocked from eligible TierII Defender Lv60+, with **one skill-rank point earned at each Guardian class level1..150**, exactly150 purchases total across the approved roster. These caps set the maximum investable ranks in each of the six abilities; the actual one-per-level purchase gate eligibility lists, first unlock levels, rank prerequisites, UI rank distribution layout and whether any skill starts at free rank1 are **NOT signed off in this answer**. Preserve standard one earned point per class level and do not invent extra ranks or cross-class prerequisites.
+
+### User-approved high-rank Hold the Line implication
+
+Guardian Hold the Line **retains +3.5 percentage points Resolve GENERATION per purchased Hold the Line skill rank** with no designer-imposed +25% cap, and user had explicitly said to test and rebalance later if needed. With this Round17 newly approved **Hold the Line cap25**, its **MAX-rank generation factor is `1+0.035*25=1.875×`, equivalent to +87.5% Resolve generation**, covering valid incoming hostile premitigation damage and skill-tagged Provoking Strike / Challenge gains under their existing qualification and burst rules. This numeric maximum follows mathematically from two previously approved values and is an expected first-playtest outcome, **NOT** a fresh new global Resolve formula or cap override. Guardian Hold the Line's 12m ally aura still grants **both PDEF and MDEF** rather than parent's elemental resistances. The flat PDEF/MDEF magnitude PER Hold the Line rank has NOT been determined yet.
+
+With self-cast **Intercede rank20 (+60% damage-taken-only Resolve income)** concurrently active and **Hold the Line rank25**, their approved multiplicative combination is `(1+0.035*25)*(1+0.60) = 1.875*1.6 = 3.00×` eligible incoming-hit Resolve **before the ordinary rolling incoming budget and resource cap100**. This 3× value is a calculated high-rank peak, **not** unrestricted actual regeneration; no source packet duplication, no additional passive per-second regen and no extra resources if the incoming-event budget is exhausted. Ally-target Intercede does not receive the self-mode multiplier, only normal incoming Resolve credit on transferred raw damage and Hold the Line boost. Do not silently nerf to a smaller cap or bypass anti-DoT spam just because 3× looks high: user wants actual playtest first.
+
+### All other previously approved mechanics stay intact
+
+- Provoking Strike Physical direct single-target sword attack with on-successful-hit Resolve **5 at rank1 to10 at rank30**, cooldown **15s to8s** with every purchased rank lowering cooldown, and eligible target forced taunt **1.5s to4s**. Exact Physical sword damage coeffs and ordinary threat numbers remain OPEN.
+- Intercede rank20: 20%..60% ally-target **Physical/Magical direct or DoT hostile RAW pre-mitigation damage redirection**, 10m initial cast range, effect persists6s regardless of later ally distance, 20s CD, +100..+500 FLAT Guardian PDEF and MDEF in both modes, self-target +20%..+60% incoming-damage-only Resolve bonus, no upfront Resolve or on-cast grant. Multiplicative self-Intercede × Hold-the-Line incoming gain approved Round16. Pure damage and ancillary on-hit/proc/reflect specifics still unresolved.
+- Guardian Challenge retained true AoE taunt / ordinary threat and **+10 Resolve once when at least one enemy genuinely affected**, with Hold the Line generator factor; its new cap20 does **not** automatically approve a 20-rank Resolve gain increase, taunt radius/CD/threat or duration.
+- Iron Guard retains user-selected 2s high-defense action-locked stance storing incoming PRE-MITIGATION raw hostile damage followed by PHYSICAL centered AoE shockwave; at new cap25, **exact damage storage/release coefficient, cap, personal defenses, Resolve price and cooldown are still OPEN**. Do not copy TierII fixed per-rank defense progression as TierIII balance without review.
+- Bulwark remains Resolve-spending mitigation and now cap30, with **TierIII cost, reduction scaling, duration, cooldown OPEN**.
+- Hold the Line now cap25 with Resolve bonus+3.5% per rank and 12m PDEF+MDEF ally aura; **exact ally flat defense coefficient per rank, recipient/overlap details OPEN**.
+- Other defense mitigation, the original 0..100 Resolve maximum with no ambient regen and OOC decay, single-resource-generation-event rules and anti-spam budget are unchanged; numeric Guardian implementation tuning remains for later review.
+- **No extra seventh skill, no new resource, no new active magical shield ability or inherited Guardian Shield Bash/Shield Sweep**.
+
+### Next design round proposals, not approved by this "Sure"
+
+Now that all six caps add to150, focus on first-playtest numeric design of **Challenge rank1->20** (AoE enemy taunt duration, cooldown/radius, real threat and whether +10 generator flat or rank-scaled), then price/scope **Bulwark rank1->30** and **Iron Guard rank1->25**, and define Hold the Line's flat ally PDEF/MDEF per rank. Finally draft/audit the exact Guardian Lv1..150 rank unlock and skill-point gate schedule. All numbers remain DRAFT until separately agreed.
+
+**DOCUMENTATION ONLY. No Unity gameplay code, class assets/scenes, playtests/builds, branches merges, quests or deployment modified in this approval round.**
