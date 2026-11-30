@@ -439,3 +439,37 @@ User responds **"Looks good for now, untill it's playtested"** to the explicit p
 4. Allocate the remaining100 purchased skill ranks and balance **Challenge, Iron Guard, Bulwark, Hold the Line**, followed by direct Physical damage coefficients and exact class-level skill-gate schedule.
 
 **Documentation/design only: NO Unity code, class implementation, assets, test runs, merges or deployment.**
+
+## GUARDIAN-013 — 2026-11-30 Round 12 USER APPROVES INTERCEDE PRE-MITIGATION RAW DAMAGE SPLIT
+
+### Precise user decision, following Round11
+
+Asked whether Guardian Intercede should split damage **before or after the ally's mitigation**, with explicit example "against a 1,000-damage attack at 60% Intercede: 600 raw damage is redirected to Guardian, then reduced by Guardian's own defenses; 400 raw remains on ally, reduced by ally's own defenses; Guardian earns Resolve from redirected incoming hit, subject to normal limits", user responds: **"Sounds good with Pre-mitigation split"**. **PRE-MITIGATION SPLIT IS NOW USER-APPROVED.** Do not recast Intercede as moving the ally's already-mitigated HP damage or copy the final damage from the ally to Guardian.
+
+### Canonical ally-target Intercede damage transfer
+
+Let a single valid incoming hostile **raw damage packet** with magnitude `D >= 0` target a protected nearby ally while ally-target Intercede is in its active 6-second window. Let `p(r)=0.20+0.40*(r-1)/19` be the already accepted first-playtest ally-target redirect fraction with Intercede purchased rank `r=1..20`. Once the incoming attack has resolved its own eligibility/accuracy, **but BEFORE target Physical or Magical Defense, elemental resistance, damage reduction and barrier/shield HP absorption**, partition the packet's raw magnitude:
+
+- **Ally raw share = `(1-p(r))*D`**, resolved for final damage through **ALLY's own** Physical/Magical Defense as determined by source packet channel, elemental resistance, own mitigation modifiers and barriers, as appropriate.
+- **Guardian raw share = `p(r)*D`**, resolved for final damage through **GUARDIAN's own** matching-channel Physical/Magical Defense, elemental resistance, mitigation modifiers and barrier absorption. During Intercede, Guardian also holds the ability's independently approved **+100..+500 FLAT PDEF and MDEF personal buff** in either cast mode, so that buff can mitigate the Guardian's redirected raw share. The Guardian's armor, NOT the ally's armor, determines mitigation of redirected raw share.
+- **Example rank20:** hostile raw1,000 with p=.60 => **600 raw to Guardian, 400 raw to ally** before EACH resolves personal mitigation. The result is **NOT necessarily600 lost Guardian HP /400 lost ally HP** since defenses, resistance and shields alter the actual HP losses separately. The split preserves raw allocation `600+400=1,000` without creating or destroying source raw damage, but post-defense combined HP damage may differ from unsplit damage; that is intentional.
+- Carry over the incoming hostile packet's original **damage channel, elemental tag, source attribution and applicable action context** to both branches where compatible with the game's shared packet system. This is a **single original successful hostile attack** with split consequences, not two new attack rolls or two independent new critical hit rolls. Do not have the Guardian share inherit an ally's mitigated outcome or accidentally run its mitigation twice.
+- **Resource credit:** Guardian's genuine redirected eligible incoming raw share qualifies for **the normal incoming-damage Resolve gain ONCE** as already explicitly user approved Round9. Resolve is calculated from the Guardian share before Guardian's mitigation/shields and under the same burst/time budget, Hold the Line passive +3.5%/rank gain multiplier and total Resolve cap100. Do not award extra Resolve for processing the ally share, original full packet, Guardian shield absorption or final HP loss. No Resolve is earned simply by casting Intercede or if no eligible hostile damage arrives. A fully shield-absorbed eligible Guardian share still qualifies as a connected incoming hit.
+- **Self-cast unchanged:** Intercede on self redirects NOTHING, applies personal flat Physical/Magical DEF buff (+100..+500 across20 ranks), plus temporary increased incoming-damage Resolve gain +20%..+60% linked to Intercede rank; activation still costs0 and grants0. The buff lasts6s with20s cooldown in either mode.
+- This pre-mitigation split follows the **user-approved high-level design**. Precise low-level ordering relative to e.g. critical action resolution, offensive penetration snapshots, damage-over-time tick ownership, hit-reactive statuses, defensive blocks/reflects, ally death, simultaneous overlapping transfers, or barriers with custom resource ratios must be reconciled with engine combat pipeline **WITHOUT silently adding double hits, double crits, recursively re-intercepted packets or double proc/Resolve events**. Special-case shield handling and whether all Physical/Magical/elemental/DoT packet kinds are eligible remain **OPEN** until specifically designed/tested. Intercede targeting radius/LoS and whether target must stay in range for the duration are also OPEN. Do not claim these are decided by "pre-mitigation" alone.
+
+### Existing approved first-playtest Intercede values are unchanged
+
+- **20 ranks**; p20% at rank1 to60% at rank20; linked self-cast Resolve bonus same percentage; Guardian personal flat PDEF+100->+500 and MDEF+100->+500; duration6s, CD20s; zero activation Resolve cost and direct grant.
+- Guardian Hold the Line +3.5% per rank Resolve-generation modifier is retained without preemptive +25% cap, Challenge remains +10 Resolve once per truly effective AoE taunt, Provoking Strike30 ranks +5->+10 Resolve on landed Physical sword hit (including shield absorption).
+- Guardian TierIII total150 rank purchases, **50 allocated** (ProvokingStrike30 + Intercede20); remaining **100 ranks** unallocated over Challenge, Iron Guard, Bulwark and Hold the Line.
+- Exact additive/multiplicative stacking between Hold the Line and self-cast Intercede's incoming-hit Resolve-generation bonuses remains OPEN, as do the exact Guardian spender costs and rank caps.
+
+### Next design round suggestions (NOT USER-APPROVED)
+
+1. Decide **Intercede ally range** (e.g. same5m as Defender aura versus an independent8m reach), whether it requires line of sight, and whether out-of-range movement occurs under global settings or cast simply fails.
+2. Decide whether protection **snapshots eligible target for full6s when cast** or only continues while Guardian/ally remain in range; ensure predictable combat feel.
+3. Choose how **Hold the Line bonus and self-cast Intercede Resolve-gain increase stack**: multiplicative or additive, always respecting incoming 12-point rolling budget and total resource cap.
+4. Proceed to remaining100 skill ranks across Challenge, Bulwark, Iron Guard, Hold the Line and damage/defensive numeric tuning.
+
+**DOCUMENTATION ONLY. No Unity code, asset, class implementation, builds, tests, quest changes, merge or deployment.**
