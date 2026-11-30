@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round20 (2026-11-30). All six skill rank caps total150; Provoking Strike, Intercede, Challenge and Bulwark first-playtest core progression approved. Iron Guard cooldown60s at rank1 minus1s per rank to36s at rank25 now locked; Iron Guard remaining coefficients, Hold the Line aura coefficients, per-level rank gates, quest and Unity implementation still open.
+**Status:** DESIGN IN PROGRESS through Guardian Round21 (2026-11-30). All six skill rank caps total150; Provoking Strike, Intercede, Challenge, Bulwark AND Iron Guard core first-playtest numeric progression now approved. Hold the Line ally aura DEF coefficients, class skill damage/threat coefficients, level gates, quest and Unity implementation still open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -725,3 +725,43 @@ Rank 25 = 36 sec
 Review the remaining **Iron Guard** first-test proposals now against the newly approved **60s->36s** cooldown. Suggested discussion table, NOT locked: Resolve cost20 flat, +500 PDEF/MDEF at rank1 to+5000 at rank25, fixed2s duration, stores100% of eligible raw incoming packets during stance, Physical 5m AoE shockwave release25%->100% of stored raw damage. Determine whether these values and an unlimited vs limited stored damage cap are acceptable, including damage source/mitigation/proc safeguards, before treating them as finalized. Then decide HoldTheLine25 flat PDEF/MDEF party aura numerical progression and exact skill rank level-gate timetable.
 
 **DOCUMENTATION ONLY. No Unity gameplay code, assets, builds, tests, branch merges, quests or deployment modified.**
+
+## GUARDIAN-022 — 2026-11-30 Round 21 USER APPROVES REMAINING GUARDIAN IRON GUARD FIRST-PLAYTEST NUMBERS
+
+### Latest explicit user approval
+
+Immediately after Guardian Round20 locked Iron Guard's cooldown at **60 seconds at purchased rank1, minus exactly1 second per purchased rank, reaching36 seconds at rank25**, user was presented the full remaining Iron Guard numerical table (**Resolve cost20, flat PDEF+500->+5000, flat MDEF+500->+5000, fixed2-second stance, 25%->100% of stored raw damage as Physical AoE shockwave, 5m radius**, plus explicit **store100% of eligible raw incoming damage**), and was asked whether those remaining values were acceptable. User responds **"Sounds good for now"**. This explicitly accepts the full presented numerical package as **USER-APPROVED FIRST-PLAYTEST VALUES**, tune after real gameplay; no longer treat them as pending proposals. Does not approve a final stored-damage cap, a more complex multiplier, or any unrelated engine mechanics.
+
+### Approved Guardian Iron Guard (25 purchased skill ranks)
+
+| Mechanic | Purchased rank1 | Purchased rank25 (cap) |
+| --- | ---: | ---: |
+| Resolve cost per activation | **20** | **20** |
+| Flat Guardian Physical Defense bonus for the stance | **+500 PDEF** | **+5,000 PDEF** |
+| Flat Guardian Magical Defense bonus for the stance | **+500 MDEF** | **+5,000 MDEF** |
+| Action-locked defensive stance duration | **2 seconds** | **2 seconds** |
+| Raw hostile incoming damage tracked/stored during stance | **100% of eligible PRE-MITIGATION raw damage** | **100% of eligible PRE-MITIGATION raw damage** |
+| Released shockwave coefficient | **25% of stored raw damage** | **100% of stored raw damage** |
+| PHYSICAL AoE shockwave radius centered on Guardian | **5 meters** | **5 meters** |
+| Cooldown | **60 seconds** | **36 seconds** |
+
+**Rank-by-rank first-playtest interpolation**, with `r=1..25` and `t=(r-1)/24`:
+- `IronGuardCooldownSeconds(r)=60-(r-1)=61-r` (EXACTLY **-1 second** per skill rank; r1=60, r25=36, as user specifically chose in Round20). Do NOT resurrect rejected22s->16s proposal.
+- `IronGuardFlatPhysicalDefense(r)=IronGuardFlatMagicalDefense(r)=500+4500*t`. The increases are flat Defense STAT POINTS, NOT percentage damage reduction or shield HP. Each additional rank adds187.5 flat Defense before any UI rounding; don't prematurely quantize into no-op purchases.
+- `IronGuardShockwaveFraction(r)=0.25+0.75*t`. The shockwave coefficient improves by **0.03125** (3.125 percentage points) per extra purchased rank; r25 reaches1.0x of stored total. Damage released on EACH qualifying hostile hit by the AoE is **storedRawTotal*IronGuardShockwaveFraction(r)**, dealt as **PHYSICAL damage** and then processed against EACH enemy's own applicable defenses. This is not a magical reflect, ally retaliation aura, or direct true damage.
+- `Duration=2s`, `ResolveCost=20`, `ShockwaveRadius=5m` and `StoredEligibleRawFraction=1.0` at EVERY purchased rank (these fixed values are intentional, not rank-scaling). A successful activation requires20 Resolve under normal resource-spend checks. The stance restrains Guardian voluntary actions for its two seconds, while its defensive bonuses apply over that window.
+- **Damage storage semantics:** store the raw eligible incoming hostile damage **pre-mitigation**, before own PDEF/MDEF/Bulwark, Intercede interactions, elemental resistance and barriers/shield absorption as appropriate to the final single-event combat pipeline. Tracking100% of the raw *does NOT itself absorb/prevent 100%* of the incoming damage; Guardian still takes appropriately mitigated damage during the stance. The +PDEF/+MDEF bonuses protect Guardian. Do not double-count the same attack or DoT tick in stored total.
+- At stance completion, if any valid stored damage exists, release one **centered 5m Physical AoE shockwave** with total raw damage coefficient applied **per enemy** in range (normal AoE multi-target, not a damage pool divided among victims). Do NOT mistakenly use Guardian's own Defense to reduce enemy damage; victim defenses apply. If stored raw damage is zero, the shockwave has **zero stored-damage-based damage**; no designer-added flat base damage was approved.
+- **Example, not a separate approval:** Guardian r25 stores1000 raw incoming damage during its2s stance and retaliates with a centered5m Physical AoE, **1000 raw Physical shockwave damage PER enemy** before each target's mitigation. At r1 same stored amount yields250 raw Physical PER enemy. The stance's own defenses mitigate incoming HP damage but do not lower the raw1000 stored reference.
+- **No numerical cap on stored damage has been SELECTED by the user.** Do not quietly impose an arbitrary cap, but also do not state user explicitly signed off "unlimited" storage as a permanent balance promise; record cap as TBD for playtests / boss spike safeguards. Similarly whether every DoT tick qualifies for Iron Guard storage, reflected damage recursion, what happens on lethal hit/CC interrupt, and the precise packet ordering for ally-target Intercede plus stance remain ENGINE EDGE CASES for later review. The approved single-event/no-exploit resource and mitigation rules still apply. The stance does not create free Resolve beyond legitimate incoming-hostile-hit gains; **20 Resolve is SPENT upfront**.
+- **Different parent class:** TierII Defender Iron Guard remains original 2s +500 PDEF/MDEF per TierII skill rank and its existing cooldown/cost; its ability DOES NOT acquire Guardian's storage/shockwave or 60-to36s cooldown. No original Defender Unity mechanics changed by this DESIGN-ONLY approval.
+
+### Guardian overview and remaining work
+
+Guardian **six skill rank caps total150**: ProvokingStrike30, Intercede20, Challenge20, IronGuard25, Bulwark30, HoldTheLine25. This round completes the main numeric first-pass Iron Guard role alongside previously approved Provoking Strike, Intercede, Challenge and Bulwark. The remaining major unselected skill scaling is **Hold the Line's 12m ally PDEF+MDEF AURA flat/rank formula**. Its self Resolve-generation multiplier is already approved +3.5% per purchased rank, cap25 =>+87.5% at full rank, and self Intercede incoming gain multiplies with it. Other open details include Provoking Strike physical damage coefficient, exact Challenge ordinary threat, Guardian Lv1..150 skill-rank purchase gates, class attributes, advancement quest/mentor, unique damage packet edge cases, and implementation.
+
+### Next design proposal, NOT YET APPROVED
+
+Agree Guardian Hold the Line's **25-rank flat Physical+Magical Defense bonus to nearby allies in12m aura** (including whether Guardian counts as beneficiary, overlap/stacking and how strong the rank25 aura should become). Keep it flat DEF, distinct from Defender TierII elemental-resistance aura. Only after user signoff on these amounts should a full-rank class balance pass be considered.
+
+**DOCUMENTATION ONLY. No Unity C# gameplay, assets, scenes, unit tests, playtest/builds, branches merges, quests or deployment modified.**
