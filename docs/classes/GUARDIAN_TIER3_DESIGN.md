@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round15 (2026-11-30). Six selected skill concepts, Intercede 10m initial cast, six seconds of distance-independent protection and Physical+Magical DIRECT and DoT tick redirection confirmed; further class skill progression, quest and Unity implementation remain open.
+**Status:** DESIGN IN PROGRESS through Guardian Round16 (2026-11-30). Six selected skill concepts, Intercede 10m initial cast with six seconds of distance-independent Physical/Magical direct-and-DoT protection, and multiplicative self-Intercede × Hold-the-Line incoming Resolve stacking approved; remaining skill caps, quest and Unity implementation open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -558,3 +558,36 @@ Still unresolved: initial-cast line of sight and out-of-range movement rules; Ph
 4. **Guardian remaining skill caps** across Challenge, Bulwark, Iron Guard, Hold the Line totaling100 ranks; offensive coefficients and progression level gates.
 
 **Documentation only: do not modify Unity code, class assets, scenes, tests, builds or merge branches.**
+
+## GUARDIAN-017 — 2026-11-30 Round 16 USER APPROVES MULTIPLICATIVE HOLD THE LINE × SELF-CAST INTERCEDE INCOMING RESOLVE GAIN
+
+### Exact user directive
+
+**"DiceFree Guardian Tier III Round 16: Hold the Line and self-cast Intercede incoming-damage Resolve generation bonuses stack multiplicatively. Continue Guardian design and update, commit and push all three GitHub design documents."**
+
+**AUTHORITATIVE DECISION: MULTIPLICATIVE STACKING.** Reject the alternative additive combination for these two bonuses. Applies ONLY to the single qualifying hostile **incoming-damage Resolve-generation event** on Guardian while **SELF-TARGETED** Intercede is active. The underlying effect remains limited by the existing rolling incoming-hit anti-spam budget, maximum100 Resolve, and all genuine-hostile-hit eligibility rules.
+
+### Confirmed stacking math
+
+Let `h` = Guardian's PURCHASED Hold the Line rank (its maximum rank still OPEN), `i` = purchased Intercede rank1..20, and `p(i)=0.20+0.40*(i-1)/19` (the same fraction used for ally-mode pre-mitigation redirection). While **SELF-CAST Intercede** is active for6 seconds, define:
+
+- `HoldMultiplier(h)=1+0.035*h` (the UNNERFED already approved +3.5% Resolve generation per purchased Hold the Line rank).
+- `SelfIntercedeMultiplier(i)=1+p(i)`, from **1.20 at Intercede rank1** to **1.60 at Intercede rank20**.
+- **`IncomingResolveMultiplier(h,i) = HoldMultiplier(h) * SelfIntercedeMultiplier(i)`.** This is **multiplicative**, not `1+0.035*h+p(i)`.
+- Thus a **rank10 Hold the Line** and **rank20 self-cast Intercede** yield `1.35 * 1.60 = 2.16×` eligible incoming Resolve, a **+116% bonus** (not additive +95%). For an otherwise eligible **base gain5** incoming hit, that gives **10.8 potential Resolve before normal rolling-budget and max100 capping**. If remaining incoming rolling budget is below10.8, the actual gain is limited to budget; if resource already near100, actual restored amount is smaller.
+- A practical **first-playtest interpretation consistent with implemented TierII incoming gain architecture**, NOT separate new Guardian pre-mitigation coefficients: `eligibleIncomingGain = min(rollingIncomingBudget, min(12, 2+0.03*rawEligibleIncomingDamage) * (1+0.035*h) * (1+p(i)))`, then `Restore` subject to max100. This uses the shared premitigation damage amount and the source's 12-point rolling incoming budget refilling up to12 at12/s. **Whether Guardian reuses EXACT source incoming-hit coefficients/budget is a future implementation/playtest decision**; the USER-approved part here is the **multiplicative combined factors and still respecting the resource limits**, not a new unconditional promise of a specific amount on every hit.
+- No second Restore/Resolve event is created for the self-cast modifier. Do NOT calculate regular incoming resource, restore it, then create an extra Intercede bonus grant that bypasses the common incoming-hit burst cap. Apply approved multipliers to ONE qualifying incoming-gain calculation before enforcing normal rolling budget/maximum.
+
+### Keep the two Intercede cast modes and active skill income separate
+
+- **Self-cast only:** no redirected damage; Guardian personal flat +100..+500 Physical DEF and Magical DEF for6s plus bonus incoming Resolve factor `1+p(i)` at purchased Intercede rank. Activation costs0 Resolve and gives0 direct Resolve. Damage taking is mandatory for bonus resource.
+- **Ally-targeted cast:** 10m initial acquisition, then full6s selected-ally redirection **regardless of subsequent separation**. Physical and Magical direct packets and eligible DoT ticks split **pre-mitigation** into Guardian raw `p(i)*D` and ally raw `(1-p(i))*D`, followed by each recipient's own mitigation. Guardian qualifies for ordinary incoming-hit Resolve ONCE on transferred raw portion, with **HoldMultiplier(h)** and normal incoming-budget rules. **Do NOT add SelfIntercedeMultiplier to ally-mode redirected hits**: user specifically gave this bonus to *self-casting*. Guardian flat defensive buff still applies in ally mode.
+- **Tagged skill-generated Resolve remains Hold the Line only:** successful Provoking Strike (purchased30-rank, +5..+10 on hit before Hold modifier) and genuinely effective Challenge (+10 once before Hold modifier) multiply by `1+0.035*h`, **NOT** by `1+p(i)`. Self-cast Intercede improves Resolve earned **from damage TAKEN**, not from attacks/taunts cast. No normal basic attack Resolve unless later separately approved.
+- Qualifying incoming Physical/Magical **DoT tick** damage under these standard rules should not produce unlimited Resolve through numerous tiny ticks; keep the incoming budget and single-event provenance safeguards. Friendly/self-inflicted/invalid non-hostile events grant no qualifying gain. Self-casting at zero incoming damage grants none.
+- Guardian Resolve retains maximum100, starts0, no passive in-combat regen, outside-combat1 per3s decay. The **Hold the Line max rank**, Guardian PDEF/MDEF aura numeric magnitude per rank (aura range12m), other Guardian spenders' costs and ranks, and whole class level-rank schedule are still OPEN. Exactly150 total points; ProvokingStrike30 + Intercede20 committed; remaining100 across Challenge/IronGuard/Bulwark/HoldTheLine.
+
+### Next design round (not yet user approved)
+
+Now that Intercede's income stacking, packet type, raw split and distance persistence are locked, proceed to distribute **remaining100 skill ranks** among **Challenge, Iron Guard, Bulwark, Hold the Line** and determine corresponding defensive coefficients and Resolve expenditures. Alternatively finalize initial cast line-of-sight and global out-of-range behavior. Avoid inventing costs, caps or formulas before user review.
+
+**DESIGN DOCUMENTATION ONLY. No Unity gameplay code, class assets, scenes, tests, builds, quest content, branch merge, or deployment modified.**
