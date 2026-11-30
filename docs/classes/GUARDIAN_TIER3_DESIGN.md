@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round13 (2026-11-30). Core six skill concepts and selected first-playtest progression approved; other skill numbers, ranks, quest and Unity implementation remain open. Latest support aura12m and Intercede cast10m supersede historical source baselines below.
+**Status:** DESIGN IN PROGRESS through Guardian Round14 (2026-11-30). Six skill concepts, Intercede 10m INITIAL cast and full6s subsequent distance-independent protection, and selected first-playtest progression approved; other skill numbers/ranks, quest and Unity implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -500,3 +500,32 @@ The current committed TierII Defender code in `Assets/_DiceFree/Scripts/Combat/D
 - How Guardian Hold the Line's +3.5% Resolve generation per purchased rank STACKS with selfcast Intercede bonus on actual damage taken, plus exact Guardian Hold the Line PDEF/MDEF per rank and eventual skill-cap distribution (150 total, ProvokingStrike30, Intercede20, other four remaining100).
 
 **Design-only change. TierII Defender parent gameplay implementation remains at5m until later development; no Unity code, builds/tests, merges or assets modified in this round.**
+
+## GUARDIAN-015 — 2026-11-30 Round 14 USER APPROVES FULL SIX-SECOND INTERCEDE PROTECTION AFTER ALLY LEAVES 10m CAST RANGE
+
+### Authoritative choice
+
+After Guardian Round13 established **10m initial ally-target casting range**, user chooses **Option A** explicitly: **"Persist for the full six seconds regardless of subsequent distance"**.
+
+**NOW CONFIRMED:** Ally-target Intercede performs the **10-meter valid-target distance check when initially casting**, then grants that selected ally the **full SIX-SECOND protection window** without requiring them to stay near Guardian. If the ally moves outside10m, even well beyond it, the existing Intercede link and redirection continue for the rest of the six seconds. **Do not end, pause, weaken, recheck, or otherwise cancel active ally protection based only on subsequent Guardian/ally distance.** This supersedes any earlier suggestion of a 10m continuous tether or pause-and-resume mechanic.
+
+- At activation, the Guardian is stationary and must acquire ONE eligible ally within10m (or self, for which a distance check is inapplicable). The skill has an unchanged **20-second cooldown** and **zero Resolve upfront cost**. Do not silently add dashing, pursuit or a free beyond-range start.
+- After valid ally-target cast, **snapshot the selected beneficiary identity** for the full6s. The redirect fraction is determined by the purchased Intercede rank: first-playtest **20% at rank1 ->60% at rank20**. Any eligible incoming hostile raw damage packet striking that beneficiary is split **BEFORE defenses** into ally raw `(1-p)*D` and Guardian raw `p*D`, regardless of how far apart the two have subsequently moved. Each character applies their own mitigation/shield layers to their raw share.
+- Guardian earns legitimate incoming PRE-MITIGATION Resolve from redirected damage **once** under the normal rolling budget/100 cap and HoldTheLine generator factor. The Intercede personal **+100->+500 flat PDEF and MDEF** applies to Guardian for the6s whether cast on ally or self. **Do not tether the Guardian DEF buff to current ally distance either.**
+- **Self-cast mode unchanged:** the personal flat DEF buff plus the rank-linked **+20%->+60% Resolve generation from actual incoming damage received** (not from skill-tagged gains), with **no** self-to-self redirection or direct on-cast Resolve.
+- **Movement does not alter the already active six-second effect**. Generic global state transitions such as beneficiary death/disconnection, Guardian death, manifestation changes, map instance changes, status dispels, and whether an already active link survives major scene boundaries remain technical edge cases for implementation, not newly approved guarantees. The user authorized distance-independence, not bypassing every other combat effect termination rule.
+- **Line of sight at INITIAL CAST, global out-of-range Move Into Range vs Do Nothing behavior, and whether line of sight matters AFTER activation remain UNDECIDED**. The chosen rule only explicitly waives **post-cast distance**, not all other targeting/visibility conditions; do not invent extra ongoing LoS cancellation or claim initial LoS approved.
+
+### Locked ranges and unchanged role separation
+
+- Defender TierII **Hold the Line aura 12m** (elemental resistance); its **Shield Sweep allied protection recipients 12m** per pre-existing linked range; independent Defender Challenge enemy taunt5m and Shield Bash dash5m current baseline remain unchanged.
+- Guardian TierIII **Hold the Line 12m PDEF+MDEF ally aura**, distinct from Defender elemental aura.
+- Guardian **Intercede 10m CAST RANGE, then fixed6s distance-independent effect**. The 12m Hold the Line aura is a separate proximity-based passive; **do not expand Intercede's cast acquisition radius to12m** or make the lasting Intercede effect extend the passive aura beyond its own12m radius.
+
+### Progression and open points
+
+Guardian still has **150 class-level-earned skill ranks**, with **Provoking Strike30 + Intercede20 confirmed** and **100 ranks** unallocated over Challenge/IronGuard/Bulwark/HoldTheLine. Intercede remains 20s CD, six seconds, linear first-test 20%..60% redirection and self-only incoming-Resolve bonus, +100..+500 FLAT Guardian PDEF/MDEF, no direct resource spending or cast generation. Challenge retains +10 Resolve when genuinely effective, HoldTheLine source +3.5% resource generation per rank remains retained.
+
+Still unresolved: initial-cast line of sight and out-of-range movement rules; Physical/Magical/DoT packet eligibility; any transfer/reflect/shield/crit complex ordering; additive-vs-multiplicative stacking of HoldTheLine and self Intercede incoming-Resolve buffs; Guardian Challenge/Bulwark/IronGuard/HoldTheLine numeric progression; direct sword damage coefficients; full 150-class-level rank-gating.
+
+**Design docs ONLY. No Unity gameplay code, class assets, tests, builds, merges, quests or deployment changed in this round.**
