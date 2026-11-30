@@ -1,8 +1,8 @@
 # DiceFree — Tier II Defender — Design interview
 
 **Created:** 2026-10-19  
-**Status:** DESIGN/DOCUMENTATION ONLY — Tier II Defender not implemented. User will instruct the separate working chat to read current documents and implement after a functioning remote connection returns. Do not edit Unity gameplay C#, character saves or builds during these interviews.  
-**Branch:** `integration/world1-foundation`  
+**Status:** HISTORICAL DESIGN plus playable TierII implementation; newest user-approved 12m Hold the Line + Shield Sweep support radius is a **DESIGN CHANGE PENDING CODE IMPLEMENTATION** (source still5m). No Unity gameplay edits this round.  
+**Branch:** `feat/verdant-wilds` (current audited design branch; original historical interview on integration/world1-foundation)  
 **References:** [Tier II roster v0.2](../TIER2_CORE_CLASSES_DESIGN_V02.md), [original five skill concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md), [class progression](../CLASS_PROGRESSION.md), [stats and shields](../STATS_AND_DAMAGE.md), [Physically Blessed Novice](PHYSICALLY_BLESSED_NOVICE.md), [Greatblade/Mage rank audit](../TIER2_GREATBLADE_MAGE_SKILL_RANK_AUDIT_2026_10_19.md).
 
 ## Playable implementation
@@ -12,6 +12,8 @@ A level-30 Physically Blessed Novice can accept **Hold the North Gate** from Vet
 The original armored form uses separate sword and shield attachments, custom combat motion, and a Tier II menu portrait. Trimery's lumber trader sells the Watch Sword and Watch Shield. The Development Room also offers Defender directly for testing.
 
 First-pass tuning uses 8s Shield Bash, 15s Challenge, 22s Bulwark, 11s Shield Sweep, and 22s Iron Guard cooldowns. Iron Guard preserves normal crowd-control behavior. Resolve starts empty, decays by one every three seconds out of combat, and uses a 12-point burst limit replenished at 12 points per second for incoming hits. Bulwark spends 25 Resolve. Shield Sweep snapshots the allies in range on cast.
+
+**LATEST RANGE OVERRIDE (2026-11-30): Defender Hold the Line elemental-resistance aura is 12m, and Shield Sweep allied DEF recipients share 12m; Defender Challenge enemy taunt and Shield Bash stay their existing 5m baseline. See DEFENDER-026 below. Current Unity shared `AllyRadius` source remains 5m until implementation decouples aura from Challenge.**
 
 The interview below records the approved mechanics and design history.
 
@@ -242,3 +244,15 @@ The user expressly wants to design **Tier II Ranger NEXT** after these decisions
 | 2026-10-19 | DEFENDER-024 | Six weighted skill caps/gates 18/10/16/20/10/6 (80 total) | **APPROVED for initial playtest** |
 | 2026-10-19 | DEFENDER-025 | Incoming CC does not cancel Iron Guard DEF; CC immunity undecided | **CONFIRMED persistence; immunity OPEN** |
 | 2026-10-19 | Next interview | Ranger design after Defender, with separate project documentation | **USER REQUESTED** |
+
+## DEFENDER-026 — 2026-11-30 USER UPDATES TIERII DEFENDER HOLD THE LINE AURA TO 12m; PRESERVE SHARED SHIELD SWEEP ALLY RADIUS
+
+**LATEST AUTHORITATIVE USER CHANGE:** "both the defenders aura and guardian aura should be like 12m. And intercede should have like 10m cast range." The **TIERII DEFENDER Hold the Line element-resistance AURA is now 12 METERS RADIUS** centered on Defender, superseding historical Round3/DEFENDER-013 **5m** documentation. The actual buff remains +1 percentage point to ALL elemental resistances per purchased HoldTheLine rank, same-identity strongest overlapping aura, including self and valid party allies. Do NOT convert TierII's resistance aura into Guardian's new PDEF/MDEF aura.
+
+**Preserve original same-radius agreement:** TierII Shield Sweep's **ally recipients for its four-second rank × min(5, distinct enemy hits) FLAT PDEF/MDEF buff** are deliberately selected from the SAME area as Hold the Line, so its **ALLIED BENEFICIARY circle also becomes 12m**. The Shield Sweep **frontal ENEMY ATTACK cone stays unchanged** (currently3.3m in Unity), as do at most five counted hits, original +rank-per-hit stats, duration, stacking and Resolve rules. This is a recipient-range update, NOT a12m hostile cleave or increased enemy hit count.
+
+**Do NOT change unrelated combat ranges:** TierII Defender's **Challenge enemy taunt remains its existing5m implemented baseline** pending a separate explicit choice, and **Shield Bash charge remains5m**. Actual `Assets/_DiceFree/Scripts/Combat/DefenderSkillCaster.cs` uses `AllyRadius=5f` for `Protects(ally)` AND `SelectHostiles(AllyRadius,false)` in Challenge and their VFX. A future implementation MUST DECOUPLE the constants (e.g. support aura / Sweep ally recipient12m; Challenge hostility5m; Bash reach5m; enemy Sweep cone3.3m) instead of simply changing the shared `AllyRadius` to12, which would unintentionally enlarge Challenge. Update matching aura and Sweep defensive-buff visuals. **This doc approval does NOT mean existing shipped Unity gameplay was already changed**: no code/assets/build changes have been made this round.
+
+For continuity, TierIII Guardian Hold the Line has its own **12m PDEF+MDEF ally aura**, and TierIII Intercede has **10m initial ally cast range**; neither edits TierII shield/taunt behavior. See [Guardian Round13](GUARDIAN_TIER3_DESIGN.md).
+
+The original interview sections and earlier 5m claims above remain as HISTORICAL provenance, **SUPERSEDED by this new12m user directive**.

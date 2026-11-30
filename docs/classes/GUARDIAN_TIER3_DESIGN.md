@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN INTERVIEW OPEN; Guardian selected by user as first Tier III coverage evolution for Tier II Defender. No Guardian skills/stats/quest/implementation yet approved beyond class identity/lineage.
+**Status:** DESIGN IN PROGRESS through Guardian Round13 (2026-11-30). Core six skill concepts and selected first-playtest progression approved; other skill numbers, ranks, quest and Unity implementation remain open. Latest support aura12m and Intercede cast10m supersede historical source baselines below.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -473,3 +473,30 @@ Let a single valid incoming hostile **raw damage packet** with magnitude `D >= 0
 4. Proceed to remaining100 skill ranks across Challenge, Bulwark, Iron Guard, Hold the Line and damage/defensive numeric tuning.
 
 **DOCUMENTATION ONLY. No Unity code, asset, class implementation, builds, tests, quest changes, merge or deployment.**
+
+## GUARDIAN-014 — 2026-11-30 Round 13 USER APPROVES 12m DEFENDER + GUARDIAN AURAS AND 10m INTERCEDE CAST RANGE
+
+### Exact user directive
+
+User: **"I think both the defenders aura and guardian aura should be like 12m. And intercede should have like 10m cast range"**.
+
+**NEW AUTHORITATIVE FIRST-PLAYTEST RANGES** (supersede prior 5m Defender Hold the Line shared-circle range and all previously open Guardian Hold the Line / Intercede cast-range questions):
+
+1. **TierII Defender's Hold the Line ally aura is 12 meters radius centered on Defender**, rather than the historical 5 meters. This is the existing ELEMENTAL RESISTANCE aura (+1 percentage point per rank to every element), NOT a redesign of it into Guardian's PDEF/MDEF aura. Original stacking strongest overlapping same-identity Defender aura and allied-target eligibility remain unchanged.
+2. **TierIII Guardian's Hold the Line ally aura is 12 meters radius centered on Guardian**, with the Guardian-specific previously approved **Physical Defense AND Magical Defense** support (NOT TierII elemental-resistance aura). Guardian self-inclusion, exact PDEF/MDEF per rank, other allied-target eligibility and overlap/stacking details remain to be finalized; do not copy Defender's elemental aura.
+3. **Guardian Intercede CAST/INITIAL TARGET ACQUISITION range is 10 meters**, reaching one eligible nearby ally from Guardian's position at activation; self-cast remains explicitly legal and does not have a meaningful distance check. It remains stationary, no dash/gap closure specified; rank20/20%->60% premitigation damage split, personal +100->+500 PDEF/MDEF, selfcast incoming Resolve gain +20%->+60%, duration6s, cooldown20s and 0 Resolve upfront unchanged. **Only initial cast range is now locked**. Whether line of sight is required, global out-of-range Move Into Range vs Do Nothing applies, and whether the ally must REMAIN within10m for the full6s are NOT decided by this answer. Do not silently add an unapproved tether, cancellation, chase, LoS requirement or permanent effect-after-range rule.
+4. **Preserve Defender's previously authored SHARED Hold the Line / Shield Sweep ALLIED RECIPIENT radius relationship.** Original TierII Defender design says Shield Sweep's PDEF/MDEF **ALLY BENEFICIARY CIRCLE is identical to Hold the Line aura's circle**, so under the newly approved12m aura baseline the TierII Shield Sweep protection should also reach allied recipients within12m, including self. This is the DIRECT consequence of the earlier user-approved same-radius relationship, **not an increase to Shield Sweep's ENEMY HIT CONE**. The Shield Sweep frontal hostile-damage radius/hit cone, duration4s, ranks, effect formula and max-five affected hostile counts stay unchanged.
+5. **Do not increase Defender Challenge enemy-taunt radius to12m just because its historical Unity source shares a constant with the aura**, and do not alter its 5m Shield Bash charge reach. TierII Challenge currently targets enemies at `SelectHostiles(AllyRadius,false)` and the implemented `AllyRadius=5f`; the user's new request names **AURAS**, not Challenge. Keep Challenge AoE radius at its existing baseline unless user separately approves a change. Guardian Challenge radius is still a separate OPEN design value.
+
+### Verified current Unity source, future implementation precaution
+
+The current committed TierII Defender code in `Assets/_DiceFree/Scripts/Combat/DefenderSkillCaster.cs` defines `AllyRadius=5f`, and reuses it across `Protects(ally)` (elemental-resistance aura AND Shield Sweep recipients), `CastChallenge()` hostile target selection and `EarlySkillVfx` display. The source also has `BashRange=5f` and separate `SelectHostiles(3.3f,true)` for Shield Sweep enemy cone. **Do NOT blindly change `AllyRadius=5f` to `12f` in gameplay code**, because doing so also changes Challenge AoE targeting and radius unintentionally. At implementation, split independent constants/named configuration: e.g. `SupportAuraRadius=12f`, `ChallengeRadius=5f` (current source baseline), `BashRange=5f` unchanged, `ShieldSweepEnemyConeRadius=3.3f` unchanged, and `IntercedeCastRange=10f` in new Guardian code. Match Shield Sweep buff visuals and effective range to12m, keep Challenge enemy-target VFX at its own radius and ensure aura visualization scales correctly. **These are implementation instructions only; NO Unity source is changed by this documentation round.** The current playable Defender remains 5m until implemented. The source is not proof of the user-approved new effective runtime radius.
+
+### Open questions for next design discussion
+
+- Once ally-target Intercede is cast within10m, should its6s effect **persist if the protected ally moves out of range** (recommended for predictable protection), or **cease/tether if distance exceeds10m**? This has NOT been approved.
+- Should Intercede require actual line of sight and/or obey the shared out-of-range auto-approach setting? Unapproved.
+- Whether BOTH Physical and Magical packet types and DoTs trigger redirect, and how special shields/procs are resolved across the approved PRE-mitigation split.
+- How Guardian Hold the Line's +3.5% Resolve generation per purchased rank STACKS with selfcast Intercede bonus on actual damage taken, plus exact Guardian Hold the Line PDEF/MDEF per rank and eventual skill-cap distribution (150 total, ProvokingStrike30, Intercede20, other four remaining100).
+
+**Design-only change. TierII Defender parent gameplay implementation remains at5m until later development; no Unity code, builds/tests, merges or assets modified in this round.**
