@@ -398,3 +398,44 @@ User explicitly prefers **retaining the known +3.5%/rank bonus now and rebalanci
 Continue with **INTERCEDE rank cap** and **Guardian's flat PDEF/MDEF buff at first and final rank** (self-target and ally-target behavior already approved), **range/damage transfer order**, and eventually finalize **Hold the Line / self-Intercede stacking order** and per-Guardian source burst-budget treatment. Do not silently approve any numbers not submitted.
 
 **Documentation only: no Unity C#, skill assets, builds/tests, quests, class stats, merges or deployments.**
+
+## GUARDIAN-012 — 2026-11-30 Round 11 USER APPROVES 20-RANK INTERCEDE AND DEFENSIVE VALUES AS FIRST-PLAYTEST TARGETS
+
+### Exact user signoff
+
+User responds **"Looks good for now, untill it's playtested"** to the explicit proposed Round11 Intercede table: 20 maximum purchased ranks, redirection20% at rank1 to60% at rank20, self-target incoming-damage Resolve generation bonus+20% to+60%, **+100 to+500 FLAT Physical Defense AND +100 to+500 FLAT Magical Defense** on Guardian, 6-second duration and 20-second cooldown at both first and maximum rank. The proposal stated that the personal defense bonus applies in BOTH ally-target and self-target modes and that scaling values improve with rank. Treat all of the above as **USER-APPROVED FIRST-PLAYTEST targets, explicitly changeable after empirical tests**, not irrevocable end-state balance.
+
+### CURRENT USER-APPROVED INTERCEDE ABILITY (max20 ranks)
+
+| Mechanic | Intercede rank1 | Intercede rank20 (cap) |
+| --- | ---: | ---: |
+| Redirect eligible damage from selected nearby ally toward Guardian when targeting ally | 20% | 60% |
+| **Self-cast only:** increased incoming-hit Resolve-generation percentage from damage personally taken | +20% | +60% |
+| **Personal Guardian FLAT Physical Defense** (+PDEF) while active, independent of selected ally | +100 | +500 |
+| **Personal Guardian FLAT Magical Defense** (+MDEF) while active, independent of selected ally | +100 | +500 |
+| Duration, regardless of targeting mode | 6 seconds | 6 seconds |
+| Cooldown, regardless of targeting mode | 20 seconds | 20 seconds |
+| Resolve upfront cast cost; direct grant on pressing button | 0 / 0 | 0 / 0 |
+
+- Intercede is **stationary**; cast on ONE nearby qualifying friendly or self. **Ally mode** redirects a fraction of genuine hostile incoming damage to Guardian and gives Guardian the PDEF+MDEF buff. The transferred portion grants Guardian the normal eligible incoming-hit Resolve **ONCE**, based on actual qualified incoming premitigation damage and subject to normal rolling budget/resource cap, not by pressing the button.
+- **Self-cast mode** grants Guardian the SAME PDEF+MDEF personal buff and temporarily boosts the Resolve produced by REAL incoming hostile damage by the matching rank-specific redirection percentage (20%..60%), **WITHOUT any self-to-self damage redirection**. This bonus does not increase tagged Provoking Strike / Challenge skill-triggered generation or give free Resolve merely for activation.
+- **Approved same-percent linkage:** at every Intercede purchased rank the self-target incoming-hit Resolve bonus percentage is EQUAL to the ally-target damage-redirect percentage. Never independently change these two without user discussion.
+- **First-playtest simple interpolation** for `r=1..20`, `t=(r-1)/19`: `redirectFraction(r)=0.20+0.40*t`; `selfCastIncomingResolveBonus(r)=redirectFraction(r)`; `personalFlatPDEF(r)=personalFlatMDEF(r)=100+400*t`. These straightforward continuous formulas preserve the agreed endpoints and provide rank-by-rank improvements. Float/fractional defense handling and tooltip rounding should follow shared engine standards; do not make a rank purchase a no-op due to premature integer rounding. **Duration=6s and cooldown=20s deliberately remain constant** because user approved same values at r1 and r20; do NOT invent a duration increase/CD decrease for Intercede.
+- Guardian personal PDEF and MDEF bonuses are **FLAT DEF STATS** passed into existing Physical/Magical Defense mitigation, NOT +100% to+500% reduction, not a magical shield pool. Only Guardian receives this Intercede defense buff. The ally benefits via redirected share; no separately promised +PDEF/MDEF Intercede buff on the ally.
+- Continued stacking/context: Guardian Hold the Line's **+3.5% Resolve generation PER purchased HoldTheLine rank**, affecting qualified incoming and tagged skill gains, remains USER APPROVED without arbitrary +25% cap. Self-Intercede's +20%..+60% applies **only to incoming-hit Resolve** and affects one legitimate incoming gain calculation; **multiplicative versus additive stacking with Hold the Line remains OPEN**. Budget/cap and no-double-credit safeguards persist.
+- **Detailed packet transfer order still OPEN**: exact timing relative to original ally's DEF, Guardian's DEF, elemental resistance, damage shields, source attribution and reflect/transfer loops. Intercede applies to intended valid enemy damage, but exact eligible channels (Physical/Magical) and target-range/LoS/cancel mechanics still need technical design; no accidental duplication. The 6s duration and20s CD are FIRST PLAYTEST targets, not already implemented in Unity.
+
+### Guardian rank-budget update: 150 total
+
+- **Provoking Strike: 30 ranks user approved** (rank1->30 +5->10 Resolve on hit, CD15->8s, taunt1.5->4s; Physical sword damage coeffs pending).
+- **Intercede: 20 ranks user approved this round** (confirmed full table above).
+- **Exactly 100 rank purchases remain to allocate** among the other **FOUR** Guardian skills: **Challenge, Iron Guard, Bulwark, Hold the Line**. These four individual rank caps, first-unlock class levels and complete 150-class-level purchase eligibility schedule remain unapproved. Do not copy Assassin/Defender progression, invent a rank budget, or add arbitrary skill slots.
+
+### Next design focus, NOT YET APPROVED
+
+1. **Intercede range** (e.g. 5m vs 8m), line-of-sight requirements and whether target must stay in range for the entire 6s.
+2. **Intercede redirect damage pipeline**: fraction of premitigation hostile damage vs mitigated damage, Guardian mitigation order; shield and boss interaction; avoid damage/resource duplication.
+3. **Choose stacking** of Guardian HoldTheLine and self-Intercede Resolve gain modifiers as multiplicative or additive, respecting source rolling budget.
+4. Allocate the remaining100 purchased skill ranks and balance **Challenge, Iron Guard, Bulwark, Hold the Line**, followed by direct Physical damage coefficients and exact class-level skill-gate schedule.
+
+**Documentation/design only: NO Unity code, class implementation, assets, test runs, merges or deployment.**
