@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round19 (2026-11-30). All six skill rank caps total150; Provoking Strike, Intercede, Challenge and now Bulwark first-playtest core progression approved. Iron Guard/Hold the Line remaining coefficients, per-level rank gates, quest and Unity implementation still open.
+**Status:** DESIGN IN PROGRESS through Guardian Round20 (2026-11-30). All six skill rank caps total150; Provoking Strike, Intercede, Challenge and Bulwark first-playtest core progression approved. Iron Guard cooldown60s at rank1 minus1s per rank to36s at rank25 now locked; Iron Guard remaining coefficients, Hold the Line aura coefficients, per-level rank gates, quest and Unity implementation still open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -692,3 +692,36 @@ All six caps remain locked at `ProvokingStrike30 + Intercede20 + Challenge20 + I
 **Next design focus NOT yet approved:** Guardian **Iron Guard** rank1..25: fixed2s action-locked defensive stance storing eligible PRE-MITIGATION incoming hostile damage, then PHYSICAL centered shockwave at expiry. Need decide exact Resolve cost, cooldown, physical/magical defensive buff scaling, captured raw-damage-to-shockwave coefficient by rank, maximum storage/shockwave cap (if any), and AoE radius. Later Hold the Line flat PDEF/MDEF aura rank scaling, precise first-unlock/150-level purchase gates and quest/mentor.
 
 **Documentation only: NO Unity combat C#, assets, playtests, builds, branch merges, quests or deployment changed in this round.**
+
+## GUARDIAN-021 — 2026-11-30 Round 20 USER OVERRIDES PROPOSED IRON GUARD COOLDOWN: 60s AT RANK1, MINUS EXACTLY 1s PER PURCHASED RANK
+
+### Exact user directive and scope
+
+In response to the first-playtest Iron Guard concept/table offering a 22s rank1 ->16s rank25 cooldown (plus other suggested Resolve, defensive, stored-raw-damage and AoE values), user replies: **"Longer cooldown! 60sec at rank 1, minus 1 second cooldown per rank"**.
+
+**USER APPROVES THIS SPECIFIC COOLDOWN PROGRESSION and explicitly REJECTS the previously proposed 22s->16s Iron Guard cooldown.** Iron Guard's pre-approved **25 purchased rank maximum** means:
+
+```text
+IronGuardCooldownSeconds(r) = 60 - (r - 1) = 61 - r
+r is purchased Iron Guard skill rank from 1 through 25.
+Rank 1 = 60 sec
+Rank 2 = 59 sec
+Rank 5 = 56 sec
+Rank 10 = 51 sec
+Rank 15 = 46 sec
+Rank 20 = 41 sec
+Rank 25 = 36 sec
+```
+
+- **Every additional purchased Iron Guard rank decreases the cooldown by exactly ONE SECOND**, starting at60 seconds for the first purchased rank. This is NOT a cooldown multiplier, not minus1% per rank, not60 seconds at rank0, and not a 60-second minimum. At the maximum rank25, the cooldown is precisely36 seconds. Every one of24 rank increases from rank1 to rank25 reduces by1 second.
+- Iron Guard remains the user-approved TierIII Guardian ability concept: **2-second grounded self-defensive stance locking voluntary actions**, storing eligible incoming **PRE-MITIGATION raw hostile damage** during stance, then releasing **PHYSICAL AoE shockwave around Guardian** on completion. The duration2s, nonmagical Physical AoE identity, defender-to-guardian progression and total six-skill budget150 were established previously and are unchanged by this reply.
+- IMPORTANT APPROVAL BOUNDARY: The user **changed only cooldown in their reply**. Their response did NOT explicitly approve/reject the other new values from the previous proposal. Keep **Resolve cost20, +500->+5000 flat PDEF and MDEF, 25%->100% of stored raw damage shockwave, 5m shockwave radius, and unconditional storage100%** in the **PROPOSED/PENDING USER CONFIRMATION** category, NOT as locked TierIII numerical mechanics. The existence of premitigation damage storage and Physical AoE release is approved, but exact shockwave damage coefficients, cap, specific stored-packet eligibility, defense scaling/cost/radius remain open. No new damage/DEF numbers are authorized solely from the longer cooldown.
+- The previous suggestion to have all scaling values increase every rank was a proposal; only **cooldown -1s per purchased rank** is now numerically approved. Do not silently decide a storage cap or change Bulwark/Challenge/Intercede cooldowns.
+- TierII parent Defender Iron Guard (source-based 20 Resolve, 2s stance and its separate cooldown) must remain unchanged; this long cooldown is **Guardian TIERIII ONLY**.
+- Guardian other approved caps remain ProvokingStrike30, Intercede20, Challenge20, IronGuard25, Bulwark30 and HoldTheLine25 = 150; one skill point earned at each Guardian class level1..150, precise purchase level gates still pending.
+
+### Next design step, not yet approved
+
+Review the remaining **Iron Guard** first-test proposals now against the newly approved **60s->36s** cooldown. Suggested discussion table, NOT locked: Resolve cost20 flat, +500 PDEF/MDEF at rank1 to+5000 at rank25, fixed2s duration, stores100% of eligible raw incoming packets during stance, Physical 5m AoE shockwave release25%->100% of stored raw damage. Determine whether these values and an unlimited vs limited stored damage cap are acceptable, including damage source/mitigation/proc safeguards, before treating them as finalized. Then decide HoldTheLine25 flat PDEF/MDEF party aura numerical progression and exact skill rank level-gate timetable.
+
+**DOCUMENTATION ONLY. No Unity gameplay code, assets, builds, tests, branch merges, quests or deployment modified.**
