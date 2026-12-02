@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–3 design directions approved 2026-12-02; numerical CC tuning pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–4 approved 2026-12-02; CC category weights and resolution rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -56,3 +56,16 @@ For each eligible resolved damage packet against an enemy, ordinary damage threa
 - Existing Round 1 distance thresholds, forced taunt direction, Psion image transfer direction and Round 2 shield-inclusive ordinary damage basis remain unchanged.
 
 **Next interview:** choose caster-level ceiling and enemy-HP coefficient, then resolve CC categories and unsuccessful/shortened control. Guardian remains paused. Documentation only; no Unity changes, builds, tests, Mana changes or measured balance results.
+
+## THREAT-004 — Round 4: CC HP coefficient and revised caster-level ceiling (2026-12-02)
+
+**USER APPROVED** 0.75% enemy maximum HP per second, with the cap applied BEFORE effective duration and CC category weight. The user's free-text correction "i think maybe 15 max cc threat per caster level per second?" overrides the form's prefilled 20. Use **15**, not 20, as the first-playtest ceiling coefficient.
+
+`CCThreat = min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * ccCategoryWeight`
+
+- Cap the unweighted per-second basis, not the total cast contribution. Caster current class level, not account level or skill rank, determines this ceiling.
+- With category weight 1 (illustrative, category weights not yet approved), the ceiling is 150/sec at level10, 450/sec at level30, 900/sec at level60, 1500/sec at level100 and 2250/sec at level150. A three-second control at level150 has a maximum 6750 CC threat before any separately authorized modifiers.
+- The cap becomes binding above enemyMaxHP = 2000 * casterCurrentClassLevel. Example: level60 caster, enemy500000 HP, three-second control, weight1 => min(3750,900)*3 = 2700 additional CC threat. Level60 versus 100000 HP => 2250. Ordinary damage threat is a separate contribution; preserve THREAT-002.
+- These are first-playtest parameters, not measured balance results. Previous 1% and 20-per-level illustrative values are superseded. No category weights, grant timing, CC immunity or resisted-control handling, refresh/overlap, early removal, stacking or ability-specific CC threat overrides are approved by this numerical decision.
+
+**Next interview:** relative CC category weights, including how to distinguish full incapacitation from movement/attack/cast restrictions and partial hindrance. Then resolve immunity, tenacity and grant timing. Guardian remains paused. No Unity source, builds, tests or Mana changes.

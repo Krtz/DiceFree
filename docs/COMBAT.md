@@ -947,3 +947,7 @@ User selects actual HP loss PLUS actual post-mitigation damage prevented by elig
 ## 2026-12-02 — Shared threat redesign Round 3: hybrid CC scaling direction
 
 User selects hybrid CC threat scaling: enemy maximum HP as the basis, with a caster-level-dependent cap to prevent disproportionate boss threat. Exact HP coefficient, cap function, duration/cap ordering, category weights and immunity/refresh rules remain pending. See [THREAT-003](THREAT_SYSTEM_DESIGN.md). Round 2 damage threat unchanged; Guardian paused. Documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 4: CC scaling coefficients approved
+
+User approves `CCThreat = min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * ccCategoryWeight`. Free-text revision to **15** supersedes the form's 20; apply cap per second before duration and category weight. At level150 the unweighted ceiling is2250/sec. Category weights, immunity/tenacity, grant timing and overlap remain open. See [THREAT-004](THREAT_SYSTEM_DESIGN.md). Round 2 damage threat unchanged; Guardian paused. Documentation only.
