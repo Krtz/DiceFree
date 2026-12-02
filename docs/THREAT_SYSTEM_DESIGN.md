@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–17 approved 2026-12-02; shield/prevention threat, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–18 approved 2026-12-02; shield routing/refresh and other prevention threat, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -271,3 +271,17 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Preserve THREAT-013 through THREAT-016, including zero overheal threat, category coefficients, skill overrides and the rule that healing cannot pull idle enemies. No change to actual healing mechanics.
 
 **Next interview:** shield and damage prevention threat, beginning with conventional shield absorption and Mana-based absorption; distinguish actual prevented damage from unused capacity, damage reduction and damage redirection. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-018 — Round 18: shield capacity threat on application (2026-12-02)
+
+**USER APPROVED option A:** shield threat based on initial capacity at application, with a 25% baseline coefficient. Threat belongs to the original caster. Individual skill-specific overrides remain supported. Self-only shields generate no threat by default, unless explicitly authored to do so (e.g. a tank self-shield).
+
+- For a successfully applied eligible conventional absorption shield, calculate baseline threat as `initialAppliedShieldCapacity * 0.25`, with default skill multiplier1 and explicitly authored skill-specific overrides. Credit on application, not on damage absorption or expiry. Use the actual initial capacity successfully applied, not an unsuccessful attempted cast.
+- Unused capacity can generate threat because application itself is the chosen trigger. Do not generate additional shield-application threat merely because capacity is subsequently consumed; elemental absorption efficiency does not enter this initial-capacity calculation.
+- Self-only shield abilities default to coefficient0. An explicit skill override may enable threat (including for tank abilities); the configuration must support nonzero replacement of a zero default. No particular tank skill override is approved yet.
+- The user's wording is specifically self-only shields. Whether the caster's own portion of an ally-capable/group shield is excluded, and how an ally-capable shield cast on oneself is treated, remain open. Do not silently equate these with self-only abilities.
+- Example: successfully applying a conventional 5000-capacity ally shield generates1250 baseline threat at multiplier1; a self-only shield of the same capacity generates0 by default. These are total contributions before enemy routing, which is not yet approved.
+- Shield threat ownership is original caster, not protected recipient. Failed/invalid/cancelled applications that create no shield give no application threat. Refresh, replacement, stacking, shared capacity, multi-recipient routing, eligible enemy distribution and source lifecycle remain open. Do not assume full fresh-capacity credit for every refresh or duplicate one shared pool per recipient.
+- Preserve THREAT-002 attacker damage threat for actual shield-absorbed damage; that is separate from the shield caster's application threat. No change to elemental shield efficiency, actual shield mechanics, Mana-based absorption, damage reduction or redirection is authorized. Those protection categories require separate decisions.
+
+**Next interview:** route application-based shield threat among eligible enemies, including whether to reuse the existing party-wide 30m/LOS support filters and per-recipient distribution. Then resolve refresh/replacement accounting and self portions of ally-capable shields, shared pools and other protection mechanics. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

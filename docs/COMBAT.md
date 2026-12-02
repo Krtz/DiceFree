@@ -1003,3 +1003,7 @@ User approves effective-HP-restoration threat coefficients: direct/HoT/AoE heali
 ## 2026-12-02 — Shared threat redesign Round 17: AoE and HoT routing
 
 User approves independent per-recipient AoE healing threat calculation and distribution, not pooling. Recompute effective healing and eligible enemies (including range and line of sight) on every HoT tick; attribute threat to the original caster. Overlapping eligible enemy sets receive the sum of independently calculated shares. Preserve THREAT-013–016 coefficients and filters; caster death/disconnection/instance-transfer lifecycle remains open. See [THREAT-017](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 18: shield application threat
+
+User approves shield threat on successful initial capacity application at coefficient0.25, original caster ownership, individual skill overrides, and zero default threat for self-only shields unless explicitly authored otherwise. No additional application threat on subsequent absorption; unused capacity is included by design. Enemy routing, refresh/replacement, shared pools and self portions of ally-capable shields remain open. Other protection mechanics are not resolved here. See [THREAT-018](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
