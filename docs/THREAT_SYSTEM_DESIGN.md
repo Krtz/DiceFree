@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–13 approved 2026-12-02; healing eligibility and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–14 approved 2026-12-02; healing range, recovery sources and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -208,3 +208,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Runtime migration must provide healer/source attribution on resolved healing, deduplicate callbacks and route eligible events through the shared per-enemy tables. Existing source audit found Health.Healed lacks healer attribution; do not assume a working healing-threat hook already exists. No current source re-audit or implementation performed in this round.
 
 **Next interview:** define eligible engaged enemies (healed recipient's engagement, healer/recipient union, party/encounter-wide, or other scope), including whether supporting an ally can add the healer to an existing enemy table. Then resolve recovery sources, AoE/HoT routing and shields. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-014 — Round 14: party-wide healing threat eligibility with range restriction (2026-12-02)
+
+**USER APPROVED option C:** party-wide engaged enemy eligibility. Healing can add the healer to an eligible enemy's threat table, but does not automatically aggro unengaged enemies. User adds "but also restricted by range and stuff".
+
+- Start with enemies actively engaged with any member of the relevant party, rather than only the healed recipient or the healer/recipient union. Party membership alone does not engage idle enemies.
+- Eligibility MUST also be constrained by range. Party-wide does NOT mean world-wide or unlimited-distance threat generation. The exact radius, distance origin (healer, recipient, relevant party member, or another defined location), distance metric, line-of-sight requirements, zone/instance/encounter boundaries and treatment of solo or cross-party healing remain OPEN. Do not silently select a radius or require line of sight without the follow-up decision.
+- Determine the eligible set before dividing the THREAT-013 healing threat budget. Exclude ineligible/unengaged enemies, deduplicate enemies engaged with multiple party members, and split the total evenly across the final eligible set. If none qualifies, no enemy receives healing threat.
+- A healer need not already be on an eligible enemy's threat table: a qualifying healing contribution can introduce the healer into that existing active combat. Do not engage an otherwise unengaged enemy through healing threat alone.
+- Preserve effective-healing coefficient0.5, zero overheal threat, and individual healing skill multipliers. Example (assuming all four enemies satisfy the pending range and other eligibility constraints): 4000 effective healing at multiplier1 => 2000 total =>500 per enemy; if only two qualify,1000 each. These examples do not approve any particular range.
+- Exact active engagement/participant validity, grouping semantics for solo/cross-party heals, HoT and AoE routing, recovery sources, and prevention/shield threat remain unresolved. Do not change actual healing behavior, party mechanics, enemy awareness or combat leash mechanics by this documentation round.
+
+**Next interview:** define range radius, reference position and spatial eligibility for party-wide healing threat; then resolve healing source categories and AoE/HoT behavior. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

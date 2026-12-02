@@ -987,3 +987,7 @@ User approves independent threat for genuinely distinct successful timed CC and 
 ## 2026-12-02 — Shared threat redesign Round 13: effective healing threat
 
 User approves `healingThreatTotal = actualHPRestored * 0.5 * resolvedSkillHealingThreatMultiplier`, default multiplier1 with individual skill-specific overrides; overheal generates zero. Divide total evenly among N eligible engaged enemies (N>0), crediting the healer on each table; do not duplicate full threat per enemy. Exact eligibility, AoE/HoT routing and recovery-source exceptions remain open. See [THREAT-013](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 14: range-restricted party-wide healing threat
+
+User approves party-wide engaged enemy eligibility, explicitly restricted by range. Healing can add the healer to an eligible enemy's existing threat table but does not automatically aggro unengaged enemies. Deduplicate and filter the eligible enemy set before evenly dividing the THREAT-013 threat budget. Exact range, reference position, spatial/encounter boundaries and solo/cross-party semantics remain open. See [THREAT-014](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
