@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–14 approved 2026-12-02; healing range, recovery sources and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–15 approved 2026-12-02; recovery sources, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -221,3 +221,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Exact active engagement/participant validity, grouping semantics for solo/cross-party heals, HoT and AoE routing, recovery sources, and prevention/shield threat remain unresolved. Do not change actual healing behavior, party mechanics, enemy awareness or combat leash mechanics by this documentation round.
 
 **Next interview:** define range radius, reference position and spatial eligibility for party-wide healing threat; then resolve healing source categories and AoE/HoT behavior. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-015 — Round 15: global support threat radius and line of sight (2026-12-02)
+
+**USER APPROVED** global support threat radius **30m**, origin C (within range of either healer or healed recipient), **line of sight required**, active party engagement, same world and instance, living enemies only, excluding resetting enemies.
+
+- For healing threat, begin with the deduplicated party-wide engaged enemy set from THREAT-014. A living enemy must be actively engaged with the relevant party, in the same world and instance, not evading/resetting, and within 30m of either healer or healed recipient. Both endpoints need not be within 30m.
+- Enemy line of sight is mandatory, not optional. Proposed coherent interpretation for implementation discussion: at least one of the two allowed reference characters must satisfy both range and line of sight to that enemy. Do not mix range from one endpoint with visibility from a different out-of-range endpoint. The exact raycast endpoint, obstacle mask, distance metric, and whether the user intends visibility specifically to the healer rather than either reference remain unconfirmed; settle before implementation if materially different. No line-of-sight exemption for HoT ticks is approved.
+- Filter and deduplicate before splitting the approved THREAT-013 healing threat amount; each eligible enemy receives an equal share. Healing may insert the healer into an eligible enemy's existing threat table but does not automatically engage idle enemies. No eligible enemies means no credited threat.
+- The 30m support threat radius is a global shared design parameter, distinct from skill casting radius, aura radius, initial aggro radius and leash distance. Reuse for other support sources only after their threat behavior and reference entities have been defined; this round does not approve any shield/buff threat coefficient or change their actual effect ranges.
+- Example: 4000 effective healing at multiplier1 yields2000 threat. If three party-engaged enemies qualify after all filters, each receives2000/3; an enemy beyond both 30m ranges, lacking required visibility, dead, idle or resetting receives none.
+- Solo/cross-party semantics, exact engagement validity, source attribution and AoE/HoT routing remain open.
+
+**Next interview:** which HP recovery sources generate healing threat (self-healing, life steal, consumables, passive regeneration and authored recovery effects). Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

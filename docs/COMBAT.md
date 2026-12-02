@@ -991,3 +991,7 @@ User approves `healingThreatTotal = actualHPRestored * 0.5 * resolvedSkillHealin
 ## 2026-12-02 — Shared threat redesign Round 14: range-restricted party-wide healing threat
 
 User approves party-wide engaged enemy eligibility, explicitly restricted by range. Healing can add the healer to an eligible enemy's existing threat table but does not automatically aggro unengaged enemies. Deduplicate and filter the eligible enemy set before evenly dividing the THREAT-013 threat budget. Exact range, reference position, spatial/encounter boundaries and solo/cross-party semantics remain open. See [THREAT-014](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 15: support threat radius and visibility
+
+User approves a global 30m support threat radius measured from either healer or healed recipient, mandatory line of sight, active party engagement, same world and instance, living enemies, excluding resetting enemies. Filter and deduplicate before evenly splitting healing threat. Exact LOS reference/raycast and distance metric remain pending; proposed interpretation is one qualifying endpoint satisfying both distance and LOS. Do not pull idle enemies or change effect/cast/leash ranges. See [THREAT-015](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
