@@ -935,3 +935,7 @@ The user explicitly approves these two **GAME-WIDE Mana-user formulas FOR INITIA
 The **same** numeric Mana/INT and Mana-regeneration/SPR coefficients apply to every Mana-using class, not uniquely tuned per class asset. Class starting/base Mana, starting INT, INT growth, gear and skill costs may still vary. Existing class-specific resource types other than Mana retain their own rules. These coefficients can be retuned globally following playtests; **+5/INT is the initial approved minimum target**, not a permanent upper bound.
 
 **Coordinated implementation requirement:** implement the universal Mana refactor **together with** Ranger→Marksman Tier III first-playtest implementation and Ranger basic +1.0×AGI correction. Audit affected current class resources (Mage, Priest, Psion evolutions and any other Mana users) for regressions, cooldown/cost affordability and state replication. **Documentation update ≠ implementation.** See [Marksman Round 9](classes/MARKSMAN_TIER3_DESIGN.md).
+
+## 2026-12-02 — Shared threat redesign Round 1
+
+The user selected WoW-style melee/ranged switching thresholds (110%/130%), real forced taunts with substantial ordinary threat on immune bosses, higher threat for crowd control, and Psion-lineage image threat transfer from caster to decoy. Exact coefficients and transfer lifecycle remain open. See [shared threat redesign](THREAT_SYSTEM_DESIGN.md), which supersedes incompatible historical threat targeting assumptions. Guardian is paused pending shared threat design and repair. Documentation only.

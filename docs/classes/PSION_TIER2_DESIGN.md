@@ -440,3 +440,7 @@ The **entire five-row, individual rank eligibility list in Round 19** is now **U
 ### Next content-design sequence
 
 **Psion gameplay complete → Quillboar region → major city → deferred appearance/advancement quests when geographically appropriate.** Normal World1 Tier II roster design complete; do not design Tier III descendants until World2. No Unity gameplay implementation or test execution has been authorized by this design conversation.
+
+## 2026-12-02 — Shared threat redesign: Mental Image decoy
+
+User approves the direction that Psion-lineage images receive existing caster threat while reducing the caster's corresponding threat, acting as decoys. Exact transfer fraction, scope, multiple-image behavior and expiration remain open. Preserve existing image targetability and other approved mechanics. See [THREAT-001](../THREAT_SYSTEM_DESIGN.md). Design only.

@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round25 (2026-12-02). All six skill caps total150, core first-playtest progressions and Provoking Strike damage approved; actual threat source audited, revised threat proposals awaiting confirmation. Level gates, attributes, advancement and implementation remain open.
+**Status:** PAUSED for shared threat redesign after Guardian Round25 (2026-12-02). All six skill caps total150, core first-playtest progressions and Provoking Strike damage approved; actual threat source audited, revised threat proposals awaiting confirmation. Level gates, attributes, advancement and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -877,3 +877,7 @@ User responds **"i thiink yes... but how does threat work in our game?"** to pro
 3. Before Guardian runtime balance, finish a coherent shared threat implementation: all eligible ordinary targeting should obey highest stored threat outside active forced targeting, with encounter-specific overrides respected; healing attribution/coefficients, shield-only hits, support threat, switching thresholds and event order remain design questions. Do not assume the previous 3x/6x and 500/2500 proposal fixes the current target selection gap.
 
 All approved Guardian skill formulas and ranks preserved. Documentation/source audit only. No gameplay changes, tests or balance validation performed.
+
+## 2026-12-02 — Guardian interview paused
+
+User explicitly pauses Guardian after Round 25 to redesign the shared threat system from scratch. Existing approved Guardian skill values are preserved; provisional threat coefficients remain provisional. Continue the [shared threat redesign](../THREAT_SYSTEM_DESIGN.md) before resuming Guardian. No Unity changes.
