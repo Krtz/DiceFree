@@ -1655,3 +1655,7 @@ User approves actual effective CC duration only: duration reductions from Tenaci
 ## 2026-12-02 — Shared threat redesign Round 7: instant CC threat
 
 User approves instant CC threat on successful application using resolved post-Tenacity duration. Credit the eligible contribution immediately, rather than continuously or in a hybrid split; later early removal does not retroactively revoke it. Preserve THREAT-004 through THREAT-006 coefficients, skill overrides and zero CC threat on failed/immune applications. Refresh/extension deduplication and overlapping/multiple-source control remain open. See [THREAT-007](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 8: extension-only CC refresh threat
+
+User approves additional-duration-only CC threat on identical nonstacking effect refreshes **across all casters**. Credit `max(0, effectiveRemainingAfter - effectiveRemainingBefore)` seconds, using actual post-Tenacity status outcome and the applying caster's level/skill weight, immediately to that caster. No duplicate credit for already covered duration; fresh application before=0. This does not change CC stacking mechanics or resolve distinct overlapping effects/strength replacements. See [THREAT-008](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–7 approved 2026-12-02; CC refresh and overlap rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–8 approved 2026-12-02; distinct CC overlap and replacement rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -117,3 +117,17 @@ Retain the approved THREAT-004 and THREAT-005 formula:
 - Refresh/extension deduplication remains OPEN. The previous recommendation to credit only extra duration beyond existing remaining duration was a proposal, not explicitly approved by the selection of instant timing. Multiple sources, overlapping categories, strength upgrades, replacement, reapplication and credit ownership still require design. Do not blindly award full duration on every refresh.
 
 **Next interview:** refresh and extension threat, then overlapping control and multiple casters. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-008 — Round 8: extension-only threat for identical nonstacking CC, across casters (2026-12-02)
+
+**USER APPROVED option B**, additional duration only on refresh, with deduplication scope **identical nonstacking CC effects across all casters**.
+
+- On successful application/refresh of an identical nonstacking CC effect on an enemy, credit only the actual new duration added beyond its existing effective remaining duration, irrespective of who originally applied it.
+- `creditedSeconds = max(0, effectiveRemainingAfterApplication - effectiveRemainingBeforeApplication)`. For an ordinary duration-reset refresh this is `max(0, resolvedNewDuration - existingRemainingDuration)`. Use actual post-Tenacity status-system outcomes; rejected or ineffective applications generate zero CC threat. This also handles additive extensions by reading the actual new expiry.
+- `CCThreat = min(0.0075 * enemyMaxHP, 15 * applyingCasterCurrentClassLevel) * creditedSeconds * resolvedApplyingSkillCCWeight`. Award immediately to the applying caster on that enemy's table. A fresh application with no matching active effect uses before=0. Previously credited threat is not moved, refunded or reassigned.
+- Track identical nonstacking effect identity on the target globally, NOT separately by caster or skill instance. The shared status system must provide canonical identity and before/after effective expiry; different skills producing the same identical nonstacking effect cannot bypass deduplication. Do not equate every effect in a broad CC category with an identical effect.
+- Example: Mage A applies a five-second slow; two seconds later Mage B refreshes the same identical nonstacking slow to five seconds. A earned five seconds' worth at application, B earns only two seconds' worth using B's own threat basis and weight. A refresh to three seconds or less when three seconds remain earns zero. Two Psions applying identical three-second stuns one second apart earn three seconds and one second respectively, assuming status refresh extends expiry as described.
+- This is a threat-accounting rule, not a change to the existing CC stacking/refresh mechanics. Preserve independent damage threat, skill weight overrides, zero CC threat on failed/immune applications and no retroactive refund after early removal.
+- Different categories, different effect identities, stronger/weaker replacement, genuinely stacking effects, simultaneous attribution, instantaneous interrupts/displacement and ordinary stat debuffs remain open. No blanket full-credit or suppression rule for distinct overlapping effects is approved here.
+
+**Next interview:** overlapping distinct CC effects and stronger/weaker replacements, then instantaneous control. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
