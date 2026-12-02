@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–16 approved 2026-12-02; AoE/HoT routing, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–17 approved 2026-12-02; shield/prevention threat, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -258,3 +258,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Per-recipient versus aggregated AoE routing, per-tick HoT eligibility and source attribution/lifecycle, solo/cross-party semantics, and shield/prevention threat remain open. No Unity source changes, builds, tests, balance validation or Mana changes.
 
 **Next interview:** AoE healing distribution when recipients have different eligible enemy sets, and HoT event-time eligibility/source attribution. Guardian remains paused.
+
+## THREAT-017 — Round 17: per-recipient AoE healing and dynamic HoT routing (2026-12-02)
+
+**USER APPROVED** AoE option A (calculate and distribute threat independently per recipient) and HoT option A (dynamically evaluate effective healing, range, line of sight and enemy eligibility on every tick). Healing threat belongs to the original caster.
+
+- Resolve each recipient's actual HP restoration independently, excluding overhealing, using the approved recovery coefficient and skill-specific multiplier/override. Build that recipient's eligible enemy set under THREAT-014 and THREAT-015, deduplicate it and split that recipient's threat evenly over that set. Add contributions where the same enemy qualifies for multiple recipients. Do not pool all recipients' healing and divide over the union of their enemies.
+- A recipient with no eligible enemy contributes no credited threat; do not redistribute their unused budget to other recipients' enemy sets. Party-wide engagement, 30m range from either source or recipient, mandatory line of sight, same world/instance, living and non-resetting enemy filters remain in force. Exact LOS geometry and solo/cross-party semantics remain open as previously documented.
+- For each HoT tick, use actual effective HP restored and recalculate enemy eligibility, engagement, range, line of sight and recipient/source spatial context at tick resolution. Do not snapshot the original enemy set at effect application. Zero effective healing or zero eligible enemies yields no credited threat. AoE HoT ticks use the same per-recipient processing.
+- Attribute healing threat to the original caster of the healing effect, not the healed recipient or a transient status-effect object. Preserve source identity through delayed ticks. The handling of original caster death, disconnection, despawn or instance transfer remains open and must align with effect lifecycle and valid threat-source rules; this round does not change whether such effects persist or allow cross-instance threat.
+- Example: 4000 effective healing to one recipient with eligible enemies W1/W2/W3 and 2000 to another with eligible W4/W5, at coefficient0.5 and multiplier1, credits 2000/3 to each of W1/W2/W3 and500 to each of W4/W5. If eligible sets overlap, sum only the shares independently calculated for each recipient.
+- Preserve THREAT-013 through THREAT-016, including zero overheal threat, category coefficients, skill overrides and the rule that healing cannot pull idle enemies. No change to actual healing mechanics.
+
+**Next interview:** shield and damage prevention threat, beginning with conventional shield absorption and Mana-based absorption; distinguish actual prevented damage from unused capacity, damage reduction and damage redirection. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

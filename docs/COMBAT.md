@@ -999,3 +999,7 @@ User approves a global 30m support threat radius measured from either healer or 
 ## 2026-12-02 — Shared threat redesign Round 16: HP recovery coefficients
 
 User approves effective-HP-restoration threat coefficients: direct/HoT/AoE healing and active self-healing0.50; life steal/life drain0; healing potions0.20; passive HP regeneration and natural out-of-combat recovery0. Individual skill-specific overrides remain supported; coefficients are absolute, not multiplied by another global0.5. Overheal yields zero; apply existing eligible-enemy filters and even distribution. Associated life-drain damage still generates ordinary damage threat independently. AoE routing and HoT attribution remain open. See [THREAT-016](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 17: AoE and HoT routing
+
+User approves independent per-recipient AoE healing threat calculation and distribution, not pooling. Recompute effective healing and eligible enemies (including range and line of sight) on every HoT tick; attribute threat to the original caster. Overlapping eligible enemy sets receive the sum of independently calculated shares. Preserve THREAT-013–016 coefficients and filters; caster death/disconnection/instance-transfer lifecycle remains open. See [THREAT-017](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
