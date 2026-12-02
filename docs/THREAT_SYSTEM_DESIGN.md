@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–12 approved 2026-12-02; healing and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–13 approved 2026-12-02; healing eligibility and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -195,3 +195,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Partial displacement thresholds/scaling, genuinely stacking same-effect instances and simultaneous event ordering remain unresolved implementation/design details. Do not silently change approved defaults to resolve them.
 
 **Next interview:** healing threat, starting with the baseline effective-healing coefficient and enemy distribution. No healing coefficient, distribution, encounter eligibility, overheal rule or self-healing exception is approved in this round. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-013 — Round 13: effective healing threat and even enemy distribution (2026-12-02)
+
+**USER APPROVED** 50% effective healing threat, zero threat from overhealing, individual skill-specific healing threat multipliers, and equal distribution across eligible engaged enemies.
+
+- For each eligible resolved healing contribution: `healingThreatTotal = actualHPRestored * 0.5 * resolvedSkillHealingThreatMultiplier`. Actual HP restored is the final applied amount, clamped to missing HP; attempted healing, excess/overheal, full-health targets and zero restoration contribute zero healing threat. Failed/cancelled/invalid heals with no restoration likewise yield zero.
+- Default healing threat multiplier is 1. Skills must be able to specify their own healing threat multiplier, independently of damage and CC threat modifiers. No specific skill override is approved yet.
+- For N eligible engaged enemies (N > 0), credit `healingThreatTotal / N` to the healer's entry on each eligible enemy's independent threat table. Do not copy the full amount to every enemy. When no eligible enemy exists there is no table to credit; do not bank unassigned threat for future encounters. Preserve fractional precision pending global numerical policy.
+- Example: 4000 effective HP restored at multiplier1 => 2000 total threat; four eligible enemies receive500 each. A nominal4000 heal restoring only3000 HP => 1500 total; four eligible enemies receive375 each. A multiplier2 on the same effective3000 would produce3000 total, illustratively only.
+- Eligibility of the enemy set, multi-recipient AoE aggregation versus per-recipient routing, HoT source/lifecycle, self-heals, life steal, passive regeneration, healing outside combat, shield prevention, attribution when source disappears and special encounter handling are OPEN. Direct healing and actual resolved HP restoration are the approved basis, not authorization to apply the coefficient indiscriminately to every form of recovery.
+- Runtime migration must provide healer/source attribution on resolved healing, deduplicate callbacks and route eligible events through the shared per-enemy tables. Existing source audit found Health.Healed lacks healer attribution; do not assume a working healing-threat hook already exists. No current source re-audit or implementation performed in this round.
+
+**Next interview:** define eligible engaged enemies (healed recipient's engagement, healer/recipient union, party/encounter-wide, or other scope), including whether supporting an ally can add the healer to an existing enemy table. Then resolve recovery sources, AoE/HoT routing and shields. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

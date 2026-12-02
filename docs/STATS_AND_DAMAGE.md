@@ -1675,3 +1675,7 @@ User revises THREAT-010: interrupting a cast generates no additional threat by d
 ## 2026-12-02 — Shared threat redesign Round 12: combined timed CC and displacement
 
 User approves independent threat for genuinely distinct successful timed CC and displacement effects in one action, without duplicate counting. Each resolved effect is credited once; shared movement callbacks/aliases are not extra effects. Interrupts generate zero additional threat. Preserve existing timed CC, displacement equivalents, skill overrides and independent damage threat. Example: 500 damage +450 knockback +1800 stun +0 interrupt =2750 total under the documented level60/150000 HP scenario. See [THREAT-012](THREAT_SYSTEM_DESIGN.md). Next interview: healing threat. Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 13: effective healing threat
+
+User approves `healingThreatTotal = actualHPRestored * 0.5 * resolvedSkillHealingThreatMultiplier`, default multiplier1 with individual skill-specific overrides; overheal generates zero. Divide total evenly among N eligible engaged enemies (N>0), crediting the healer on each table; do not duplicate full threat per enemy. Exact eligibility, AoE/HoT routing and recovery-source exceptions remain open. See [THREAT-013](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
