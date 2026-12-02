@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round22 (2026-12-02). All six rank caps total150, core first-playtest skill progressions established; Hold the Line +20 flat PDEF/MDEF per rank and universal aura targeting documented. Damage/threat coefficients, level gates, attributes, advancement and implementation remain open.
+**Status:** DESIGN IN PROGRESS through Guardian Round23 (2026-12-02). All six skill caps total150 and core progressions established; Provoking Strike guaranteed-hit/noncritical/additional-threat direction and STR coefficient progression approved, revised +6 flat growth proposed pending confirmation. Threat coefficients, level gates, attributes, advancement and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -796,3 +796,32 @@ Defender retains its distinct 12m all-element resistance aura; Guardian's revise
 All six Guardian skill caps still total150 (Provoking Strike30, Intercede20, Challenge20, Iron Guard25, Bulwark30, Hold the Line25). Core numeric progressions now exist for all six; remaining work includes Provoking Strike damage coefficients, Challenge ordinary threat, exact level-rank gates, class attributes, advancement and technical edge cases (Iron Guard storage cap among others).
 
 **Documentation only; no Unity code, builds, tests, assets or deployment changes.**
+
+## GUARDIAN-024 — 2026-12-02 Round 23 Provoking Strike damage direction approved; increase flat rank scaling
+
+After the designer proposed raw Physical damage `10+3*(r-1)+(1.5+0.05*(r-1))*STR`, guaranteed hit against valid targets, no critical hits and additional threat, the user replies **"Yes, but I think maybe increase the flat damage per rank"**.
+
+### Approved direction
+
+- Provoking Strike remains the existing **30-rank, single-target Physical sword attack** with on-successful-hit taunt and Resolve generation. Preserve existing cooldown (15s at rank1 to8s at rank30), taunt (1.5s to4s), and base successful-hit Resolve (+5 to+10) progression.
+- Rank1 flat damage10 and STR coefficient1.50; each extra purchased rank increases the STR coefficient by0.05, reaching2.95 at rank30. Both flat and attribute damage coefficients must improve with purchased skill rank.
+- **Guaranteed hit against a valid target**, i.e. bypass normal hit/evasion accuracy rolls, but do not bypass target validity/range, attack interruption, applicable immunity or other normal execution constraints. Successful shield-absorbed hits still count under the prior approved rule. No taunt or Resolve from an invalid/canceled strike.
+- **Cannot critically hit**. Generate additional ordinary threat beyond the damage-derived threat, as well as the existing taunt against susceptible targets. Exact threat coefficient and its rank progression remain OPEN.
+- User wants **greater flat damage growth than +3 per extra rank**. Do not retain +3 as final. User has not specified the replacement numeric coefficient yet.
+
+### Revised designer proposal, pending confirmation
+
+Suggest doubling flat growth to **+6 per additional purchased rank** without changing the rank1 damage or STR coefficient progression:
+
+`RawPhysicalDamage(r)=10+6*(r-1)+(1.5+0.05*(r-1))*STR`, for purchased rank r=1..30.
+
+| Rank | Proposed flat damage | Approved STR coefficient |
+|---:|---:|---:|
+|1|10|1.50|
+|10|64|1.95|
+|20|124|2.45|
+|30|184|2.95|
+
+Old proposed rank30 flat damage97 increases to184 (+87). The exact **+6 per rank is a designer proposal**, NOT user-approved yet. No double-counting weapon/base damage or implicit changes to normal basic attacks. Apply shared damage mitigation after the raw calculation.
+
+All other Guardian mechanics and six skill rank caps totaling150 remain unchanged. Documentation only; no Unity code, builds, tests or deployment changes.
