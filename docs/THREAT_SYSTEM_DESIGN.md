@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–15 approved 2026-12-02; recovery sources, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–16 approved 2026-12-02; AoE/HoT routing, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -234,3 +234,27 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Solo/cross-party semantics, exact engagement validity, source attribution and AoE/HoT routing remain open.
 
 **Next interview:** which HP recovery sources generate healing threat (self-healing, life steal, consumables, passive regeneration and authored recovery effects). Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-016 — Round 16: HP recovery source coefficients (2026-12-02)
+
+**USER APPROVED** the following default effective-HP-restoration threat coefficients, replacing all earlier illustrative recovery-source values:
+
+| Recovery source | Default threat coefficient |
+| --- | ---: |
+| Direct healing | 0.50 |
+| Healing over time | 0.50 |
+| AoE healing | 0.50 |
+| Active self-healing | 0.50 |
+| Life steal / life drain | 0.00 |
+| Healing potions | 0.20 |
+| Passive HP regeneration | 0.00 |
+| Natural out-of-combat recovery | 0.00 |
+
+- These are absolute threat coefficients per actual HP restored, not multipliers on top of the original 0.5 healing coefficient. Resolve the recovery category once; do not multiply multiple category coefficients together for overlapping descriptions such as an active self-healing HoT.
+- Preserve individual skill-specific overrides. For nonzero defaults retain the THREAT-013 multiplier (default1). The override architecture must also allow explicitly authored replacement coefficients for zero-default sources if approved in future skill design, since multiplying zero cannot produce nonzero threat. Exact configuration schema remains an implementation proposal; no individual override values approved here.
+- Compute effective restoration excluding overheal, then apply the resolved recovery coefficient and applicable skill multiplier. Split generated threat evenly among the eligible party-engaged enemies after THREAT-014 and THREAT-015 filtering (30m, line of sight, same world/instance, living and not resetting); no eligible enemy means no credited threat.
+- Life steal and life drain generate zero recovery threat by default, but any actual associated damage still independently generates THREAT-002 damage threat. Passive regeneration and natural out-of-combat recovery generate no threat by default. Do not alter HP recovery mechanics themselves.
+- Example: 2000 effective HP restored with multiplier1 generates1000 total threat for direct/HoT/AoE or active self-healing,400 for a potion,0 for life steal/drain or passive regeneration. With four eligible enemies, the respective shares are250,100,0. A life-drain attack dealing2000 eligible damage and healing800 HP at defaults produces2000 damage threat and zero recovery threat.
+- Per-recipient versus aggregated AoE routing, per-tick HoT eligibility and source attribution/lifecycle, solo/cross-party semantics, and shield/prevention threat remain open. No Unity source changes, builds, tests, balance validation or Mana changes.
+
+**Next interview:** AoE healing distribution when recipients have different eligible enemy sets, and HoT event-time eligibility/source attribution. Guardian remains paused.

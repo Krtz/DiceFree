@@ -1687,3 +1687,7 @@ User approves party-wide engaged enemy eligibility, explicitly restricted by ran
 ## 2026-12-02 — Shared threat redesign Round 15: support threat radius and visibility
 
 User approves a global 30m support threat radius measured from either healer or healed recipient, mandatory line of sight, active party engagement, same world and instance, living enemies, excluding resetting enemies. Filter and deduplicate before evenly splitting healing threat. Exact LOS reference/raycast and distance metric remain pending; proposed interpretation is one qualifying endpoint satisfying both distance and LOS. Do not pull idle enemies or change effect/cast/leash ranges. See [THREAT-015](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 16: HP recovery coefficients
+
+User approves effective-HP-restoration threat coefficients: direct/HoT/AoE healing and active self-healing0.50; life steal/life drain0; healing potions0.20; passive HP regeneration and natural out-of-combat recovery0. Individual skill-specific overrides remain supported; coefficients are absolute, not multiplied by another global0.5. Overheal yields zero; apply existing eligible-enemy filters and even distribution. Associated life-drain damage still generates ordinary damage threat independently. AoE routing and HoT attribution remain open. See [THREAT-016](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
