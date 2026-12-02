@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–4 approved 2026-12-02; CC category weights and resolution rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–5 approved 2026-12-02; CC immunity, tenacity and resolution rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -69,3 +69,22 @@ For each eligible resolved damage packet against an enemy, ordinary damage threa
 - These are first-playtest parameters, not measured balance results. Previous 1% and 20-per-level illustrative values are superseded. No category weights, grant timing, CC immunity or resisted-control handling, refresh/overlap, early removal, stacking or ability-specific CC threat overrides are approved by this numerical decision.
 
 **Next interview:** relative CC category weights, including how to distinguish full incapacitation from movement/attack/cast restrictions and partial hindrance. Then resolve immunity, tenacity and grant timing. Guardian remains paused. No Unity source, builds, tests or Mana changes.
+
+## THREAT-005 — Round 5: CC category weights and explicit skill overrides (2026-12-02)
+
+**USER APPROVED** the four proposed default CC category weights, explicitly emphasizing that individual skills must be able to override their default category weight.
+
+| Category | Default weight | Examples |
+| --- | ---: | --- |
+| Hard CC | 1.00 | Stun, freeze, fear, sleep |
+| Action restriction | 0.60 | Silence, disarm |
+| Movement restriction | 0.40 | Root, immobilize |
+| Soft CC | 0.20 | Slow, blind, attack-speed reduction |
+
+Preserve THREAT-004: `CCThreat = min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * resolvedCCWeight`. Category weight is a global default, not a mandatory constant or hard upper limit. Each individually authored skill must be able to explicitly replace its default CC weight, including lower or higher values. Resolve the override once, before calculating the contribution; do not multiply default and replacement weight together. An unset override inherits the category default. No particular class-specific override value is approved yet; implementation must support the feature rather than hardcoding skill/class exceptions. Rank-dependent overrides remain available for future explicit design, not an approved change to any existing skill.
+
+Class examples from the discussion are illustrative; classify based on actual resolved effects rather than ability names. Taunts, instantaneous interrupts, knockbacks, pulls and ordinary stat debuffs remain separate design topics; do not automatically assign a duration-based category to them. Ordinary damage threat remains an independent contribution under THREAT-002. The proposed category weights do not resolve multiple simultaneous CC effects, repeated applications, refreshes, immunity, tenacity, early removal, or whether threat is credited upfront or over time.
+
+Example (level60, enemy150000 HP, three-second control): unweighted basis2700; hard CC2700, action restriction1620, movement restriction1080, soft CC540. A hypothetical explicit skill weight of 2.0 produces5400 rather than multiplying the category default; this is illustrative only, not a class balance approval.
+
+**Next interview:** CC immunity and tenacity, including whether valid but immune control attempts earn any separate threat. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

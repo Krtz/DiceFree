@@ -1643,3 +1643,7 @@ User selects hybrid CC threat scaling: enemy maximum HP as the basis, with a cas
 ## 2026-12-02 — Shared threat redesign Round 4: CC scaling coefficients approved
 
 User approves `CCThreat = min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * ccCategoryWeight`. Free-text revision to **15** supersedes the form's 20; apply cap per second before duration and category weight. At level150 the unweighted ceiling is2250/sec. Category weights, immunity/tenacity, grant timing and overlap remain open. See [THREAT-004](THREAT_SYSTEM_DESIGN.md). Round 2 damage threat unchanged; Guardian paused. Documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 5: CC categories and skill overrides
+
+User approves default CC threat weights: hard CC1.0 (stun/freeze/fear/sleep), action restriction0.6 (silence/disarm), movement restriction0.4 (root/immobilize), soft CC0.2 (slow/blind/attack-speed reduction). **Individual skills must support explicit replacement of the default category weight**, higher or lower; unset inherits default. No individual override value approved yet. Apply resolved weight after the THREAT-004 per-second cap and duration; ordinary damage threat remains separate. Immunity, tenacity, refresh/overlap and grant timing remain open. See [THREAT-005](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
