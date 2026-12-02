@@ -1667,3 +1667,7 @@ User approves independent threat for genuinely distinct successfully applied CC 
 ## 2026-12-02 — Shared threat redesign Round 10: instantaneous CC threat
 
 User approves a uniform 0.5s equivalent threat duration for successful interrupts, knockups, pulls, knockbacks and other forced displacement. Individual skills may replace their default equivalent duration. Formula: `min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * resolvedEquivalentSeconds`. Equivalent seconds are not actual CC duration. Failed/immune effects earn zero instantaneous threat; ordinary damage threat is independent. Combined effects and causal deduplication remain open. See [THREAT-010](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 11: interrupts yield zero additional threat
+
+User revises THREAT-010: interrupting a cast generates no additional threat by default, whether explicit or incidental. Interrupt equivalent duration0.0s; other approved instantaneous displacement defaults remain0.5s. No exceptional interrupt-specific override is approved; retain general skill override architecture. Ordinary damage and qualifying CC/displacement remain independent of interrupt credit. Combined timed/displacement causal rules remain open. See [THREAT-011](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

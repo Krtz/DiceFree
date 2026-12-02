@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–10 approved 2026-12-02; combined CC causal deduplication and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–10 and Round 11 interrupt revision approved 2026-12-02; combined timed/displacement CC and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -147,13 +147,13 @@ Retain the approved THREAT-004 and THREAT-005 formula:
 
 ## THREAT-010 — Round 10: instantaneous CC equivalent duration (2026-12-02)
 
-**USER APPROVED** equivalent threat durations of **0.5 seconds each** for interrupt, knockup, pull, knockback and other forced displacement. These replace all previously proposed illustrative values. Individual skills must be able to override these defaults. Only successfully executed effects generate instantaneous CC threat.
+**HISTORICAL ROUND 10 APPROVAL (interrupt default superseded by THREAT-011):** equivalent threat durations of **0.5 seconds each** for interrupt, knockup, pull, knockback and other forced displacement. These replace all previously proposed illustrative values. Individual skills must be able to override these defaults. Only successfully executed effects generate instantaneous CC threat.
 
 `instantCCThreat = min(0.0075 * enemyMaxHP, 15 * applyingCasterCurrentClassLevel) * resolvedEquivalentSeconds`
 
 | Instantaneous effect | Default equivalent seconds |
 | --- | ---: |
-| Successful interrupt | 0.5 |
+| Successful interrupt | 0.5 (historical; now 0.0 per THREAT-011) |
 | Successful knockup | 0.5 |
 | Successful pull | 0.5 |
 | Successful knockback | 0.5 |
@@ -165,5 +165,18 @@ Retain the approved THREAT-004 and THREAT-005 formula:
 - Level60 caster versus enemy150000 HP: unweighted basis900/sec, default successful instantaneous effect450 threat. Level150 caster versus enemy1000000 HP: basis2250/sec, default1125 threat. Ordinary damage threat is independent.
 - Preserve THREAT-001 through THREAT-009; do not change actual CC duration, movement, stacking or interrupt behavior.
 - Whether one causal action that interrupts via displacement, or applies timed CC via an instantaneous effect, earns both contributions remains OPEN. Do not assume all callbacks are separate successes or that all distinct authored effects should be collapsed. Resolve causal deduplication and combined timed/instantaneous effects in Round 11 before implementation.
+
+Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-011 — Round 11: interrupts do not generate additional threat by default (2026-12-02)
+
+**USER REVISION:** "interrupting a cast should not generate extra threat". This supersedes THREAT-010's 0.5-second default for successful interrupts.
+
+- Interrupting an active cast/channel generates **zero additional threat by default**, whether an explicitly authored interrupt or an incidental consequence of stun, knockback, pull, knockup or another effect.
+- The default interrupt equivalent duration is now **0.0 seconds**. Successful knockup, pull, knockback and other forced displacement retain their 0.5-second defaults. The underlying interrupt mechanics are unchanged.
+- Preserve the previously approved ability-specific override architecture, but no interrupt-specific nonzero override is approved by this round; do not assign any such override merely because a skill explicitly interrupts. Any future exceptional interrupt threat would require explicit skill-design approval. This is the interpretation of the new default alongside the existing override requirement, not a separately approved exception.
+- Ordinary damage threat, eligible duration-based CC threat, and eligible displacement threat remain independent. Example: a default successful knockback interrupting a cast earns 0.5 equivalent seconds for displacement and 0 for interruption; a successful two-second stun interrupting a cast earns its eligible stun threat, with no additional interrupt contribution.
+- Do not award extra threat for duplicate callbacks describing the same resolved effect. Whether genuinely distinct timed and instantaneous effects within a single action both earn threat, or only explicitly authored effects count, remains OPEN; the user has not selected an overall Round 11 option. Preserve THREAT-009 independent distinct CC and deduplication rules.
+- Next interview: resolve combined timed and displacement effects, then move to healing threat.
 
 Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
