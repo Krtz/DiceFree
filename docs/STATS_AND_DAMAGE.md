@@ -1671,3 +1671,7 @@ User approves a uniform 0.5s equivalent threat duration for successful interrupt
 ## 2026-12-02 — Shared threat redesign Round 11: interrupts yield zero additional threat
 
 User revises THREAT-010: interrupting a cast generates no additional threat by default, whether explicit or incidental. Interrupt equivalent duration0.0s; other approved instantaneous displacement defaults remain0.5s. No exceptional interrupt-specific override is approved; retain general skill override architecture. Ordinary damage and qualifying CC/displacement remain independent of interrupt credit. Combined timed/displacement causal rules remain open. See [THREAT-011](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 12: combined timed CC and displacement
+
+User approves independent threat for genuinely distinct successful timed CC and displacement effects in one action, without duplicate counting. Each resolved effect is credited once; shared movement callbacks/aliases are not extra effects. Interrupts generate zero additional threat. Preserve existing timed CC, displacement equivalents, skill overrides and independent damage threat. Example: 500 damage +450 knockback +1800 stun +0 interrupt =2750 total under the documented level60/150000 HP scenario. See [THREAT-012](THREAT_SYSTEM_DESIGN.md). Next interview: healing threat. Guardian paused; documentation only.

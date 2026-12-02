@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–10 and Round 11 interrupt revision approved 2026-12-02; combined timed/displacement CC and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–12 approved 2026-12-02; healing and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -180,3 +180,18 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Next interview: resolve combined timed and displacement effects, then move to healing threat.
 
 Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-012 — Round 12: independent timed CC and displacement, no duplicate counting (2026-12-02)
+
+**USER APPROVED option A:** independent threat for genuinely distinct successful timed CC and displacement effects, without duplicate counting. Interrupts generate zero additional threat.
+
+- A successfully applied timed CC effect and a genuinely distinct successfully executed displacement effect may each generate their own threat contribution against the same enemy, even when produced by one skill resolution. Ordinary damage threat is independent of both.
+- Preserve THREAT-004 through THREAT-009 for timed CC: post-Tenacity duration, instant credit, category weights or skill overrides, cross-caster extension-only accounting for the same nonstacking effect, and independent genuinely distinct effects.
+- Preserve THREAT-010 displacement equivalents (0.5s default for knockup, pull, knockback and other forced displacement) and skill-specific replacement support. Failed or immune displacement gives no displacement threat.
+- Interrupting a cast/channel adds zero threat, whether explicit or incidental. Do not assign a nonzero interrupt contribution; any hypothetical future exception would require a separate explicit user-approved design revision. This reaffirms THREAT-011 and supersedes the original THREAT-010 interrupt default.
+- Count each resolved effect once, not once per internal callback, alias, status notification or movement implementation. A single knockup must not also earn a knockback/other displacement contribution merely because it uses shared forced-movement code. A distinct timed stun applied by the same attack can earn its own eligible threat.
+- Implementation must retain causal action/effect identity and target/source attribution to distinguish genuinely distinct successful effects from multiple reports of one effect. Do not change actual status/displacement behavior or invent additional successful effects for threat accounting.
+- Example: level60 caster, enemy150000 HP, 500 eligible damage at multiplier1, successful default knockback and successful fresh 2s hard stun at weight1, plus interrupted cast: damage500 + displacement450 + stun1800 + interrupt0 = 2750 total threat.
+- Partial displacement thresholds/scaling, genuinely stacking same-effect instances and simultaneous event ordering remain unresolved implementation/design details. Do not silently change approved defaults to resolve them.
+
+**Next interview:** healing threat, starting with the baseline effective-healing coefficient and enemy distribution. No healing coefficient, distribution, encounter eligibility, overheal rule or self-healing exception is approved in this round. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
