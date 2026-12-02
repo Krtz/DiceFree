@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–2 approved 2026-12-02. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–3 design directions approved 2026-12-02; numerical CC tuning pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -43,3 +43,16 @@ For each eligible resolved damage packet against an enemy, ordinary damage threa
 - This replaces the existing HP-loss-only ordinary threat baseline for the future shared system. It does NOT approve Guardian's pending skill-specific threat multipliers, healing coefficient, CC formula, or any changes to damage mitigation itself.
 
 **Next interview:** crowd-control threat. User already approved qualitatively elevated threat for stuns and similar CC in Round 1. Exact scaling, qualifying effects, immunity, duration, refresh and overlap remain open. No Unity source changes, tests or balance validation. Guardian remains paused; Mana regeneration untouched.
+
+## THREAT-003 — Round 3: hybrid crowd-control threat scaling (2026-12-02)
+
+**USER SELECTS E (hybrid)** and proposes combining C (enemy maximum HP) with a cap derived from D (caster level): "what if we do C but with a cap of D? or something like that?" Record the selected hybrid direction, not a finalized numerical cap.
+
+- Crowd-control threat should scale with the controlled enemy's maximum HP, subject to a caster-level-dependent ceiling, to prevent high-HP bosses from producing disproportionate threat.
+- CC threat is intended as a separate additional contribution to ordinary damage threat, including for non-damaging CC. This is the presented design direction, not a signed-off exact implementation formula.
+- **Proposed first-playtest structure for next discussion:** `CCThreat = min(enemyMaxHP * hpCoefficientPerSecond, casterLevelCapPerSecond) * effectiveDuration * ccWeight`. Apply the cap to the per-second basis before duration and category weight so longer and stronger control remain meaningful; this specific cap ordering is a designer proposal, not explicitly approved yet.
+- **Numerical values remain OPEN:** enemy HP coefficient, caster-level cap function (linear or otherwise), class level vs other progression metric, CC category weights, any ability-specific modifiers. Do not treat the previous illustrative 1% coefficient or category weights as approved.
+- Eligibility, effective duration, immunity/tenacity, partial resist, refresh/overlap, early removal, and grant timing remain undecided. Do not grant threat for unsuccessful CC by default until the immunity round is resolved. No change to taunt-immune boss threat direction from THREAT-001.
+- Existing Round 1 distance thresholds, forced taunt direction, Psion image transfer direction and Round 2 shield-inclusive ordinary damage basis remain unchanged.
+
+**Next interview:** choose caster-level ceiling and enemy-HP coefficient, then resolve CC categories and unsuccessful/shortened control. Guardian remains paused. Documentation only; no Unity changes, builds, tests, Mana changes or measured balance results.

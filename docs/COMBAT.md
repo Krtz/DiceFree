@@ -943,3 +943,7 @@ The user selected WoW-style melee/ranged switching thresholds (110%/130%), real 
 ## 2026-12-02 — Shared threat redesign Round 2: damage basis approved
 
 User selects actual HP loss PLUS actual post-mitigation damage prevented by eligible shields, with baseline 1:1 threat and ability-specific multipliers: `T=(actualHpLoss+shieldPreventedDamage)*abilityThreatMultiplier`, default multiplier1. Shield-prevented damage is damage absorbed, NOT shield capacity consumed; count once, including fully absorbed valid hits. Ordinary mitigation, misses, invalid/canceled hits and overkill do not count. This supersedes historical HP-loss-only ordinary threat for the planned system; separate CC, taunt, healing and support threat rules remain undecided. Runtime must expose resolved shield absorption even without positive HP loss. See [THREAT-002](THREAT_SYSTEM_DESIGN.md#threat-002--round-2-shield-inclusive-ordinary-damage-threat-2026-12-02). Guardian paused; documentation only, no Mana or Unity changes.
+
+## 2026-12-02 — Shared threat redesign Round 3: hybrid CC scaling direction
+
+User selects hybrid CC threat scaling: enemy maximum HP as the basis, with a caster-level-dependent cap to prevent disproportionate boss threat. Exact HP coefficient, cap function, duration/cap ordering, category weights and immunity/refresh rules remain pending. See [THREAT-003](THREAT_SYSTEM_DESIGN.md). Round 2 damage threat unchanged; Guardian paused. Documentation only.
