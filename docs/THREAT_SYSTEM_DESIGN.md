@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–8 approved 2026-12-02; distinct CC overlap and replacement rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–9 approved 2026-12-02; instantaneous control and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -131,3 +131,16 @@ Retain the approved THREAT-004 and THREAT-005 formula:
 - Different categories, different effect identities, stronger/weaker replacement, genuinely stacking effects, simultaneous attribution, instantaneous interrupts/displacement and ordinary stat debuffs remain open. No blanket full-credit or suppression rule for distinct overlapping effects is approved here.
 
 **Next interview:** overlapping distinct CC effects and stronger/weaker replacements, then instantaneous control. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-009 — Round 9: independent distinct CC and extension-only strength replacements (2026-12-02)
+
+**USER APPROVED** option A for distinct overlapping CC (independent threat for genuinely distinct successfully applied effects) and option B for stronger versions of the same nonstacking effect (additional duration only).
+
+- Genuinely distinct CC effects each independently generate their eligible instant threat under THREAT-004 through THREAT-008, even when their durations overlap or they belong to the same broad category. A root and stun, or silence and disarm, are distinct effects. Do not subtract overlapping category weights or suppress threat merely because another distinct control is active. Each effect must actually apply successfully.
+- Stronger/weaker magnitudes of the same nonstacking effect share the same canonical threat deduplication identity across all casters. A 20% movement slow and a 50% movement slow are not independent threat effects solely because their strengths differ.
+- For a successful replacement or refresh within that identity, credit only `max(0, effectiveRemainingAfterApplication - effectiveRemainingBeforeApplication)` seconds, using the applying caster's level and resolved skill-specific weight. A strength upgrade alone earns no new CC threat; no strength-difference bonus or full replacement credit. A rejected weaker effect earns zero; a successfully extended expiry earns credit for only its extension.
+- Example: level60 caster, enemy150000 HP, root5s and distinct stun3s both successfully applied at default weights: root earns1800, stun earns2700, independently. Same enemy and caster, existing slow20% with3s remaining replaced by slow50% lasting5s: new caster earns360 CC threat at default soft weight0.2 (2s extension); equal expiry earns0 regardless of strength upgrade.
+- Preserve actual post-Tenacity duration, immediate award, no retroactive refund, zero CC threat on failed/immune applications, and ordinary damage threat independence. Do not alter the actual status stacking, suppression, magnitude or replacement rules; use their resolved outcomes. Skill-specific category-weight overrides remain supported, but do not bypass same-effect deduplication.
+- Genuinely stacking instances of the same effect, precise simultaneous event ordering, instantaneous interrupts/displacement and ordinary stat debuffs remain open. No new CC classification or stacking behavior is authorized.
+
+**Next interview:** instantaneous control (successful interrupts, knockbacks, pulls and other displacement) and how to express their threat without an actual duration. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

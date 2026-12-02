@@ -1659,3 +1659,7 @@ User approves instant CC threat on successful application using resolved post-Te
 ## 2026-12-02 — Shared threat redesign Round 8: extension-only CC refresh threat
 
 User approves additional-duration-only CC threat on identical nonstacking effect refreshes **across all casters**. Credit `max(0, effectiveRemainingAfter - effectiveRemainingBefore)` seconds, using actual post-Tenacity status outcome and the applying caster's level/skill weight, immediately to that caster. No duplicate credit for already covered duration; fresh application before=0. This does not change CC stacking mechanics or resolve distinct overlapping effects/strength replacements. See [THREAT-008](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 9: distinct overlapping CC and strength replacements
+
+User approves independent threat for genuinely distinct successfully applied CC effects, even with overlapping duration or the same category. Stronger/weaker magnitudes of the same nonstacking effect share a canonical cross-caster deduplication identity: award only actual additional duration under THREAT-008, with no strength-upgrade bonus. Preserve skill-specific weights, post-Tenacity resolution and separate damage threat. Actual status stacking rules unchanged; instantaneous control and same-effect stacking remain open. See [THREAT-009](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
