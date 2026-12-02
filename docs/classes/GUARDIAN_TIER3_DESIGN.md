@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round21 (2026-11-30). All six skill rank caps total150; Provoking Strike, Intercede, Challenge, Bulwark AND Iron Guard core first-playtest numeric progression now approved. Hold the Line ally aura DEF coefficients, class skill damage/threat coefficients, level gates, quest and Unity implementation still open.
+**Status:** DESIGN IN PROGRESS through Guardian Round22 (2026-12-02). All six rank caps total150, core first-playtest skill progressions established; Hold the Line +20 flat PDEF/MDEF per rank and universal aura targeting documented. Damage/threat coefficients, level gates, attributes, advancement and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -765,3 +765,34 @@ Guardian **six skill rank caps total150**: ProvokingStrike30, Intercede20, Chall
 Agree Guardian Hold the Line's **25-rank flat Physical+Magical Defense bonus to nearby allies in12m aura** (including whether Guardian counts as beneficiary, overlap/stacking and how strong the rank25 aura should become). Keep it flat DEF, distinct from Defender TierII elemental-resistance aura. Only after user signoff on these amounts should a full-rank class balance pass be considered.
 
 **DOCUMENTATION ONLY. No Unity C# gameplay, assets, scenes, unit tests, playtest/builds, branches merges, quests or deployment modified.**
+
+## GUARDIAN-023 — 2026-12-02 Round 22 Hold the Line first-playtest defense progression and universal aura recipient rule
+
+User responds to the proposed +25 flat PDEF/MDEF per rank: **"hmmm, maybe +20 per rank?"**, and explicitly confirms that **"Guardian themselves and nearby allies"** is the universal default rule for all auras, except hostile auras, with individual exceptions possible.
+
+### Hold the Line: first-playtest balance
+
+Use the user's revised **+20 flat Physical Defense AND +20 flat Magical Defense per purchased rank**, rather than the earlier +25 proposal. This is a provisional playtest balance choice, not a permanent guarantee against later tuning.
+
+| Mechanic | Rank 1 | Rank 25 (cap) |
+| --- | ---: | ---: |
+| Flat Physical Defense to each eligible recipient | +20 | +500 |
+| Flat Magical Defense to each eligible recipient | +20 | +500 |
+| Radius centered on Guardian | 12m | 12m |
+| Personal Resolve generation bonus | +3.5% | +87.5% |
+
+For purchased rank `r=1..25`: aura PDEF bonus = aura MDEF bonus = `20*r` flat stat points; personal Resolve generation multiplier = `1+0.035*r`. Rank0 supplies no purchased-rank benefit. The aura benefits Guardian THEMSELVES and nearby eligible allies. The Resolve generation multiplier is personal to the Guardian who purchased the passive; it is not an allied resource-generation aura. No activation cost or new cooldown is introduced. Guardian retains its previously approved multiplicative self-cast Intercede incoming-damage Resolve interaction, reaching 3x potential incoming gain at both caps before ordinary resource limits.
+
+Retain the existing global strongest-eligible-same-stacking-identity aura rule (see [Stats and Damage](../STATS_AND_DAMAGE.md)); overlapping copies of Guardian Hold the Line are not additive. This is application of the existing global stacking policy, not a newly independent user decision about stacking; the current reply explicitly confirms the recipient rule. Different authored aura identities and explicitly defined exceptions follow existing global rules.
+
+### Global rule, explicitly user confirmed
+
+**All friendly/supportive auras by default affect their caster AND nearby eligible allies. Hostile auras instead affect eligible enemies within their area.** A specifically authored skill may explicitly override the default recipient rule. Do not silently exclude the caster from a friendly aura just because a description says "allies"; do not make a hostile aura damage or debuff its own caster or allies by default. Existing range, target eligibility, stacking identity and documented skill-specific exceptions remain intact. This is a global targeting rule for current and future classes, not just Guardian. See [Stats and Damage: aura targeting](../STATS_AND_DAMAGE.md#aura-targeting-global-default).
+
+Defender retains its distinct 12m all-element resistance aura; Guardian's revised +20 flat dual-defense/rank is not a change to Defender's effect. No existing game code is modified in this design round; implementation should audit existing aura recipient selection against the new explicit global rule while respecting authored exceptions.
+
+### Remaining design
+
+All six Guardian skill caps still total150 (Provoking Strike30, Intercede20, Challenge20, Iron Guard25, Bulwark30, Hold the Line25). Core numeric progressions now exist for all six; remaining work includes Provoking Strike damage coefficients, Challenge ordinary threat, exact level-rank gates, class attributes, advancement and technical edge cases (Iron Guard storage cap among others).
+
+**Documentation only; no Unity code, builds, tests, assets or deployment changes.**

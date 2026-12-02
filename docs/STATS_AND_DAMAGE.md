@@ -741,6 +741,12 @@ Reflected/thorns damage does not trigger ordinary lifesteal, on-hit, reflection 
 
 This prevents recursive/proc-loop nonsense while preserving room for intentionally stupid builds later.
 
+## Aura targeting (global default)
+
+**2026-12-02 — explicitly user-confirmed universal rule (Guardian Round22):** Friendly/supportive auras affect **the caster themselves AND nearby eligible allies** by default. Hostile auras instead affect **eligible enemies** within their area. A specifically authored skill can explicitly override this default; existing documented exceptions remain valid. A friendly aura description saying "allies" alone does not exclude its caster. Do not default hostile auras to affecting their own caster or allies.
+
+This rule applies across all existing and future classes, not only Guardian. It determines recipients, not aura magnitude, radius, party eligibility, stacking identity, resource gain, or whether distinct effects stack; those retain their authored/global rules. Example: Guardian Hold the Line grants its caster and eligible allies in its 12m aura +20 flat PDEF and +20 flat MDEF per purchased rank (up to +500 each at rank25, provisional first-playtest balance). Its separate Resolve multiplier remains personal. Defender Hold the Line retains its own elemental-resistance effect. Audit recipient selection in implementation without overwriting explicit exceptions. This is a documentation approval, not a claim that every existing runtime aura has already been audited or changed. See [Guardian Round22](classes/GUARDIAN_TIER3_DESIGN.md).
+
 ## Aura stacking
 
 Auras/effects with the same stacking identity do **not** normally stack by multiplying copies from several players.
