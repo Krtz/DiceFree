@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN IN PROGRESS through Guardian Round23 (2026-12-02). All six skill caps total150 and core progressions established; Provoking Strike guaranteed-hit/noncritical/additional-threat direction and STR coefficient progression approved, revised +6 flat growth proposed pending confirmation. Threat coefficients, level gates, attributes, advancement and implementation remain open.
+**Status:** DESIGN IN PROGRESS through Guardian Round24 (2026-12-02). All six skill caps total150, core first-playtest skill progressions established; Provoking Strike raw damage formula with +15 flat growth and rank-scaling STR coefficient approved. Threat coefficients, level gates, attributes, advancement and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -825,3 +825,33 @@ Suggest doubling flat growth to **+6 per additional purchased rank** without cha
 Old proposed rank30 flat damage97 increases to184 (+87). The exact **+6 per rank is a designer proposal**, NOT user-approved yet. No double-counting weapon/base damage or implicit changes to normal basic attacks. Apply shared damage mitigation after the raw calculation.
 
 All other Guardian mechanics and six skill rank caps totaling150 remain unchanged. Documentation only; no Unity code, builds, tests or deployment changes.
+
+## GUARDIAN-025 — 2026-12-02 Round 24 Provoking Strike +15 flat damage per additional rank approved
+
+User chooses **"i think +15 damage per rank"** in response to Round23's pending flat-growth proposal. This selects **+15 flat raw Physical damage per additional purchased skill rank** instead of the previous +6 designer proposal or original +3. Keep the approved rank1 flat10, STR coefficient1.50 and +0.05 STR coefficient per additional rank.
+
+### Approved first-playtest raw damage formula
+
+For purchased Provoking Strike rank `r=1..30`:
+
+`RawPhysicalDamage(r)=10+15*(r-1)+(1.5+0.05*(r-1))*STR`
+
+| Purchased rank | Flat raw damage | STR coefficient |
+|---:|---:|---:|
+|1|10|1.50|
+|10|145|1.95|
+|20|295|2.45|
+|30|445|2.95|
+
+Example at STR300, rank30: raw Physical damage = 445 + 2.95*300 = **1330**, before applicable enemy mitigation. This is a first-playtest calculation, not measured runtime DPS.
+
+### Preserve previously approved mechanics
+
+- Single-target Physical sword skill; guaranteed hit on a valid target, cannot crit, additional ordinary threat beyond damage-derived threat.
+- Rank1->30 cooldown15s->8s, forced taunt1.5s->4s on susceptible targets, Resolve+5->+10 once on successful hit (including shield absorption). Hold the Line personal Resolve multiplier applies; self-target Intercede incoming-damage-only bonus does not.
+- Both flat and attribute damage coefficients increase with each purchased rank. Follow the shared raw damage/mitigation pipeline and avoid double-counting weapon damage.
+- Exact additional threat magnitude/progression and Challenge's ordinary threat coefficients remain open. No changes to basic attacks, other skill rank progressions, global aura rules, or all-six caps totaling150.
+
+This supersedes the pending +6 flat-growth suggestion in GUARDIAN-024. User selected the replacement number; no extra approval required for this first-playtest formula. Later tuning through actual playtesting remains possible.
+
+**Documentation only: no Unity source, assets, builds, tests, branch merges or deployment changed.**
