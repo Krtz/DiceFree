@@ -1651,3 +1651,7 @@ User approves default CC threat weights: hard CC1.0 (stun/freeze/fear/sleep), ac
 ## 2026-12-02 — Shared threat redesign Round 6: CC immunity and actual duration
 
 User approves actual effective CC duration only: duration reductions from Tenacity reduce CC threat proportionally; fully immune/resisted, missed, invalid and cancelled CC gives zero additional CC threat. No minimum floor or immunity coefficient. Preserve `min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * resolvedCCWeight`, category defaults and explicit skill overrides. Ordinary damage threat remains independent, and taunt-immune boss threat follows separate taunt rules. Grant timing, refresh/overlap and early-removal behavior remain open. See [THREAT-006](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 7: instant CC threat
+
+User approves instant CC threat on successful application using resolved post-Tenacity duration. Credit the eligible contribution immediately, rather than continuously or in a hybrid split; later early removal does not retroactively revoke it. Preserve THREAT-004 through THREAT-006 coefficients, skill overrides and zero CC threat on failed/immune applications. Refresh/extension deduplication and overlapping/multiple-source control remain open. See [THREAT-007](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

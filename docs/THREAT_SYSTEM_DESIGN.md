@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–6 approved 2026-12-02; CC grant timing, refresh and overlap rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–7 approved 2026-12-02; CC refresh and overlap rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -104,3 +104,16 @@ Retain the approved THREAT-004 and THREAT-005 formula:
 - Example: level60 caster, enemy250000 HP, intended3s hard CC, weight1.0 => base900 threat/sec. Full3s =2700; reduced to1.5s =1350; fully immune =0. No damage contribution included in these examples.
 
 **Next interview:** grant timing, refreshes, extensions, overlaps, early removal and source attribution. Actual duration is the approved basis, but whether it is measured upfront as resolved duration or continuously as realized uptime, and how repeated applications are deduplicated, still requires a design decision. Do not treat either timing implementation as approved yet. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-007 — Round 7: instant CC threat on successful application (2026-12-02)
+
+**USER APPROVED option A:** instant CC threat based on successfully applied post-Tenacity duration.
+
+- Credit the entire eligible CC threat contribution immediately upon successful status application, using the resolved post-Tenacity duration, not intended pre-resolution duration or continuously realized uptime.
+- Retain the approved formula `CCThreat = min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * resolvedCCWeight`, category defaults and explicit skill weight overrides. This is separate from ordinary damage threat.
+- Fully immune/resisted, missed, invalid and cancelled CC applications yield zero CC threat; taunts retain their separate rules.
+- As presented in option A, subsequent early removal of an initially successful effect does not retroactively revoke its awarded threat. No continuous accrual or hybrid grant is selected.
+- Example: level60 caster, enemy150000 HP, successfully applied3s hard CC, weight1.0 => 2700 additional threat at application, not 900/sec over three seconds. If Tenacity reduces duration to1.5s, immediately award1350. If fully immune, award0.
+- Refresh/extension deduplication remains OPEN. The previous recommendation to credit only extra duration beyond existing remaining duration was a proposal, not explicitly approved by the selection of instant timing. Multiple sources, overlapping categories, strength upgrades, replacement, reapplication and credit ownership still require design. Do not blindly award full duration on every refresh.
+
+**Next interview:** refresh and extension threat, then overlapping control and multiple casters. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
