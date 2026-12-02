@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–5 approved 2026-12-02; CC immunity, tenacity and resolution rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–6 approved 2026-12-02; CC grant timing, refresh and overlap rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -88,3 +88,19 @@ Class examples from the discussion are illustrative; classify based on actual re
 Example (level60, enemy150000 HP, three-second control): unweighted basis2700; hard CC2700, action restriction1620, movement restriction1080, soft CC540. A hypothetical explicit skill weight of 2.0 produces5400 rather than multiplying the category default; this is illustrative only, not a class balance approval.
 
 **Next interview:** CC immunity and tenacity, including whether valid but immune control attempts earn any separate threat. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-006 — Round 6: actual CC duration only; no immunity threat (2026-12-02)
+
+**USER APPROVED option A:** actual CC duration only, no CC threat against immune enemies. Missed, invalid and cancelled abilities generate zero CC threat.
+
+Retain the approved THREAT-004 and THREAT-005 formula:
+`CCThreat = min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * resolvedCCWeight`.
+
+- Full successful control uses its full effective duration. Tenacity or other duration reductions decrease the duration used by the CC threat calculation. Do not use intended pre-tenacity duration when the effect is shortened.
+- Fully immune or completely resisted CC has zero effective duration and contributes **zero additional CC threat**. No minimum threat floor, separate immunity retention coefficient, or full intended-duration fallback is authorized.
+- Missed, invalid, cancelled or otherwise unsuccessful CC generates zero CC threat. Independent damage threat still follows THREAT-002 for any separately successful damage packet; an immune stun attached to a damaging attack does not erase its valid ordinary damage threat.
+- Taunts are separate: preserve THREAT-001, where valid taunt attempts against taunt-immune bosses can generate substantial numerical threat despite failure of forced targeting. Do not generalize the CC immunity rule to taunts.
+- Preserve the four approved category weights and explicit skill-specific weight overrides. This round does not establish a universal Tenacity formula; consume the actual resolved duration from the shared status system.
+- Example: level60 caster, enemy250000 HP, intended3s hard CC, weight1.0 => base900 threat/sec. Full3s =2700; reduced to1.5s =1350; fully immune =0. No damage contribution included in these examples.
+
+**Next interview:** grant timing, refreshes, extensions, overlaps, early removal and source attribution. Actual duration is the approved basis, but whether it is measured upfront as resolved duration or continuously as realized uptime, and how repeated applications are deduplicated, still requires a design decision. Do not treat either timing implementation as approved yet. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

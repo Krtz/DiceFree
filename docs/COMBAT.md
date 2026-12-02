@@ -955,3 +955,7 @@ User approves `CCThreat = min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel)
 ## 2026-12-02 — Shared threat redesign Round 5: CC categories and skill overrides
 
 User approves default CC threat weights: hard CC1.0 (stun/freeze/fear/sleep), action restriction0.6 (silence/disarm), movement restriction0.4 (root/immobilize), soft CC0.2 (slow/blind/attack-speed reduction). **Individual skills must support explicit replacement of the default category weight**, higher or lower; unset inherits default. No individual override value approved yet. Apply resolved weight after the THREAT-004 per-second cap and duration; ordinary damage threat remains separate. Immunity, tenacity, refresh/overlap and grant timing remain open. See [THREAT-005](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 6: CC immunity and actual duration
+
+User approves actual effective CC duration only: duration reductions from Tenacity reduce CC threat proportionally; fully immune/resisted, missed, invalid and cancelled CC gives zero additional CC threat. No minimum floor or immunity coefficient. Preserve `min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * resolvedCCWeight`, category defaults and explicit skill overrides. Ordinary damage threat remains independent, and taunt-immune boss threat follows separate taunt rules. Grant timing, refresh/overlap and early-removal behavior remain open. See [THREAT-006](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
