@@ -971,3 +971,7 @@ User approves additional-duration-only CC threat on identical nonstacking effect
 ## 2026-12-02 — Shared threat redesign Round 9: distinct overlapping CC and strength replacements
 
 User approves independent threat for genuinely distinct successfully applied CC effects, even with overlapping duration or the same category. Stronger/weaker magnitudes of the same nonstacking effect share a canonical cross-caster deduplication identity: award only actual additional duration under THREAT-008, with no strength-upgrade bonus. Preserve skill-specific weights, post-Tenacity resolution and separate damage threat. Actual status stacking rules unchanged; instantaneous control and same-effect stacking remain open. See [THREAT-009](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 10: instantaneous CC threat
+
+User approves a uniform 0.5s equivalent threat duration for successful interrupts, knockups, pulls, knockbacks and other forced displacement. Individual skills may replace their default equivalent duration. Formula: `min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * resolvedEquivalentSeconds`. Equivalent seconds are not actual CC duration. Failed/immune effects earn zero instantaneous threat; ordinary damage threat is independent. Combined effects and causal deduplication remain open. See [THREAT-010](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
