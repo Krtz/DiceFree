@@ -1807,3 +1807,7 @@ User approves deterministic authoritative server resolution sequence,64-bit doub
 ## 2026-12-07 — Shared threat redesign Round 45: engagement and barrier edge cases
 
 User approves1 engagement threat on valid zero-contribution hostile attempts against idle enemies (miss/evade/immunity), no-entry engaged party fallback after valid positive/zero entries with1 seed, recruitment fallback highest valid threat then closest valid participant or no engagement, restoration of valid pre-scripted-fixate ordinary reference, and actual Mana-barrier absorbed damage included in attacker threat. Preserve existing Mana formulas and zero automatic protection-caster threat. See [THREAT-045](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 46 handover
+
+Shared threat design interview consolidated. Use [current implementation specification](THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.

@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–45 approved through 2026-12-07 (Threat Disengagement provisional pending playtest); consolidated implementation specification, remaining technical details and validation pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Rounds 1–46 approved through 2026-12-07; shared design interview consolidated, implementation and validation pending. Threat Disengagement provisional pending playtest. Guardian design may resume at Round25. Current specification supersedes conflicting historical notes. No Unity implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -641,3 +641,9 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Preserve all earlier approved policies except where these explicit decisions supersede open edge cases. Remaining implementation choices must be distinguished from approved gameplay design.
 
 **Next interview:** approve implementation sequencing, scope boundaries and acceptance-test gates; consolidate current rules and validation matrix without silently inventing class balance. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-046 — Round 46: final shared design handover (2026-12-07)
+
+**USER APPROVED** shared authoritative subsystem separating calculation/storage/targeting, phased implementation with individual validation gates, preserve approved class values and flag missing coefficients, independently configurable/disableable Threat Disengagement, automated formula tests plus Unity integration and multiplayer gameplay validation, resume Guardian design after consolidation. No Unity code modification authorized.
+
+The current consolidated rule set is [THREAT_SYSTEM_IMPLEMENTATION_SPEC.md](THREAT_SYSTEM_IMPLEMENTATION_SPEC.md); required planned acceptance matrix is [THREAT_SYSTEM_ACCEPTANCE_TESTS.md](THREAT_SYSTEM_ACCEPTANCE_TESTS.md). Historical interview retained. Remaining technical/material edge cases listed explicitly for review, not silently finalized. Threat Disengagement remains provisional. Guardian may resume at Round25; shared implementation and validation remain separate unstarted work under this documentation round. No builds/tests run.

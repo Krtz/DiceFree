@@ -881,3 +881,7 @@ All approved Guardian skill formulas and ranks preserved. Documentation/source a
 ## 2026-12-02 — Guardian interview paused
 
 User explicitly pauses Guardian after Round 25 to redesign the shared threat system from scratch. Existing approved Guardian skill values are preserved; provisional threat coefficients remain provisional. Continue the [shared threat redesign](../THREAT_SYSTEM_DESIGN.md) before resuming Guardian. No Unity changes.
+
+## 2026-12-07 — Shared threat redesign Round 46 handover
+
+Shared threat design interview consolidated. Use [current implementation specification](../THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](../THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](../THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.

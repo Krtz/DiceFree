@@ -613,3 +613,7 @@ User tentatively accepts proposed Provoking Strike3x->6x damage-derived threat a
 ## 2026-12-02 — Guardian paused for shared threat redesign
 
 Guardian Round 25 is the checkpoint. User explicitly pauses class design to redesign and repair shared threat first. See [Threat System Design Round 1](THREAT_SYSTEM_DESIGN.md). All previously approved Guardian mechanics and first-per-Tier-II roadmap priorities remain intact.
+
+## 2026-12-07 — Shared threat redesign Round 46 handover
+
+Shared threat design interview consolidated. Use [current implementation specification](THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.

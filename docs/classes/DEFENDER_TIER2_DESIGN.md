@@ -256,3 +256,7 @@ The user expressly wants to design **Tier II Ranger NEXT** after these decisions
 For continuity, TierIII Guardian Hold the Line has its own **12m PDEF+MDEF ally aura**, and TierIII Intercede has **10m initial ally cast range**; neither edits TierII shield/taunt behavior. See [Guardian Round13](GUARDIAN_TIER3_DESIGN.md).
 
 The original interview sections and earlier 5m claims above remain as HISTORICAL provenance, **SUPERSEDED by this new12m user directive**.
+
+## 2026-12-07 — Shared threat redesign Round 46 handover
+
+Shared threat design interview consolidated. Use [current implementation specification](../THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](../THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](../THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.
