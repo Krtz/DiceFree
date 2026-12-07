@@ -1771,3 +1771,7 @@ User approves complete threat removal on player death (resurrection starts at ze
 ## 2026-12-07 — Shared threat redesign Round 36: Threat Disengagement (provisional)
 
 User approves first-playtest conditional inactivity decay:15s per-actor/per-enemy grace,3% of remaining threat per second thereafter, no distance/LOS requirement, current aggro target eligible, timer resets on positive generated threat credited to that actor against that enemy only. Movement/incoming damage do not reset; common defaults with explicit class modifiers supported. **Playtest review required:** no-distance option is provisional; consider outside attack range, outside range or LOS, broader redesign, retuning or removal if the mechanic proves unnecessary or harmful. See [THREAT-036](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 37: initial engagement
+
+User approves1 initial proximity threat to closest valid detected actor only (stable entity ID tie-break), valid hostile initiation outside detection radius, separate party engagement and individual numerical threat, and retention of zero-threat entries while participating. Friendly healing/shielding/buffs cannot pull unrelated idle enemies. Preserve existing category and atomic accounting rules. Zero-only targeting, social aggro and leashing remain open. See [THREAT-037](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
