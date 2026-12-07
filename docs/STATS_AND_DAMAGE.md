@@ -1799,3 +1799,7 @@ User approves independently toggleable integrated nameplate threat color/state i
 ## 2026-12-07 — Shared threat redesign Round 43: spatial support and live modifiers
 
 User approves support eligibility through source OR recipient, with both distance and LOS satisfied by the same endpoint, collision-boundary distance, dedicated world-geometry LOS mask (actors/decorations do not block by default), live threat modifiers at each delayed-effect resolution, and recipient-based routing when original caster is distant but eligible. Preserve30m radius, deduplication, per-recipient splitting, source attribution and existing combat snapshot rules. See [THREAT-043](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 44: deterministic accounting
+
+User approves deterministic authoritative server resolution sequence,64-bit double threat precision with display-only rounding, decay-only zero cutoff strictly below0.01, existing transfer participant timers preserved/new recipient timer initialized fresh, and explicit aggro/taunt/untargetable/unstable/scripted/resetting UI states. Preserve atomic same-action resolution, zero-entry retention, strict thresholds and provisional decay review. See [THREAT-044](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
