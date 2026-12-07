@@ -1035,3 +1035,7 @@ User approves latest successful forced taunt replacing prior state entirely, ord
 ## 2026-12-07 — Shared threat redesign Round 25: taunt CC behavior
 
 User approves interruption of ordinary ongoing enemy casts unless explicitly uninterruptible or taunt-ignoring, normal cooldown progression, skill suppression for all susceptible enemies, and extra timed action-restriction CC threat at weight0.6. Preserve scripted/taunt-ignoring exceptions. Apply existing post-Tenacity duration and cross-caster nonstacking extension-only CC accounting; valid immune taunts retain numerical catch-up but earn no unsuccessful suppression threat. Interrupt itself still generates zero extra threat. Composite-event ordering remains open. See [THREAT-025](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 26: class threat modifiers
+
+User approves explicit class passives with no hidden inherent class multiplier, multiplicative stacking of independently applicable modifiers, and individually configurable threat categories. Apply to newly generated eligible threat only; do not scale accumulated threat, numerical taunt catch-up or transfers using ordinary multipliers. Preserve category defaults, overrides, deduplication and routing. No individual passive or modifier values approved. See [THREAT-026](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

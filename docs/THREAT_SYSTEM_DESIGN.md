@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–25 approved through 2026-12-07; tank multipliers, composite taunt ordering, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–26 approved through 2026-12-07; composite taunt ordering, summons/decoys, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -383,3 +383,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Preserve latest-successful forced-taunt replacement, ordinary Tenacity, no global diminishing returns and ordinary threshold evaluation at expiration. No class-specific bonuses or base durations are changed.
 
 **Next interview:** global/class-wide tank threat multipliers versus explicit skill/passive modifiers; then resolve remaining taunt event ordering and targeting/lifecycle rules. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-026 — Round 26: explicit class passives and multiplicative threat modifiers (2026-12-07)
+
+**USER APPROVED** class model C (explicit class passives, no hidden inherent class multiplier), multiplicative independent modifier stacking, and individually configurable threat categories. Taunt catch-up, existing accumulated threat and threat transfers remain separate from ordinary threat multipliers.
+
+- All classes use the same baseline threat rules with no hidden role/class-wide multiplier. Individually authored, player-visible class passives may modify generated threat; innate, investable or conditional passive design is decided per class. No specific passive, coefficient or class balance change is approved here.
+- Independently applicable threat multipliers stack multiplicatively: `generatedThreat = resolvedBaseContribution * skillMultiplier * product(applicableIndependentModifiers)`. Defaults are1 for absent multipliers. E.g. 1000 eligible damage, skill4x, independent passive2x =>8000 threat, not5000. Values illustrative only.
+- Modifiers may explicitly select categories: auto-attack damage, skill damage, CC (including eligible taunt suppression), healing, conventional shield application, and authored additional threat. Do not apply a modifier to a category it does not select. Category weights, recovery/shield coefficients and their explicit replacement overrides remain distinct from independent multipliers; do not apply a skill modifier twice if already included in the resolved contribution. Zero-default categories require an explicit nonzero authored contribution/override, not multiplication of zero.
+- Apply modifiers only to newly generated eligible threat, never retroactively to stored threat. Ordinary multipliers do not scale numerical taunt catch-up, its authored flat/percentage bonuses, or threat transfer amounts. These may have their own explicitly designed parameters. Preserve the THREAT-023 formula and THREAT-025 separate CC contribution.
+- Existing deduplication, source ownership and per-enemy/support distribution remain unchanged. Actual effect stacking rules determine which independent modifiers are active; this decision does not make otherwise nonstacking buffs stack. Exact modifier identity, snapshot versus event-time resolution and numeric precision remain implementation/design details.
+- No changes to class stats, skills, existing threat values or underlying damage/healing/Mana mechanics.
+
+**Next interview:** composite skill numerical taunt ordering relative to independently generated damage, CC and authored threat, then summons/decoys. Guardian remains paused. Documentation only; no Unity code, builds, tests or balance validation.
