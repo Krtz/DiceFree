@@ -1795,3 +1795,7 @@ User approves existing applied effects continuing after death by default with sk
 ## 2026-12-07 — Shared threat redesign Round 42: universal threat UI
 
 User approves independently toggleable integrated nameplate threat color/state indicators, warning80%/danger95% of applicable switching threshold, separate actual aggro and forced-taunt states, one universal display mode (no tank-specific mode), selected enemy frame showing current aggro target/personal pressure, movable/resizable/hideable detailed meter hidden by default, exact threat available to all players, and Threat Disengagement status only in detailed meter. See [THREAT-042](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 43: spatial support and live modifiers
+
+User approves support eligibility through source OR recipient, with both distance and LOS satisfied by the same endpoint, collision-boundary distance, dedicated world-geometry LOS mask (actors/decorations do not block by default), live threat modifiers at each delayed-effect resolution, and recipient-based routing when original caster is distant but eligible. Preserve30m radius, deduplication, per-recipient splitting, source attribution and existing combat snapshot rules. See [THREAT-043](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

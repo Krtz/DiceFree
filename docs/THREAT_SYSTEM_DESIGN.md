@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–42 approved through 2026-12-07 (Threat Disengagement provisional pending playtest); remaining source/spatial and UI edge cases, implementation specification and validation pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–43 approved through 2026-12-07 (Threat Disengagement provisional pending playtest); remaining deterministic accounting and UI edge cases, implementation specification and validation pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -602,3 +602,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Mockup colors/layout are illustrative rather than fixed art assets. Preserve existing HUD behavior, no gameplay or actual threat formula change.
 
 **Next interview:** remaining support routing/spatial eligibility and source snapshot edge cases, then deterministic event ordering, UI exceptional states and consolidated implementation/test specification. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-043 — Round 43: support spatial eligibility and live threat modifiers (2026-12-07)
+
+**USER APPROVED** same endpoint must satisfy both range and LOS; collision-boundary to collision-boundary support distance; dedicated world-geometry LOS mask, actors and decorative objects do not block by default; live threat modifiers at effect resolution; recipient-based support routing remains valid when original caster is distant provided the source remains eligible.
+
+- For each eligible enemy E and support recipient R with original source S, require `(distance(E,S)<=30m AND LOS(E,S)) OR (distance(E,R)<=30m AND LOS(E,R))`. The same endpoint must satisfy both tests. Do not combine source range with recipient LOS or vice versa. Deduplicate enemies that qualify through both endpoints before splitting the contribution. Preserve active engagement, same-world/instance, living and applicable reset-state filters, per-recipient routing, shared-shield union rules and existing explicit overrides from THREAT-013–020.
+- Measure support radius between combat collision boundaries, not transform centers; equality at30m qualifies. Large enemies do not lose eligible support radius due solely to large colliders. Exact 3D collider geometry, LOS ray origins and efficient queries remain implementation details; avoid double-counting collider radii.
+- Use dedicated world-geometry LOS obstruction semantics: terrain, solid walls and closed doors block by default; players, enemies, summons and decorative objects do not. Explicitly designated barriers may block. Do not change actual movement/collision or ability-targeting LOS rules through this threat-only decision.
+- For delayed and periodic effects, evaluate applicable live threat-generation modifiers at each resolved contribution, not at original cast. Preserve original authored source attribution, actual resolved damage/healing/shield/CC values and skill-specific contribution coefficients. Damage/stat snapshot behavior itself remains governed by existing combat/skill rules; this round does not revise it. Example: ten1000-base-threat ticks, first five with1.5x live modifier and next five with1x, total12500 threat rather than15000.
+- Recipient-only spatial qualification remains permitted even when eligible original caster is distant, including periodic healing after moving away. Credit the original eligible source, not the recipient. Reevaluate current spatial/engagement eligibility at each resolution. Dead/departed-source attribution is discarded under THREAT-041; no cross-instance routing or banking. If source endpoint is unavailable but source is otherwise eligible, recipient endpoint may independently qualify; exact unavailable-position handling must preserve source lifecycle validity.
+- Preserve THREAT-033 attack-reach classification, THREAT-027 atomic accounting and THREAT-042 UI semantics. No changes to actual healing range, skill targeting, threat category rates or Mana.
+
+**Next interview:** deterministic simultaneous event ordering, numerical precision, transfer inactivity timers and exceptional UI states; then remaining edge-case closure and consolidated implementation/test specification. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
