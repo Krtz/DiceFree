@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–28 approved through 2026-12-07; summon disappearance, decoy transfers, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–29 approved through 2026-12-07; decoy transfers, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -423,3 +423,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Summon death, expiry, dismissal, owner loss, delayed effects after disappearance and threat-source validity remain unresolved; do not assume automatic owner transfer or removal yet.
 
 **Next interview:** accumulated summon threat on death, expiry and dismissal, followed by genuine decoy transfer mechanics. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-029 — Round 29: summon disappearance and terminal effects (2026-12-07)
+
+**USER APPROVED** removal of all accumulated summon threat by default; same default for death, expiration, dismissal and replacement, with individually configurable exceptions; immediate selection of highest-threat valid remaining target if the current summon target disappears, subject to encounter-specific mechanics; resolve immediate death/expiration abilities and their threat before final threat transfer and cleanup.
+
+- When a targetable summon permanently disappears through death, natural expiration, dismissal or replacement, remove its accumulated threat entries from every affected enemy table by default. Do not automatically transfer them to the owner, another summon or a replacement instance. Owner and other actors' existing entries remain unchanged by cleanup.
+- Explicit summon-specific overrides may transfer a configured amount or fraction of existing summon threat to a valid recipient before removal; overrides may distinguish disappearance reasons. No positive default transfer fraction or individual summon exception is approved. Transfers are separate from newly generated threat and ordinary generation multipliers; do not duplicate transferred threat.
+- Resolve immediate death/expiration effects first, including their eligible threat under THREAT-028 ownership/distribution and applicable category rules. Then apply any explicitly authored terminal threat transfer and remove remaining summon entries. Finish cleanup before ordinary target reevaluation, consistent with THREAT-027 atomic accounting. Do not change actual death-effect damage, trigger conditions or summon lifetime. Delayed effects that resolve after disappearance retain their separate event-time semantics; their source attribution remains OPEN.
+- If an enemy's current target is the disappearing summon, immediately choose the highest-threat valid remaining target, subject to encounter-specific mechanics and valid forced targeting. The ordinary 110%/130% challenger thresholds do not preserve an invalid target. If a non-current summon disappears, continue ordinary targeting evaluation. Tie handling, no-valid-target fallback, forced-target/fixate priority and exact target validity remain open.
+- Example: summon A12000, owner8000, summon B6000; A dies with no terminal contribution or override. Remove A12000, retain owner8000 and B6000. If A was the ordinary current target, owner becomes target when valid. If an explicitly authored immediate explosion instead credits threat to the owner, that eligible contribution remains after cleanup; if credited independently to A, it is included in A's terminal balance before removal/any configured transfer.
+- Preserve THREAT-001's approved direction for genuine Psion decoys transferring existing caster threat. Whether borrowed threat is removed or returned on image disappearance is a specific pending decoy-design decision; no automatic special return rule is approved here. Owner loss, disconnection/instance-transfer behavior and delayed-source attribution remain unresolved. No class-specific shield, summon or decoy ability tuning changed.
+
+**Next interview:** genuine decoy transfer fraction, affected enemy scope, multiple images and terminal return/removal semantics. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

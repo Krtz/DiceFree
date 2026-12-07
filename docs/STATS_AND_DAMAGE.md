@@ -1739,3 +1739,7 @@ User approves numerical taunt catch-up from the pre-action threat table first, t
 ## 2026-12-07 — Shared threat redesign Round 28: summon ownership
 
 User approves independent threat entries for targetable summons, owner attribution for non-targetable proxies, and individually configurable summon threat multipliers and owner/summon distribution overrides. Owner personal modifiers affect independent summon threat only when explicitly authored. Preserve shared category rules, deduplication and separate existing-threat transfers. Summon disappearance and Psion decoy transfer details remain open. See [THREAT-028](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 29: summon disappearance
+
+User approves removal of accumulated summon threat by default on death, expiration, dismissal and replacement, with individually configurable exceptions. Resolve immediate terminal abilities and their threat before any authored transfer and cleanup. If the current summon target disappears, immediately select the highest-threat valid remaining target subject to encounter-specific mechanics; do not apply challenger thresholds to an invalid target. Preserve independent ownership and separate transfer rules. Decoy-specific return behavior and delayed-source attribution remain open. See [THREAT-029](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
