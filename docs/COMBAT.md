@@ -1111,3 +1111,7 @@ User approves support eligibility through source OR recipient, with both distanc
 ## 2026-12-07 — Shared threat redesign Round 44: deterministic accounting
 
 User approves deterministic authoritative server resolution sequence,64-bit double threat precision with display-only rounding, decay-only zero cutoff strictly below0.01, existing transfer participant timers preserved/new recipient timer initialized fresh, and explicit aggro/taunt/untargetable/unstable/scripted/resetting UI states. Preserve atomic same-action resolution, zero-entry retention, strict thresholds and provisional decay review. See [THREAT-044](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 45: engagement and barrier edge cases
+
+User approves1 engagement threat on valid zero-contribution hostile attempts against idle enemies (miss/evade/immunity), no-entry engaged party fallback after valid positive/zero entries with1 seed, recruitment fallback highest valid threat then closest valid participant or no engagement, restoration of valid pre-scripted-fixate ordinary reference, and actual Mana-barrier absorbed damage included in attacker threat. Preserve existing Mana formulas and zero automatic protection-caster threat. See [THREAT-045](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
