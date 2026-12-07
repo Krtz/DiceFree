@@ -1083,3 +1083,7 @@ User approves first-playtest conditional inactivity decay:15s per-actor/per-enem
 ## 2026-12-07 — Shared threat redesign Round 37: initial engagement
 
 User approves1 initial proximity threat to closest valid detected actor only (stable entity ID tie-break), valid hostile initiation outside detection radius, separate party engagement and individual numerical threat, and retention of zero-threat entries while participating. Friendly healing/shielding/buffs cannot pull unrelated idle enemies. Preserve existing category and atomic accounting rules. Zero-only targeting, social aggro and leashing remain open. See [THREAT-037](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 38: leash and no-target grace
+
+User approves entirely enemy-specific leash definitions, valid in-boundary alternative target selection before reset when current target escapes,15s no-valid-target grace while potentially eligible participants remain (all dead/permanently departed permits immediate reset), and valid zero-threat candidates when no valid positive-threat candidates remain. Preserve existing genuine-reset threat cleanup. Bundled evade immunity, HP restoration and return-to-idle behavior explicitly NOT approved; decide separately. See [THREAT-038](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
