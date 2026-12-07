@@ -1039,3 +1039,7 @@ User approves interruption of ordinary ongoing enemy casts unless explicitly uni
 ## 2026-12-07 — Shared threat redesign Round 26: class threat modifiers
 
 User approves explicit class passives with no hidden inherent class multiplier, multiplicative stacking of independently applicable modifiers, and individually configurable threat categories. Apply to newly generated eligible threat only; do not scale accumulated threat, numerical taunt catch-up or transfers using ordinary multipliers. Preserve category defaults, overrides, deduplication and routing. No individual passive or modifier values approved. See [THREAT-026](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 27: composite resolution
+
+User approves numerical taunt catch-up from the pre-action threat table first, then all independently generated threat contributions. Commit same-action contributions atomically before ordinary targeting reevaluation; delayed effects and periodic ticks resolve independently at actual resolution time. Preserve forced-taunt immunity, CC deduplication and ordinary multiplier separation. See [THREAT-027](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

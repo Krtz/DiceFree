@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–26 approved through 2026-12-07; composite taunt ordering, summons/decoys, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–27 approved through 2026-12-07; summons/decoys, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -396,3 +396,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - No changes to class stats, skills, existing threat values or underlying damage/healing/Mana mechanics.
 
 **Next interview:** composite skill numerical taunt ordering relative to independently generated damage, CC and authored threat, then summons/decoys. Guardian remains paused. Documentation only; no Unity code, builds, tests or balance validation.
+
+## THREAT-027 — Round 27: pre-action numerical taunt and atomic threat resolution (2026-12-07)
+
+**USER APPROVED** option A: numerical taunt first, based on the pre-action threat table, followed by independently generated threat. Process same-action threat contributions atomically before ordinary target reevaluation. Delayed effects and periodic ticks resolve independently at their actual resolution time.
+
+- Resolve actual action outcomes and eligibility before crediting threat. For each enemy affected by a valid composite taunt action, calculate THREAT-023 numerical catch-up against its pre-action numerical threat table, then add all independently eligible damage, timed/instantaneous CC (including THREAT-025 taunt suppression), support and explicitly authored contributions from that same resolved action. Do not absorb these contributions into catch-up or multiply them by the taunt percentage bonus.
+- Numerical catch-up remains separate from ordinary threat multipliers under THREAT-026. Forced-taunt immunity still permits the full valid numerical contribution but not unsuccessful suppression CC threat. A cast interruption itself still contributes zero extra threat. Failed effects earn no contribution where the prior category rules require success.
+- Commit same-action threat contributions together before ordinary target reevaluation; do not expose intermediate numerical totals to ordinary aggro selection between callbacks. Resolve forced-targeting state according to THREAT-024/025, preserving scripted exceptions. Atomicity here governs threat accounting and ordinary reevaluation, not a change to the actual skill effect execution order.
+- Delayed impacts, independently resolving projectiles, DoT/HoT ticks and other later effects use their own actual resolution events and current relevant threat/eligibility state, rather than holding an entire cast open until every future effect completes. Preserve source attribution and event deduplication.
+- Example: caster10000, highest20000, flat2500, percentage0.10, independently generated damage threat4000 and CC threat1080 => numerical catch-up result24500, final29580. If caster already leads at100000, highest100000, flat10000, percentage0.50, damage threat20000 and CC threat10000 =>160000 after numerical catch-up,190000 final. These are illustrative values, not class tuning.
+- Exact server-authoritative ordering for simultaneous distinct actions, transaction identity across multiple recipients/enemies, and any genuinely multiple independent taunts within one action remain implementation details requiring deterministic resolution. Preserve previous numerical precision, eligibility, stacking and lifecycle decisions.
+
+**Next interview:** summon threat ownership, distinguishing ordinary combat summons, tanking summons and genuine decoys, then explicit image threat transfers and despawn/death behavior. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
