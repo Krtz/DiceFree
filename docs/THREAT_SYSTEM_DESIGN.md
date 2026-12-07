@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–32 approved through 2026-12-07; ranged-only reach clarification, targeting cadence/priority, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–33 approved through 2026-12-07; targeting priority, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -475,3 +475,15 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Preserve successful forced taunts, concealment validity and encounter-specific mechanics as separate layers; priority and reevaluation timing remain pending. No changes to actual attack range, collision, movement, leash or skill tuning are authorized.
 
 **Next interview:** clarify ranged-only enemy auto-attack reach versus fallback2m, ordinary reevaluation cadence, then scripted/forced targeting priority and lifecycle. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-033 — Round 33: universal auto-attack reach and hybrid reevaluation (2026-12-07)
+
+**USER APPROVED** use enemy auto-attack range for all enemies, strict110% within and130% outside, with2m fallback only if no auto-attack range exists. Hybrid immediate event-driven reevaluation and periodic spatial/validity checks at500ms, staggered across active enemies.
+
+- Supersede THREAT-032's melee-only reach and ranged-only fallback: classify each challenger by the enemy's effective auto-attack reach, whether melee or ranged. Preserve collision-boundary distance measurement and inclusive reach boundary. Only enemies without a defined auto-attack range use the default2m boundary-gap reach. Rename threat classifications to within/outside auto-attack range rather than melee/ranged; no actual attack ranges are changed. This is a geometric classification, not an automatic check of cast readiness, LOS or attack cooldown; exact geometry and multiple attack-mode selection remain implementation/design details.
+- With a valid ordinary current target of threat C, a valid challenger must strictly exceed1.10*C within reach or1.30*C outside. Preserve THREAT-032's highest numerical threat among qualifying candidates, closest then stable entity ID ties, and no threshold protection for invalid current targets.
+- Use hybrid reevaluation: immediately reevaluate after relevant resolved threat changes (including damage, support, transfers and reductions), successful forced taunt application/expiration and known target validity transitions (including death, concealment/reveal and summon disappearance). Respect THREAT-027 atomic same-action resolution and THREAT-029 terminal cleanup; do not evaluate intermediate callbacks. Forced/scripted targeting priority remains separately defined.
+- Additionally evaluate spatial and validity changes every500ms (2 checks/second per active enemy), staggered across active enemies rather than synchronized across all enemies. This allows positional threshold changes to alter aggro even without new threat. Idle enemies need not continuously scan threat tables under this rule; existing aggro acquisition behavior is separate. Exact scheduling, event coalescing and server tick quantization remain implementation details.
+- Example: current threat10000, challenger12000, enemy effective auto-attack reach15m. At boundary gap16m, challenger does not exceed13000; at gap15m, challenger exceeds11000 and can acquire ordinary aggro on reevaluation, without dealing more damage. Numbers are illustrative, not enemy tuning.
+
+**Next interview:** priority between target validity, encounter-specific targeting/fixates and forced taunts; resume behavior when overrides end; then threat lifecycle and remaining implementation details. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

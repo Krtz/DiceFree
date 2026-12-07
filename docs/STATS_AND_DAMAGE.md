@@ -1755,3 +1755,7 @@ User approves permanent existing-threat reduction by default: `max(0, T_before*(
 ## 2026-12-07 — Shared threat redesign Round 32: ordinary target selection
 
 User approves collision-boundary melee reach,2m fallback for enemies without melee attacks, strict110%/130% challenger thresholds, highest numerical threat among qualifying challengers, equal-threat ties by closest then stable entity ID, and no threshold protection for invalid targets. Interpret auto-attack-range suggestion as effective melee basic attack reach for melee enemies; ranged-only auto-attack range versus approved2m fallback remains open for clarification. See [THREAT-032](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 33: attack reach and reevaluation
+
+User approves effective enemy auto-attack reach for all enemies, including ranged attacks, measured between collision boundaries; strict110% within and130% outside;2m fallback only when no auto-attack range exists. Supersedes earlier melee-only classification. Hybrid immediate reevaluation after relevant resolved events and staggered500ms periodic spatial/validity checks for active enemies. Preserve atomic resolution, ordinary candidate ranking and invalid-target rules. See [THREAT-033](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
