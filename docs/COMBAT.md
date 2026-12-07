@@ -1099,3 +1099,7 @@ User approves independent aggro by default, configurable linked groups and activ
 ## 2026-12-07 — Shared threat redesign Round 41: delayed-effect attribution
 
 User approves existing applied effects continuing after death by default with skill-specific overrides, discarding dead/departed-source threat, and fresh threat from subsequent valid surviving-effect resolutions after resurrection. Summon survival is skill-specific; surviving targetable summons retain independent threat. Ordinary reset profiles allow valid delayed effects to freshly engage; instanced boss resets invalidate old encounter effects. No banking/restoration of cleared threat. See [THREAT-041](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 42: universal threat UI
+
+User approves independently toggleable integrated nameplate threat color/state indicators, warning80%/danger95% of applicable switching threshold, separate actual aggro and forced-taunt states, one universal display mode (no tank-specific mode), selected enemy frame showing current aggro target/personal pressure, movable/resizable/hideable detailed meter hidden by default, exact threat available to all players, and Threat Disengagement status only in detailed meter. See [THREAT-042](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

@@ -455,3 +455,7 @@ POC does **not** need:
 ## Current Windows playtest follow-up (implementation pending Unity verification)
 
 Options now has a Graphics tab for resolution plus Windowed, Borderless Fullscreen, Maximized Window and Exclusive Fullscreen modes. Selection is stored locally through PlayerPrefs. The Cornberg quest tracker is restricted to accepted Active and ReadyToTurnIn quests; Available quests remain at their NPCs. Action-bar skill tooltips are drawn only while the pointer is over the skill or its upgrade button. The Codex panel uses a prototype open-book paper/spine layout without changing discovery rules.
+
+## 2026-12-07 — Shared threat redesign Round 42: universal threat UI
+
+User approves independently toggleable integrated nameplate threat color/state indicators, warning80%/danger95% of applicable switching threshold, separate actual aggro and forced-taunt states, one universal display mode (no tank-specific mode), selected enemy frame showing current aggro target/personal pressure, movable/resizable/hideable detailed meter hidden by default, exact threat available to all players, and Threat Disengagement status only in detailed meter. See [THREAT-042](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
