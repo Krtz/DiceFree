@@ -1699,3 +1699,7 @@ User approves independent per-recipient AoE healing threat calculation and distr
 ## 2026-12-02 — Shared threat redesign Round 18: shield application threat
 
 User approves shield threat on successful initial capacity application at coefficient0.25, original caster ownership, individual skill overrides, and zero default threat for self-only shields unless explicitly authored otherwise. No additional application threat on subsequent absorption; unused capacity is included by design. Enemy routing, refresh/replacement, shared pools and self portions of ally-capable shields remain open. Other protection mechanics are not resolved here. See [THREAT-018](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 19: shield routing and self-only ability exemption
+
+User approves reuse of healing support threat distribution for shields: party-wide active engagement, 30m from caster or recipient, mandatory LOS, same world/instance, living and non-resetting enemies, even split per independently shielded recipient, original caster ownership. Evaluate on successful application. Only exclusively self-targeted shield abilities default to zero; an ally-capable shield on its caster (including group shields) uses ordinary25% capacity threat. Individual skill overrides remain supported. Refresh/replacement and shared pool accounting remain open. See [THREAT-019](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
