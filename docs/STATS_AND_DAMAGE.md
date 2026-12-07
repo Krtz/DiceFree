@@ -1767,3 +1767,7 @@ User approves absolute validity > hard-scripted overrides > conditional validity
 ## 2026-12-07 — Shared threat redesign Round 35: threat lifecycle
 
 User approves complete threat removal on player death (resurrection starts at zero), preservation during temporary invalidity except explicit reduction, removal on instance departure/permanent despawn, and full threat/targeting override cleanup on genuine enemy encounter reset. No universal continuous decay; user requests consideration of deliberate disengagement/inactivity-based decay after roughly15s, with exact conditions and rate still OPEN. See [THREAT-035](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 36: Threat Disengagement (provisional)
+
+User approves first-playtest conditional inactivity decay:15s per-actor/per-enemy grace,3% of remaining threat per second thereafter, no distance/LOS requirement, current aggro target eligible, timer resets on positive generated threat credited to that actor against that enemy only. Movement/incoming damage do not reset; common defaults with explicit class modifiers supported. **Playtest review required:** no-distance option is provisional; consider outside attack range, outside range or LOS, broader redesign, retuning or removal if the mechanic proves unnecessary or harmful. See [THREAT-036](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
