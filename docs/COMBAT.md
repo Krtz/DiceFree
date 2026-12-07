@@ -1087,3 +1087,7 @@ User approves1 initial proximity threat to closest valid detected actor only (st
 ## 2026-12-07 — Shared threat redesign Round 38: leash and no-target grace
 
 User approves entirely enemy-specific leash definitions, valid in-boundary alternative target selection before reset when current target escapes,15s no-valid-target grace while potentially eligible participants remain (all dead/permanently departed permits immediate reset), and valid zero-threat candidates when no valid positive-threat candidates remain. Preserve existing genuine-reset threat cleanup. Bundled evade immunity, HP restoration and return-to-idle behavior explicitly NOT approved; decide separately. See [THREAT-038](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 39: reset profiles
+
+User approves reusable configurable profiles with individual overrides. Ordinary enemies receive damage and CC during reset, regenerate1% maximum HP per second gradually, and may be reengaged by any valid hostile action. Instanced bosses default to full damage/CC immunity, no new threat, immediate full HP restoration and no reengagement until reset completes. Preserve genuine-reset threat cleanup and enemy-specific leash constraints; fresh engagement does not restore cleared threat. Exact reengagement boundary and stale delayed-effect handling remain open. See [THREAT-039](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
