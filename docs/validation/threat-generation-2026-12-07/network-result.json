@@ -1,0 +1,1404 @@
+{
+  "passed": true,
+  "failure": null,
+  "build": "T:\\TEMP\\DiceFree-Roadwarden-QA\\Builds\\ThreatGeneration-20261207-164622\\DiceFree.exe",
+  "port": 17897,
+  "generation": true,
+  "checks": [
+    {
+      "name": "F01 host owns authority; guest has read-only replica",
+      "passed": true
+    },
+    {
+      "name": "F01 initial host/guest values agree",
+      "passed": true
+    },
+    {
+      "name": "F01 arbitrary client numerical threat rejected",
+      "passed": true
+    },
+    {
+      "name": "F03 composite replicated as 29580, client amount ignored",
+      "passed": true
+    },
+    {
+      "name": "F01 authoritative inactivity state replicated",
+      "passed": true
+    },
+    {
+      "name": "F01 later committed state matches on host and replica",
+      "passed": true
+    },
+    {
+      "name": "F01 probe cannot be used to mint unlimited threat",
+      "passed": true
+    },
+    {
+      "name": "G real combat outcomes match nominal total within float-clock tolerance; replica equals host exactly",
+      "passed": true
+    },
+    {
+      "name": "G client cannot replay the generation fixture for extra credit",
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "name": "initial",
+      "host": {
+        "ready": true,
+        "connected": true,
+        "host": true,
+        "busy": false,
+        "hasThreatAuthority": true,
+        "replicaThreat": {
+          "enemy": "",
+          "generation": 0,
+          "sequence": 0,
+          "actors": [],
+          "values": [],
+          "hasTimers": [],
+          "inactivitySince": []
+        },
+        "status": "Hosting - 2 connected",
+        "localFace": "world.test.1",
+        "unityVersion": "6000.6.3f1",
+        "snapshots": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "transitions": 0,
+        "flips": 0,
+        "loadedFaces": [
+          "world.test.1",
+          "world.test.2"
+        ],
+        "snapshot": {
+          "protocol": 1,
+          "tick": 23,
+          "session": "dba1e5a201cc49f58591ac2ee6791134",
+          "ownId": "player.1",
+          "serverTime": 3.0965256690979004,
+          "actors": [
+            {
+              "id": "player.1",
+              "name": "player.1 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "31568:256",
+              "position": {
+                "x": -2.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "player.2",
+              "name": "player.2 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33914:256",
+              "position": {
+                "x": 4.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "sentinel.world.test.1",
+              "name": "Training sentinel",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33884:256",
+              "position": {
+                "x": -14.0,
+                "y": 0.0625,
+                "z": -22.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            },
+            {
+              "id": "sentinel.world.test.2",
+              "name": "Training sentinel",
+              "face": "world.test.2",
+              "destination": "",
+              "runtimeId": "33899:256",
+              "position": {
+                "x": 39986.0,
+                "y": 0.0625,
+                "z": 39978.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            }
+          ],
+          "threatFoundation": {
+            "enemy": "fixture.threat.enemy",
+            "generation": 1,
+            "sequence": 1,
+            "actors": [
+              "fixture.dps",
+              "fixture.tank"
+            ],
+            "values": [
+              20000.0,
+              10000.0
+            ],
+            "hasTimers": [
+              true,
+              true
+            ],
+            "inactivitySince": [
+              0.8623431053854876,
+              0.8623431053854876
+            ]
+          }
+        }
+      },
+      "guest": {
+        "ready": true,
+        "connected": true,
+        "host": false,
+        "busy": false,
+        "hasThreatAuthority": false,
+        "replicaThreat": {
+          "enemy": "fixture.threat.enemy",
+          "generation": 1,
+          "sequence": 1,
+          "actors": [
+            "fixture.dps",
+            "fixture.tank"
+          ],
+          "values": [
+            20000.0,
+            10000.0
+          ],
+          "hasTimers": [
+            true,
+            true
+          ],
+          "inactivitySince": [
+            0.8623431053854876,
+            0.8623431053854876
+          ]
+        },
+        "status": "Connected - 2 participants",
+        "localFace": "world.test.1",
+        "unityVersion": "6000.6.3f1",
+        "snapshots": 7,
+        "accepted": 0,
+        "rejected": 0,
+        "transitions": 0,
+        "flips": 0,
+        "loadedFaces": [
+          "world.test.2",
+          "world.test.1"
+        ],
+        "snapshot": {
+          "protocol": 1,
+          "tick": 24,
+          "session": "dba1e5a201cc49f58591ac2ee6791134",
+          "ownId": "player.2",
+          "serverTime": 3.1970810890197754,
+          "actors": [
+            {
+              "id": "player.1",
+              "name": "player.1 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "31568:256",
+              "position": {
+                "x": -2.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "player.2",
+              "name": "player.2 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33914:256",
+              "position": {
+                "x": 4.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "sentinel.world.test.1",
+              "name": "Training sentinel",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33884:256",
+              "position": {
+                "x": -14.0,
+                "y": 0.0625,
+                "z": -22.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            },
+            {
+              "id": "sentinel.world.test.2",
+              "name": "Training sentinel",
+              "face": "world.test.2",
+              "destination": "",
+              "runtimeId": "33899:256",
+              "position": {
+                "x": 39986.0,
+                "y": 0.0625,
+                "z": 39978.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            }
+          ],
+          "threatFoundation": {
+            "enemy": "fixture.threat.enemy",
+            "generation": 1,
+            "sequence": 1,
+            "actors": [
+              "fixture.dps",
+              "fixture.tank"
+            ],
+            "values": [
+              20000.0,
+              10000.0
+            ],
+            "hasTimers": [
+              true,
+              true
+            ],
+            "inactivitySince": [
+              0.8623431053854876,
+              0.8623431053854876
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "composite",
+      "host": {
+        "ready": true,
+        "connected": true,
+        "host": true,
+        "busy": false,
+        "hasThreatAuthority": true,
+        "replicaThreat": {
+          "enemy": "",
+          "generation": 0,
+          "sequence": 0,
+          "actors": [],
+          "values": [],
+          "hasTimers": [],
+          "inactivitySince": []
+        },
+        "status": "Hosting - 2 connected",
+        "localFace": "world.test.1",
+        "unityVersion": "6000.6.3f1",
+        "snapshots": 0,
+        "accepted": 1,
+        "rejected": 1,
+        "transitions": 0,
+        "flips": 0,
+        "loadedFaces": [
+          "world.test.1",
+          "world.test.2"
+        ],
+        "snapshot": {
+          "protocol": 1,
+          "tick": 31,
+          "session": "dba1e5a201cc49f58591ac2ee6791134",
+          "ownId": "player.1",
+          "serverTime": 3.8983941078186035,
+          "actors": [
+            {
+              "id": "player.1",
+              "name": "player.1 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "31568:256",
+              "position": {
+                "x": -2.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "player.2",
+              "name": "player.2 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33914:256",
+              "position": {
+                "x": 4.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "sentinel.world.test.1",
+              "name": "Training sentinel",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33884:256",
+              "position": {
+                "x": -14.0,
+                "y": 0.0625,
+                "z": -22.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            },
+            {
+              "id": "sentinel.world.test.2",
+              "name": "Training sentinel",
+              "face": "world.test.2",
+              "destination": "",
+              "runtimeId": "33899:256",
+              "position": {
+                "x": 39986.0,
+                "y": 0.0625,
+                "z": 39978.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            }
+          ],
+          "threatFoundation": {
+            "enemy": "fixture.threat.enemy",
+            "generation": 1,
+            "sequence": 2,
+            "actors": [
+              "fixture.dps",
+              "fixture.tank"
+            ],
+            "values": [
+              20000.0,
+              29580.0
+            ],
+            "hasTimers": [
+              true,
+              true
+            ],
+            "inactivitySince": [
+              0.8623431053854876,
+              3.5995133053854875
+            ]
+          }
+        }
+      },
+      "guest": {
+        "ready": true,
+        "connected": true,
+        "host": false,
+        "busy": false,
+        "hasThreatAuthority": false,
+        "replicaThreat": {
+          "enemy": "fixture.threat.enemy",
+          "generation": 1,
+          "sequence": 2,
+          "actors": [
+            "fixture.dps",
+            "fixture.tank"
+          ],
+          "values": [
+            20000.0,
+            29580.0
+          ],
+          "hasTimers": [
+            true,
+            true
+          ],
+          "inactivitySince": [
+            0.8623431053854876,
+            3.5995133053854875
+          ]
+        },
+        "status": "Connected - 2 participants",
+        "localFace": "world.test.1",
+        "unityVersion": "6000.6.3f1",
+        "snapshots": 15,
+        "accepted": 0,
+        "rejected": 0,
+        "transitions": 0,
+        "flips": 0,
+        "loadedFaces": [
+          "world.test.2",
+          "world.test.1"
+        ],
+        "snapshot": {
+          "protocol": 1,
+          "tick": 32,
+          "session": "dba1e5a201cc49f58591ac2ee6791134",
+          "ownId": "player.2",
+          "serverTime": 3.999479055404663,
+          "actors": [
+            {
+              "id": "player.1",
+              "name": "player.1 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "31568:256",
+              "position": {
+                "x": -2.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "player.2",
+              "name": "player.2 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33914:256",
+              "position": {
+                "x": 4.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "sentinel.world.test.1",
+              "name": "Training sentinel",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33884:256",
+              "position": {
+                "x": -14.0,
+                "y": 0.0625,
+                "z": -22.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            },
+            {
+              "id": "sentinel.world.test.2",
+              "name": "Training sentinel",
+              "face": "world.test.2",
+              "destination": "",
+              "runtimeId": "33899:256",
+              "position": {
+                "x": 39986.0,
+                "y": 0.0625,
+                "z": 39978.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            }
+          ],
+          "threatFoundation": {
+            "enemy": "fixture.threat.enemy",
+            "generation": 1,
+            "sequence": 2,
+            "actors": [
+              "fixture.dps",
+              "fixture.tank"
+            ],
+            "values": [
+              20000.0,
+              29580.0
+            ],
+            "hasTimers": [
+              true,
+              true
+            ],
+            "inactivitySince": [
+              0.8623431053854876,
+              3.5995133053854875
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "final",
+      "host": {
+        "ready": true,
+        "connected": true,
+        "host": true,
+        "busy": false,
+        "hasThreatAuthority": true,
+        "replicaThreat": {
+          "enemy": "",
+          "generation": 0,
+          "sequence": 0,
+          "actors": [],
+          "values": [],
+          "hasTimers": [],
+          "inactivitySince": []
+        },
+        "status": "Hosting - 2 connected",
+        "localFace": "world.test.1",
+        "unityVersion": "6000.6.3f1",
+        "snapshots": 0,
+        "accepted": 2,
+        "rejected": 2,
+        "transitions": 0,
+        "flips": 0,
+        "loadedFaces": [
+          "world.test.1",
+          "world.test.2"
+        ],
+        "snapshot": {
+          "protocol": 1,
+          "tick": 38,
+          "session": "dba1e5a201cc49f58591ac2ee6791134",
+          "ownId": "player.1",
+          "serverTime": 4.600576400756836,
+          "actors": [
+            {
+              "id": "player.1",
+              "name": "player.1 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "31568:256",
+              "position": {
+                "x": -2.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "player.2",
+              "name": "player.2 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33914:256",
+              "position": {
+                "x": 4.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "sentinel.world.test.1",
+              "name": "Training sentinel",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33884:256",
+              "position": {
+                "x": -14.0,
+                "y": 0.0625,
+                "z": -22.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            },
+            {
+              "id": "sentinel.world.test.2",
+              "name": "Training sentinel",
+              "face": "world.test.2",
+              "destination": "",
+              "runtimeId": "33899:256",
+              "position": {
+                "x": 39986.0,
+                "y": 0.0625,
+                "z": 39978.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            }
+          ],
+          "threatFoundation": {
+            "enemy": "fixture.threat.enemy",
+            "generation": 1,
+            "sequence": 3,
+            "actors": [
+              "fixture.dps",
+              "fixture.tank"
+            ],
+            "values": [
+              30000.0,
+              29580.0
+            ],
+            "hasTimers": [
+              true,
+              true
+            ],
+            "inactivitySince": [
+              4.066865505385488,
+              3.5995133053854875
+            ]
+          }
+        }
+      },
+      "guest": {
+        "ready": true,
+        "connected": true,
+        "host": false,
+        "busy": false,
+        "hasThreatAuthority": false,
+        "replicaThreat": {
+          "enemy": "fixture.threat.enemy",
+          "generation": 1,
+          "sequence": 3,
+          "actors": [
+            "fixture.dps",
+            "fixture.tank"
+          ],
+          "values": [
+            30000.0,
+            29580.0
+          ],
+          "hasTimers": [
+            true,
+            true
+          ],
+          "inactivitySince": [
+            4.066865505385488,
+            3.5995133053854875
+          ]
+        },
+        "status": "Connected - 2 participants",
+        "localFace": "world.test.1",
+        "unityVersion": "6000.6.3f1",
+        "snapshots": 20,
+        "accepted": 0,
+        "rejected": 0,
+        "transitions": 0,
+        "flips": 0,
+        "loadedFaces": [
+          "world.test.2",
+          "world.test.1"
+        ],
+        "snapshot": {
+          "protocol": 1,
+          "tick": 37,
+          "session": "dba1e5a201cc49f58591ac2ee6791134",
+          "ownId": "player.2",
+          "serverTime": 4.5005011558532715,
+          "actors": [
+            {
+              "id": "player.1",
+              "name": "player.1 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "31568:256",
+              "position": {
+                "x": -2.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "player.2",
+              "name": "player.2 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33914:256",
+              "position": {
+                "x": 4.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "sentinel.world.test.1",
+              "name": "Training sentinel",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33884:256",
+              "position": {
+                "x": -14.0,
+                "y": 0.0625,
+                "z": -22.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            },
+            {
+              "id": "sentinel.world.test.2",
+              "name": "Training sentinel",
+              "face": "world.test.2",
+              "destination": "",
+              "runtimeId": "33899:256",
+              "position": {
+                "x": 39986.0,
+                "y": 0.0625,
+                "z": 39978.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            }
+          ],
+          "threatFoundation": {
+            "enemy": "fixture.threat.enemy",
+            "generation": 1,
+            "sequence": 3,
+            "actors": [
+              "fixture.dps",
+              "fixture.tank"
+            ],
+            "values": [
+              30000.0,
+              29580.0
+            ],
+            "hasTimers": [
+              true,
+              true
+            ],
+            "inactivitySince": [
+              4.066865505385488,
+              3.5995133053854875
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "generation",
+      "host": {
+        "ready": true,
+        "connected": true,
+        "host": true,
+        "busy": false,
+        "hasThreatAuthority": true,
+        "replicaThreat": {
+          "enemy": "",
+          "generation": 0,
+          "sequence": 0,
+          "actors": [],
+          "values": [],
+          "hasTimers": [],
+          "inactivitySince": []
+        },
+        "status": "Hosting - 2 connected",
+        "localFace": "world.test.1",
+        "unityVersion": "6000.6.3f1",
+        "snapshots": 0,
+        "accepted": 3,
+        "rejected": 3,
+        "transitions": 0,
+        "flips": 0,
+        "loadedFaces": [
+          "world.test.1",
+          "world.test.2"
+        ],
+        "snapshot": {
+          "protocol": 1,
+          "tick": 46,
+          "session": "dba1e5a201cc49f58591ac2ee6791134",
+          "ownId": "player.1",
+          "serverTime": 5.40371561050415,
+          "actors": [
+            {
+              "id": "player.1",
+              "name": "player.1 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "31568:256",
+              "position": {
+                "x": -2.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "player.2",
+              "name": "player.2 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33914:256",
+              "position": {
+                "x": 4.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "sentinel.world.test.1",
+              "name": "Training sentinel",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33884:256",
+              "position": {
+                "x": -14.0,
+                "y": 0.0625,
+                "z": -22.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            },
+            {
+              "id": "sentinel.world.test.2",
+              "name": "Training sentinel",
+              "face": "world.test.2",
+              "destination": "",
+              "runtimeId": "33899:256",
+              "position": {
+                "x": 39986.0,
+                "y": 0.0625,
+                "z": 39978.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            }
+          ],
+          "threatFoundation": {
+            "enemy": "fixture.threat.enemy",
+            "generation": 1,
+            "sequence": 4,
+            "actors": [
+              "fixture.dps",
+              "fixture.tank"
+            ],
+            "values": [
+              30000.0,
+              30185.0
+            ],
+            "hasTimers": [
+              true,
+              true
+            ],
+            "inactivitySince": [
+              4.066865505385488,
+              4.779139705385488
+            ]
+          }
+        }
+      },
+      "guest": {
+        "ready": true,
+        "connected": true,
+        "host": false,
+        "busy": false,
+        "hasThreatAuthority": false,
+        "replicaThreat": {
+          "enemy": "fixture.threat.enemy",
+          "generation": 1,
+          "sequence": 4,
+          "actors": [
+            "fixture.dps",
+            "fixture.tank"
+          ],
+          "values": [
+            30000.0,
+            30185.0
+          ],
+          "hasTimers": [
+            true,
+            true
+          ],
+          "inactivitySince": [
+            4.066865505385488,
+            4.779139705385488
+          ]
+        },
+        "status": "Connected - 2 participants",
+        "localFace": "world.test.1",
+        "unityVersion": "6000.6.3f1",
+        "snapshots": 27,
+        "accepted": 0,
+        "rejected": 0,
+        "transitions": 0,
+        "flips": 0,
+        "loadedFaces": [
+          "world.test.2",
+          "world.test.1"
+        ],
+        "snapshot": {
+          "protocol": 1,
+          "tick": 44,
+          "session": "dba1e5a201cc49f58591ac2ee6791134",
+          "ownId": "player.2",
+          "serverTime": 5.203284740447998,
+          "actors": [
+            {
+              "id": "player.1",
+              "name": "player.1 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "31568:256",
+              "position": {
+                "x": -2.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "player.2",
+              "name": "player.2 the Novice",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33914:256",
+              "position": {
+                "x": 4.0,
+                "y": 0.0625,
+                "z": -8.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 500.0,
+              "maximumHp": 500.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": true,
+              "travelling": false,
+              "player": true
+            },
+            {
+              "id": "sentinel.world.test.1",
+              "name": "Training sentinel",
+              "face": "world.test.1",
+              "destination": "",
+              "runtimeId": "33884:256",
+              "position": {
+                "x": -14.0,
+                "y": 0.0625,
+                "z": -22.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            },
+            {
+              "id": "sentinel.world.test.2",
+              "name": "Training sentinel",
+              "face": "world.test.2",
+              "destination": "",
+              "runtimeId": "33899:256",
+              "position": {
+                "x": 39986.0,
+                "y": 0.0625,
+                "z": 39978.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "hp": 2000.0,
+              "maximumHp": 2000.0,
+              "cooldown": 0.0,
+              "hits": 0,
+              "transitions": 0,
+              "connected": false,
+              "travelling": false,
+              "player": false
+            }
+          ],
+          "threatFoundation": {
+            "enemy": "fixture.threat.enemy",
+            "generation": 1,
+            "sequence": 4,
+            "actors": [
+              "fixture.dps",
+              "fixture.tank"
+            ],
+            "values": [
+              30000.0,
+              30185.0
+            ],
+            "hasTimers": [
+              true,
+              true
+            ],
+            "inactivitySince": [
+              4.066865505385488,
+              4.779139705385488
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Isolated foundation and optional real-combat generation fixture over host/client transport; normal world AI and full class migration are not tested."
+}

@@ -67,7 +67,7 @@ namespace DiceFree.Combat
             }
             transform.position = next;
             if ((next - destination).sqrMagnitude > .0001f) return;
-            onImpact?.Invoke(recipient);
+            using(DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction()) onImpact?.Invoke(recipient);
             Destroy(gameObject);
         }
     }

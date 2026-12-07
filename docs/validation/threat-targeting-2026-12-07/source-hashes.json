@@ -1,0 +1,137 @@
+[
+  {
+    "file": "Assets/_DiceFree/Scripts/AI\\AggroBehaviour.cs",
+    "sha256": "987DF174F8348B3F9083337CA2FC0A49E7D7B0987EF70B4C4137B7C2BDCD4370",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/AI\\IChallengeThreatReceiver.cs",
+    "sha256": "C7D26C580F17AEA0C872FDE45D4AB931F7150816CF9173B7E0103A1DE755355A",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Application\\BriarbackChieftainEncounter.cs",
+    "sha256": "E8B332581BC2BC231139C5D89904A4F07774FF3E1187AE77B83EEF74D14DE168",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Application\\CrucibleBoss.cs",
+    "sha256": "501A637BCFD7A0076251993EF9C1EC13CFFFF663696C8EC24D93C5EFE2496A38",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Application\\DungeonWaitingRoom.cs",
+    "sha256": "E951A57C67372836578B84F3BF668005152FB58FCE76333A610BC3530DD88ADA",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Application\\FrontierCreatureCombat.cs",
+    "sha256": "E77154C22CBF8B42A2EBACCD35A87EC88C742CFD949859927FF4B2EF4E24C440",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Application\\IronpineWildlife.cs",
+    "sha256": "4B69FB4C73BCD3729EECBF07F333DD1265E4C5EF63426ED1AD69E5D667386043",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Application\\NetworkWorldLab.cs",
+    "sha256": "4327AFA2022777A41BD2429868354E9FA1E46756F5CC34CC024417A61169601C",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Application\\QuilboarCombat.cs",
+    "sha256": "404E6CE1EE6D4AA0D6DF6C22BE7854463EB730A2585824A91894C0537275F54C",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Application\\ShamanRitualCasts.cs",
+    "sha256": "DE3F44AB2078BCD7E9FFF863A152B0B780FAAE349C042248FA7CA274B67CE352",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\BasicAttack.cs",
+    "sha256": "A3361563CE29C4377F9E287D0229A01B9F4C288221F232EC0ACAF15952CB4187",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\CombatActor.cs",
+    "sha256": "B4DB69B5263F8AFA9A9D236070A6B79BB446EDC6ADEA77BEB6A3F9C51199ED01",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\DefenderSkillCaster.cs",
+    "sha256": "66BCBE9526C5EB00B9C41931345470445C0F04428BC108F626EBA945D20F206A",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\Health.cs",
+    "sha256": "A52D4E02512A6F69897211EC46680FD68A970D2D5A512013BBEA70123D1ED5E5",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\MageSkillCaster.cs",
+    "sha256": "7BD766B56836C8899B8773DD25619316AAB438DF546CF620695B8620B39595AA",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\MagicalSkillCaster.cs",
+    "sha256": "D82EE208802C4E6D4447CF37A63142E89BE8ED50544BFFBCD32E1670A1E32A57",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\NoviceSkillCaster.cs",
+    "sha256": "D0A852C72664DE9DF2903263AE7DAD257973F2254EA5F0FE7C82B3028F97B1C1",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\PhysicalSkillCaster.cs",
+    "sha256": "E5AA5A48E5A222CE5182994013A0BC98CF8A7B4521C6E59EA5B62B8A2C65168F",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\PriestSkillCaster.cs",
+    "sha256": "A132F52DDE064D4970C36172E0753A2F05FE7E677C61791ADC48F5F18F4FB6B1",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Combat\\TargetedCombatProjectile.cs",
+    "sha256": "0D1065AABCF3F3B87365872016D368296B01A2DD6C361E7816066AD953B9FC9B",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Gameplay\\Threat\\CombatThreatSession.cs",
+    "sha256": "F91CA579929D729F74D9E745B96614C888CFB2ED133571E72A0A9F126F4ED7AD",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Gameplay\\Threat\\ThreatAuthority.cs",
+    "sha256": "9CFF0EBD3BF32973FD5900F1E43EA1EE0200455E283C3AC6225B9C2D7306FBAB",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/World\\WorldNavigation.cs",
+    "sha256": "9846396BD203C3EE01E5E2B4C70A3E5918EFB0007B8B71878AEDE9239756D843",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Gameplay/Threat/ThreatTargeting.cs",
+    "sha256": "F4DFA4B55D129C6B5897A5B4B07C7BC938F313E6BDD3C1ABEA9EC230948550CB",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Gameplay/Threat/ThreatSpaces.cs",
+    "sha256": "77E1AF9DD588806F5F4E1FC3A6E3602B934C57428426D8B74AB24BEE70618FBB",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Gameplay/Threat/WorldThreatSimulation.cs",
+    "sha256": "EE5A7002C411C17B75CC6EAC81C53339689FA8C1589BFD577488307CAEAB1811",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets/_DiceFree/Scripts/Gameplay/Threat/ThreatAgent.cs",
+    "sha256": "0E18D09956F0D583F7D1774DE54C82698382C1540881441069D9AEF6F5879966",
+    "qaMatches": true
+  }
+]

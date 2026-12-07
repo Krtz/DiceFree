@@ -303,7 +303,7 @@ namespace DiceFree.UI
                     message="You cannot benefit from that potion right now.";
                     return false;
                 }
-                if(canRestoreHealth)health.Heal(definition.restoreHealth);
+                if(canRestoreHealth)health.HealAttributed(health.GetComponent<CombatActor>(),definition.restoreHealth,DiceFree.Threat.ThreatRecovery.Potion,threatEffectId:definition.stableId);
                 if(canRestoreResource)resources.Restore(definition.restoreResourceId,definition.restoreResourceAmount);
                 message="Used "+definition.displayName+".";return true;
             }

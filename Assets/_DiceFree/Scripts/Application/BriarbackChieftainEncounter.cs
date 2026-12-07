@@ -22,7 +22,6 @@ namespace DiceFree.Briarback
 
         const string SmashBlock = "briarback.chieftain.smash";
         public const float SmashWindupSeconds = 1.5f;
-        readonly Dictionary<CombatActor, float> threat = new();
         CombatActor actor;
         BasicAttack basic;
         AggroBehaviour aggro;
@@ -35,11 +34,6 @@ namespace DiceFree.Briarback
         public bool Winding => winding;
         public bool AllowsForcedChallenge => false;
 
-        public void AddChallengeThreat(CombatActor source, float amount)
-        {
-            threat.TryGetValue(source, out float previous);
-            threat[source] = previous + amount;
-        }
 
         public bool TryInterruptCast()
         {
@@ -78,13 +72,11 @@ namespace DiceFree.Briarback
             actor.Health.Damaged += OnDamaged;
             actor.Health.Died += OnDied;
             actor.Health.Restored += OnRestored;
-            CombatActor.ThreatReduced += ReduceThreat;
         }
 
         void OnDisable()
         {
             EncounterHud.Unregister(this);
-            CombatActor.ThreatReduced -= ReduceThreat;
             if (actor?.Health != null)
             {
                 actor.Health.Damaged -= OnDamaged;
@@ -97,14 +89,9 @@ namespace DiceFree.Briarback
         void OnDamaged(CombatActor source, DamageResult result)
         {
             if (source == null || source.Faction != 0 || !source.Alive) return;
-            threat[source] = threat.TryGetValue(source, out var total) ? total + Mathf.Max(1, result.applied) : Mathf.Max(1, result.applied);
             EngageGuards(source);
         }
 
-        void ReduceThreat(CombatActor source, float retained)
-        {
-            if (threat.TryGetValue(source,out float amount)) threat[source] = amount * retained;
-        }
 
         void OnDied()
         {
@@ -115,7 +102,6 @@ namespace DiceFree.Briarback
         void OnRestored()
         {
             CancelSmash();
-            threat.Clear();
             smashReadyAt = axeReadyAt = 0;
             ResetLivingGuards(); // Dead guards are intentionally left to their own respawn timers.
         }
@@ -129,7 +115,6 @@ namespace DiceFree.Briarback
                 return;
             }
 
-            PruneThreat();
             if (winding)
             {
                 if (!actor.Alive || (actor.Effects != null && actor.Effects.Stunned) || smashTarget == null || !smashTarget.Alive || aggro.Returning) { CancelSmash(); return; }
@@ -183,6 +168,7 @@ namespace DiceFree.Briarback
 
         void ResolveSmash()
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             BriarbackChieftainEffects.SmashImpact(transform.position + Vector3.up * .075f, smashForward);
             SmashAttempts++;
             SmashHostileCandidates = SmashLineCandidates = 0;
@@ -202,7 +188,7 @@ namespace DiceFree.Briarback
                 if (packet.Missed) continue;
                 SmashImpacts++;
                 // Shared status rules resolve shield absorption, resistance and immunity.
-                victim.Effects?.TryApplyStun(1f, false);
+                victim.Effects?.TryApplyStun(1f, false, actor);
             }
         }
 
@@ -227,22 +213,16 @@ namespace DiceFree.Briarback
         CombatActor HighestThreatOutsideMelee()
         {
             float melee = (basic.Definition?.reach ?? 1.1f) + actor.Radius;
-            return threat.Where(pair => actor.CanTargetHostile(pair.Key) && pair.Key.Faction == 0 &&
-                    Vector3.Distance(transform.position, pair.Key.transform.position) > melee)
-                .OrderByDescending(pair => pair.Value).ThenBy(pair => (pair.Key.transform.position - transform.position).sqrMagnitude)
-                .Select(pair => pair.Key).FirstOrDefault();
-        }
-
-        void PruneThreat()
-        {
-            foreach (var key in threat.Keys.Where(key => key == null || !key.Alive || key.Faction != 0).ToArray()) threat.Remove(key);
+            return aggro.SharedThreat.Ranked().Where(pair => pair.actor.Faction == 0 &&
+                    Vector3.Distance(transform.position, pair.actor.transform.position) > melee)
+                .Select(pair => pair.actor).FirstOrDefault();
         }
 
         void EngageGuards(CombatActor target)
         {
             if (target == null || !target.Alive) return;
             foreach (var guard in new[] { eliteWarrior, eliteBrute })
-                if (guard != null && guard.Alive) guard.GetComponent<BasicAttack>()?.Order(target);
+                if (guard != null && guard.Alive) guard.GetComponent<AggroBehaviour>()?.Engage(target);
         }
 
         void ResetLivingGuards()

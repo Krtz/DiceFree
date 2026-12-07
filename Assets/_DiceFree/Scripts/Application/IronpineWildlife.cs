@@ -6,6 +6,7 @@ using DiceFree.Progression;
 using DiceFree.Quests;
 using UnityEngine;
 using UnityEngine.AI;
+using DiceFree.Threat;
 
 namespace DiceFree.Ironpine
 {
@@ -14,7 +15,7 @@ namespace DiceFree.Ironpine
     // Lives on a real CombatActor: all attacks and kills use the ordinary DiceFree combat authority.
     // No hidden wolf summons, loot tables, or character-level scaling.
     [DisallowMultipleComponent, RequireComponent(typeof(CombatActor), typeof(BasicAttack))]
-    public sealed class IronpineWildlife : MonoBehaviour, IActiveThreatSource, DiceFree.UI.IInspectableVisual
+    public sealed class IronpineWildlife : MonoBehaviour, IActiveThreatSource, DiceFree.UI.IInspectableVisual, IInterruptibleCombatCast
     {
         [SerializeField] private WildlifeKind kind;
         [SerializeField] private Transform model;
@@ -26,6 +27,8 @@ namespace DiceFree.Ironpine
         private Vector3 home, investigation;
         private Vector3 lockedImpact;
         private CombatActor target;
+        private ThreatAgent sharedThreat;
+        private float noSharedTargetSince=-1;
         private float nextBite, nextSpecial, nextHowl, nextWander, specialEnds, nextPath;
         private float deadUntil = float.PositiveInfinity, unseenSince = -1, frenzyUntil;
         private float leapStarted;
@@ -47,7 +50,8 @@ namespace DiceFree.Ironpine
         public void EngageEncounter(CombatActor opponent)
         {
             if(!encounterOnly||opponent==null||!opponent.Alive||!actor.Alive)return;
-            target=opponent;investigating=responding=false;unseenSince=-1;
+            if(sharedThreat!=null){sharedThreat.Engage(opponent);sharedThreat.Reevaluate();target=sharedThreat.Primary;}
+            investigating=responding=false;unseenSince=-1;
         }
         public WildlifeKind Kind => kind;
         // Optional licensed creature visual; AI and collision stay unchanged.
@@ -76,6 +80,10 @@ namespace DiceFree.Ironpine
         private void Start()
         {
             GetComponent<DiceFree.AI.AggroBehaviour>().enabled = false;
+            sharedThreat=GetComponent<ThreatAgent>();
+            sharedThreat.ExternalController=true;sharedThreat.Resetting=false;
+            sharedThreat.InsideBoundary=opponent=>InsideTerritory(opponent.transform.position);
+            sharedThreat.TargetChanged+=SharedTarget;
             // Imported Quillrat FBX faces its -Z axis. Align its visible
             // head with the combat actor's +Z pathing and attack facing.
             if(kind==WildlifeKind.Quillrat && model!=null &&
@@ -112,6 +120,7 @@ namespace DiceFree.Ironpine
             actor.Health.Died += OnDeath;
             actor.Health.Restored += OnRestore;
             actor.Health.Damaged += OnDamaged;
+            if(sharedThreat!=null)sharedThreat.TargetChanged+=SharedTarget;
         }
         private void OnDisable()
         {
@@ -119,6 +128,7 @@ namespace DiceFree.Ironpine
             actor.Health.Died -= OnDeath;
             actor.Health.Restored -= OnRestore;
             actor.Health.Damaged -= OnDamaged;
+            if(sharedThreat!=null)sharedThreat.TargetChanged-=SharedTarget;
             EndFrenzy();
         }
         private void OnDeath()
@@ -132,6 +142,7 @@ namespace DiceFree.Ironpine
         }
         private void OnRestore()
         {
+            sharedThreat?.Clear();
             attack.ResetForSpawn();
             deadUntil = float.PositiveInfinity;
             target = null;
@@ -149,7 +160,6 @@ namespace DiceFree.Ironpine
             if (source != null && actor.CanTargetHostile(source) && source.Faction == 0 &&
                 InsideTerritory(source.transform.position))
             {
-                target = source;
                 EnsureBleedReceiver(source);
             }
         }
@@ -157,6 +167,7 @@ namespace DiceFree.Ironpine
         private bool IsAlpha => kind == WildlifeKind.AlphaWolf;
         private void Update()
         {
+            if(!WorldThreatSimulation.IsAuthoritative)return;
             if (!actor.Alive) { TryRespawn(); return; }
             if (frenzyUntil > 0 && Time.time >= frenzyUntil) EndFrenzy();
             Animate();
@@ -176,8 +187,14 @@ namespace DiceFree.Ironpine
                 }
                 return;
             }
-            if (target != null && (!actor.CanTargetHostile(target) || !InsideTerritory(target.transform.position)))
-                Disengage();
+            if(target!=null && !sharedThreat.Valid(target)){sharedThreat.Reevaluate();target=sharedThreat.Primary;}
+            if(target==null && sharedThreat.HasEngagement)
+            {
+                if(noSharedTargetSince<0)noSharedTargetSince=Time.time;
+                if(!sharedThreat.HasPotentialParticipant || Time.time-noSharedTargetSince>=15)Disengage();
+                else {actor.Motor.Stop();return;}
+            }
+            else noSharedTargetSince=-1;
             if (target != null && IsAlpha)
             {
                 bool attackOpportunity = actor.HasSightOf(target) &&
@@ -204,10 +221,10 @@ namespace DiceFree.Ironpine
             if (!actor.Motor.Travelling) FaceCombatTarget(target);
             if (IsWolf)
             {
-                if (Time.time >= nextHowl && (IsAlpha || NearbyResponders() > 0))
+                if (!sharedThreat.ForcedActive && Time.time >= nextHowl && (IsAlpha || NearbyResponders() > 0))
                 { StartHowl(); return; }
                 float lungeRange = IsAlpha ? 9f : 6f;
-                if (Time.time >= nextSpecial &&
+                if (!sharedThreat.ForcedActive && Time.time >= nextSpecial &&
                     Vector3.Distance(transform.position, target.transform.position) <= lungeRange &&
                     actor.HasSightOf(target)) { StartLeap(); return; }
                 attack.Order(target);
@@ -227,7 +244,7 @@ namespace DiceFree.Ironpine
             }
             if (best != null)
             {
-                target = best; investigating = false; unseenSince = -1;
+                sharedThreat.Engage(best);sharedThreat.Reevaluate();target=sharedThreat.Primary; investigating = false; unseenSince = -1;
                 // A disabled BasicAttack still exposes its target to existing combat/party HUDs.
                 if (kind == WildlifeKind.Quillrat) attack.Order(best);
             }
@@ -254,6 +271,7 @@ namespace DiceFree.Ironpine
         }
         private void Disengage()
         {
+            sharedThreat?.Clear();
             target = null; unseenSince = -1;
             attack.Cancel();
             investigation = home;
@@ -342,6 +360,7 @@ namespace DiceFree.Ironpine
         }
         private void FinishSpecial()
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             ClearWarning();
             specialPending = false;
             if (howling)
@@ -362,7 +381,7 @@ namespace DiceFree.Ironpine
                     if (other != this && other.IsWolf && other.actor != null && other.actor.Alive &&
                         other.target == null && !other.responding &&
                         Vector3.Distance(other.transform.position, transform.position) <= 25f)
-                    { other.Investigate(transform.position); count++; }
+                    { other.Investigate(transform.position); other.sharedThreat?.Engage(target); count++; }
                 }
                 nextHowl = Time.time + (IsAlpha ? 45f : 35f);
                 Observe(IsAlpha ? "hunting-frenzy" : "alerting-howl");
@@ -433,6 +452,10 @@ namespace DiceFree.Ironpine
             // Responders are not allowed to create a secondary reinforcement chain.
             nextHowl = float.PositiveInfinity;
         }
+        private void SharedTarget(CombatActor opponent)
+        {target=opponent;if(opponent==null)attack.Cancel();else if(kind==WildlifeKind.Quillrat)attack.Order(opponent);}
+        public bool TryInterruptCast()
+        {if(!specialPending)return false;CancelSpecial();return true;}
         private void ApplyFrenzy(float seconds)
         {
             frenzyUntil = Time.time + seconds;

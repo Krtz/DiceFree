@@ -4,7 +4,7 @@ using Kind=DiceFree.Progression.MageProgressionRules.Kind;
 namespace DiceFree.Combat
 {
  [DisallowMultipleComponent,RequireComponent(typeof(CombatActor),typeof(MageSkillProgression),typeof(ActorResourceController))]
- public sealed class MageSkillCaster:MonoBehaviour,IManifestationSessionState,IIncomingDamageRedirector,IChannelingAbility
+ public sealed class MageSkillCaster:MonoBehaviour,IManifestationSessionState,IManaDamageAbsorber,IChannelingAbility
  {
   [SerializeField] MageCombatTuning tuning;
   readonly Dictionary<Kind,float> readyAt=new();readonly List<string> elements=new();
@@ -55,6 +55,7 @@ namespace DiceFree.Combat
   }
   bool Fail(string message){Feedback=message;return false;}
   public bool Cast(Kind kind,CombatActor target=null){
+   using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
    if(kind==Kind.Quicksand)return Fail("Choose a ground target.");
    if(!CanPrepare(kind))return false;
    if(kind!=Kind.MathBarrier&&(!actor.IsHostileTo(target)||Vector3.Distance(transform.position,target.transform.position)>tuning.range+actor.Radius+target.Radius||!actor.HasSightOf(target)))return Fail("Choose a visible hostile target within range.");
@@ -63,7 +64,7 @@ namespace DiceFree.Combat
    switch(kind){
     case Kind.EmberBolt:StartCoroutine(Ember(target,rank));break;
     case Kind.FrostSnare:
-     Hit(target,kind,rank);if(target.Alive)target.Effects?.TryApplyStun(MageProgressionRules.FrostFreezeDuration(rank),false);
+   Hit(target,kind,rank);if(target.Alive)target.Effects?.TryApplyStun(MageProgressionRules.FrostFreezeDuration(rank),false,actor);
      sessionVfx.Add(MageSpellVfx.Frost(target.transform.position));break;
     case Kind.ArcLightning:
      var seen=new HashSet<CombatActor>();var current=target;Vector3 from=transform.position+Vector3.up;
@@ -144,9 +145,10 @@ namespace DiceFree.Combat
    channelVisual=MageSpellVfx.Ground(point,tuning.quicksandRadius,channelDuration);sessionVfx.Add(channelVisual);
    for(int i=0;i<4+rank;i++){
     if(!IsChanneling||version!=channelVersion||!actor.CanAct||!skills.ActiveForCurrentClass)yield break;
+    using(DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction()){
     foreach(var t in CombatActor.All.Where(t=>actor.IsHostileTo(t)&&Vector2.Distance(new Vector2(t.transform.position.x,t.transform.position.z),new Vector2(point.x,point.z))<=tuning.quicksandRadius+t.Radius).ToArray()){
-     Hit(t,Kind.Quicksand,rank);if(t.Alive)t.Effects?.ApplyMovementSpeedDebuff(EffectId("quicksand"),MageProgressionRules.QuicksandSlowPercent(rank),1.2f);
-    }yield return new WaitForSeconds(1);
+    Hit(t,Kind.Quicksand,rank);if(t.Alive)t.Effects?.ApplyMovementSpeedDebuff(EffectId("quicksand"),MageProgressionRules.QuicksandSlowPercent(rank),1.2f,actor);
+    }}yield return new WaitForSeconds(1);
    }
    if(version==channelVersion)CancelChannel();
   }

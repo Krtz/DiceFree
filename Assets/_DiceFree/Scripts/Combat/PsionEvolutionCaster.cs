@@ -132,7 +132,7 @@ namespace DiceFree.Skills
             else if(Knight&&casting==3){Charges=1+castRank/3;chargesExpire=Time.time+12;EmpowermentRank=castRank;}
             else if(Knight){ownShield?.Expire();ownShield=ApplyShield(actor,transform.position,amount,6,0,voidElement);}
             else if(casting==0){LaunchBolt(actor,target,amount,Mathf.Min(3,.15f*castRank));QueueEcho(0,amount);}
-            else {ownShield?.Expire();ownShield=ApplyShield(actor,transform.position,amount,8,10,metal);QueueEcho(3,amount);}
+            else {float previous=ownShield?.Remaining??0;ownShield?.Expire();ownShield=ApplyShield(actor,transform.position,amount,8,10,metal,previous);QueueEcho(3,amount);}
             CancelChannel();
         }
         private void SetPersonal(int r)
@@ -179,7 +179,7 @@ namespace DiceFree.Skills
         {
             int version=session;
             TargetedCombatProjectile.Launch(source,victim,"Mirage Psychic Bolt",new Color(.8f,.85f,1),.24f,24,recipient=>{
-                if(version!=session)return;ApplyRaw(source,recipient,bolt,raw);if(stun>0&&recipient.Alive)recipient.Effects?.TryApplyStun(stun,false);
+                if(version!=session)return;ApplyRaw(source,recipient,bolt,raw);if(stun>0&&recipient.Alive)recipient.Effects?.TryApplyStun(stun,false,source);
             });
         }
         private void Pulse(CombatActor source,Vector3 p,float raw,int waveIndex)
@@ -187,14 +187,16 @@ namespace DiceFree.Skills
             foreach(var victim in CombatActor.All.ToArray())if(victim.Alive&&victim.Faction!=source.Faction&&(victim.transform.position-p).sqrMagnitude<=16)ApplyRaw(source,victim,storm,raw);
             PsionStormVisual.Play(p,4,waveIndex);
         }
-        private SharedDamageShield ApplyShield(CombatActor source,Vector3 p,float amount,float duration,float radius,ElementDefinition element)
+        private SharedDamageShield ApplyShield(CombatActor source,Vector3 p,float amount,float duration,float radius,ElementDefinition element,float previous=0)
         {
             var shield=new SharedDamageShield(amount,duration,element);
+            var recipients=new List<CombatActor>();
             foreach(var ally in CombatActor.All)
             {
                 if(!ally.Alive||ally.Faction!=source.Faction||radius==0&&ally!=source||(ally.transform.position-p).sqrMagnitude>radius*radius&&ally!=source)continue;
-                ally.Health.AddSharedShield(shield);EarlySkillVfx.PlayPriestPulse("Psionic barrier",ally.transform.position,.8f,new Color(.7f,.65f,1));
+                ally.Health.AddSharedShield(shield);recipients.Add(ally);EarlySkillVfx.PlayPriestPulse("Psionic barrier",ally.transform.position,.8f,new Color(.7f,.65f,1));
             }
+            shield.PublishApplication(source,recipients,previous,radius>0,"psion-evolution.barrier");
             return shield;
         }
         private sealed class Echo {public PsionEvolutionImage image;public int skill,rank,wave;public float at,raw;public Vector3 point;public CombatActor target;}

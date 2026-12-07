@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "T:\\TEMP\\DiceFree-Options\\tools\\validation\\ThreatFoundationValidation.cs",
+      "entry": "ThreatFoundationValidation.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 76,
+      "executeMs": 8,
+      "assemblyName": "PipelineRunScript_ThreatFoundationValidation_bf7552913deb424badfbf65f5d69fee1",
+      "success": true,
+      "result": "PASS: 48 foundation assertions. F01 authority/read-model unit boundary, F02 order, F03 atomic composition, F04 causal deduplication, F05 precision/rollback; positive-taunt inactivity, stale encounters and simulation-thread guards. Network proof is separate."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "T:\\TEMP\\DiceFree-Roadwarden-QA"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

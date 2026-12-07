@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var actors=DiceFree.Combat.CombatActor.All; return new {scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,actors=actors.Count,brains=UnityEngine.Object.FindObjectsByType<DiceFree.Threat.ThreatAgent>(UnityEngine.FindObjectsSortMode.None).Length,navigation=UnityEngine.Object.FindObjectsByType<DiceFree.World.WorldNavigation>(UnityEngine.FindObjectsSortMode.None).Select(n=>new {scene=n.gameObject.scene.name,bounds=n.Data.sourceBounds.ToString()}).ToArray(),players=actors.Where(a=>a.Faction==0).Take(2).Select(a=>new {a.name,space=DiceFree.Threat.ThreatSpaces.ContextOf(a)}).ToArray(),wildlife=UnityEngine.Object.FindObjectsByType<DiceFree.Ironpine.IronpineWildlife>(UnityEngine.FindObjectsSortMode.None).Length};"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Cornberg",
+        "actors": 124,
+        "brains": 123,
+        "navigation": [
+          {
+            "scene": "Cornberg",
+            "bounds": "Center: (134.00, 35.00, 237.50), Extents: (219.00, 70.00, 307.50)"
+          }
+        ],
+        "players": [
+          {
+            "name": "Echo - traversal placeholder",
+            "space": "Assets/_DiceFree/Scenes/Cornberg.unity"
+          }
+        ],
+        "wildlife": 22
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "T:\\TEMP\\DiceFree-Roadwarden-QA"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

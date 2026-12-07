@@ -9,6 +9,7 @@ using DiceFree.Combat;
 using DiceFree.Persistence;
 using DiceFree.UI;
 using DiceFree.World;
+using DiceFree.Threat;
 using Unity.Collections;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
@@ -57,7 +58,30 @@ namespace DiceFree.Development
             public string session, ownId;
             public float serverTime;
             public LabActor[] actors;
+            public LabThreat threatFoundation;
+            public LabTargeting targeting;
         }
+        [Serializable] public sealed class LabThreat
+        {
+            public string enemy;
+            public long generation, sequence;
+            public string[] actors;
+            public double[] values;
+            public bool[] hasTimers;
+            public double[] inactivitySince;
+        }
+        ThreatAuthority threatFoundation;
+        ThreatReplica threatReplica;
+        ThreatEncounterId threatProbeEncounter;
+        int threatProbeStep;
+        bool generationProbeDone;
+        LabTargeting targetingProof;
+        [Serializable] public sealed class LabTargeting
+        {
+            public string tank,dps,seed,below,above;
+            public double tankThreat,dpsThreat;
+        }
+        bool ThreatProbeEnabled => (Debug.isDebugBuild || UnityEngine.Application.isEditor) && Argument("-diceFreeThreatProbe") == "1";
         sealed class Participant
         {
             public string id, token, face = "world.test.1", destination;
@@ -120,6 +144,7 @@ namespace DiceFree.Development
             if (!ushort.TryParse(portText, out var port) || port < 1024 || string.IsNullOrWhiteSpace(address))
             { Status = "Use an address and a port between 1024 and 65535."; return; }
             host = asHost; starting = true; selection = false;
+            WorldThreatSimulation.SetAuthority(asHost);
             StartCoroutine(Prepare(port));
         }
         IEnumerator Prepare(ushort port)
@@ -153,7 +178,7 @@ namespace DiceFree.Development
             foreach (var actor in CombatActor.All.ToArray())
                 if (actor != room.player) actor.gameObject.SetActive(false); // local training fixtures are not network actors
             var transport = gameObject.AddComponent<UnityTransport>();
-            transport.SetConnectionData(address, port, host ? "0.0.0.0" : null);
+            transport.SetConnectionData(address, port, host ? (ThreatProbeEnabled ? "127.0.0.1" : "0.0.0.0") : null);
             net = gameObject.AddComponent<NetworkManager>();
             net.NetworkConfig = new NetworkConfig
             {
@@ -191,6 +216,7 @@ namespace DiceFree.Development
             }
             bool started = host ? net.StartHost() : net.StartClient();
             if (!started) { Status = "Could not start connection. Check address / port."; yield break; }
+            if (host && ThreatProbeEnabled) InitializeThreatFoundation();
             net.CustomMessagingManager.RegisterNamedMessageHandler(IntentChannel, ReceiveIntent);
             net.CustomMessagingManager.RegisterNamedMessageHandler(StateChannel, ReceiveState);
             Ready = true; starting = false;
@@ -286,6 +312,7 @@ namespace DiceFree.Development
             var snapshot = JsonUtility.FromJson<LabSnapshot>(json);
             if (snapshot == null || snapshot.protocol != 1 || snapshot.actors == null ||
                 (Latest != null && snapshot.session == Latest.session && snapshot.tick <= Latest.tick)) return;
+            if (snapshot.threatFoundation != null && !ReceiveThreatFoundation(snapshot.session, snapshot.threatFoundation)) return;
             Latest = snapshot; ownId = snapshot.ownId; ReceivedSnapshots++;
             Status = "Connected - " + snapshot.actors.Count(a=>a.player&&a.connected) + " participants";
         }
@@ -313,6 +340,12 @@ namespace DiceFree.Development
             bool accepted = false;
             switch (cmd.kind)
             {
+                case "threat.probe":
+                    accepted = StepThreatFoundation(); break;
+                case "threat.generation":
+                    accepted = StepThreatGeneration(); break;
+                case "threat.targeting":
+                    accepted = StepThreatTargeting(); break;
                 case "direction":
                     if (Mathf.Abs(cmd.x) > 1 || Mathf.Abs(cmd.z) > 1) break;
                     attack.Cancel(); p.direction = Vector3.ClampMagnitude(new Vector3(cmd.x,0,cmd.z),1);
@@ -340,6 +373,109 @@ namespace DiceFree.Development
             AcceptedCommands++; return true;
         }
         bool Reject() { RejectedCommands++; return false; }
+        // Explicit development-only F-gate fixture. These resolved numbers are
+        // acceptance inputs, not class tuning or a second live-world threat table.
+        void InitializeThreatFoundation()
+        {
+            threatFoundation = new ThreatAuthority(session, () => host && net != null && net.IsListening && net.IsServer);
+            threatProbeEncounter = threatFoundation.OpenEnemy(new ThreatActorId("fixture.threat.enemy"));
+            threatFoundation.Resolve(new ResolvedThreatAction(Guid.NewGuid(), 0, Time.realtimeSinceStartupAsDouble, new[] {
+                ThreatContribution.Generated(threatProbeEncounter, new ThreatActorId("fixture.tank"), "seed.tank", ThreatCategory.Authored, 10000),
+                ThreatContribution.Generated(threatProbeEncounter, new ThreatActorId("fixture.dps"), "seed.dps", ThreatCategory.Authored, 20000) }));
+        }
+        bool StepThreatFoundation()
+        {
+            if (!ThreatProbeEnabled || threatFoundation == null || threatProbeStep >= 2) return false;
+            var tank = new ThreatActorId("fixture.tank"); var dps = new ThreatActorId("fixture.dps");
+            ThreatContribution[] parts = threatProbeStep == 0 ? new[] {
+                ThreatContribution.Generated(threatProbeEncounter, tank, "strike", ThreatCategory.Damage, 4000),
+                ThreatContribution.Generated(threatProbeEncounter, tank, "suppression", ThreatCategory.TimedControl, 1080),
+                ThreatContribution.Taunt(threatProbeEncounter, tank, "catch-up", 2500, .1) } : new[] {
+                ThreatContribution.Generated(threatProbeEncounter, dps, "next-hit", ThreatCategory.Damage, 10000) };
+            threatFoundation.Resolve(new ResolvedThreatAction(Guid.NewGuid(), ++threatProbeStep, Time.realtimeSinceStartupAsDouble, parts));
+            return true;
+        }
+        // G-gate fixture: real Health/status/shared-shield calls feed the same
+        // authority and snapshots as F. Party/geometry facts are controlled inputs.
+        sealed class GenerationProbePolicy : IThreatGenerationPolicy
+        {
+            public ThreatEncounterId enemy;
+            public CombatActor enemyActor,participant;
+            sealed class Geometry : IThreatSupportGeometry
+            {
+                public double BoundaryDistance(CombatActor enemy,CombatActor endpoint)=>0;
+                public bool Visible(CombatActor enemy,CombatActor endpoint)=>true;
+            }
+            public ThreatFactors Factors(CombatActor source, ThreatCategory category, string effect) => ThreatFactors.Identity;
+            public IEnumerable<ThreatSupportCandidate> SupportCandidates(CombatActor source, CombatActor recipient) =>
+                ThreatSupportRouting.Candidates(source,recipient,new[]{new ThreatSupportEncounter(enemyActor,enemy,new[]{participant})},
+                    _=>"probe.world.instance",new Geometry());
+        }
+        bool StepThreatGeneration()
+        {
+            if(!ThreatProbeEnabled || threatFoundation==null || threatProbeStep!=2 || generationProbeDone) return false;
+            generationProbeDone=true;
+            var source=room.player;
+            var enemy=targets["sentinel.world.test.1"];
+            var effects=enemy.GetComponent<CombatStatusController>() ?? enemy.gameObject.AddComponent<CombatStatusController>();
+            using(var adapter=new CombatThreatSession(threatFoundation,new GenerationProbePolicy { enemy=threatProbeEncounter,enemyActor=enemy,participant=source },
+                ()=>Time.frameCount,()=>Time.realtimeSinceStartupAsDouble))
+            {
+                adapter.Register(source,new ThreatActorId("fixture.tank"),false);
+                adapter.Register(enemy,threatProbeEncounter.Enemy,true);
+                enemy.Health.Restore();
+                enemy.Health.AddTemporaryShield("probe.absorption",100,5);
+                source.Health.SetEncounterHp(400);
+                using(adapter.BeginAction(Guid.NewGuid()))
+                {
+                    enemy.Health.ApplyPacket(source,new DamageResult { raw=1000,mitigated=400 }); // 400 threat
+                    effects.TryApplyStun(2,true,source); // min(15,15) * 2 = 30
+                    source.Health.HealFrom(source.Stats,1000); // effective 100 -> 50
+                    var pool=new SharedDamageShield(500,8,null);
+                    source.Health.AddSharedShield(pool);
+                    pool.PublishApplication(source,new[]{source},0,true,"probe.shared"); // 125 once
+                    pool.Expire();
+                }
+                effects.ClearTransient(); enemy.Health.Restore();
+            }
+            return true;
+        }
+        bool StepThreatTargeting()
+        {
+            if(!ThreatProbeEnabled || !generationProbeDone || targetingProof!=null || peers.Count<2)return false;
+            var tank=room.player;var dps=peers.Values.First(p=>p.actor!=tank).actor;
+            var enemy=targets["sentinel.world.test.1"];var attack=enemy.GetComponent<BasicAttack>();
+            var ai=enemy.gameObject.AddComponent<DiceFree.AI.AggroBehaviour>();ai.Configure(.01f,100);
+            enemy.Stats.SetEncounterMaximumHp(100000);enemy.Health.Restore();
+            float previousReach=attack.ReachOverride;attack.ReachOverride=100;
+            var node=ai.SharedThreat;var proof=new LabTargeting {tank=WorldThreatSimulation.Current.Identity(tank).Value,dps=WorldThreatSimulation.Current.Identity(dps).Value};
+            ai.Engage(tank);proof.seed=node.Primary==tank?proof.tank:"invalid";
+            enemy.Health.ApplyPacket(tank,new DamageResult{mitigated=999});
+            enemy.Health.ApplyPacket(dps,new DamageResult{mitigated=1099});
+            proof.below=node.Primary==tank?proof.tank:"invalid";
+            enemy.Health.ApplyPacket(dps,new DamageResult{mitigated=2});
+            proof.above=node.Primary==dps?proof.dps:"invalid";
+            proof.tankThreat=node.ValueFor(tank);proof.dpsThreat=node.ValueFor(dps);
+            targetingProof=proof;
+            attack.ReachOverride=previousReach;attack.Cancel();Destroy(ai);Destroy(node);
+            return true;
+        }
+        static LabThreat ThreatView(ThreatSnapshot snapshot) => snapshot == null ? null : new LabThreat {
+            enemy = snapshot.Encounter.Enemy.Value, generation = snapshot.Encounter.Generation, sequence = snapshot.Sequence,
+            actors = snapshot.Entries.Select(e => e.Actor.Value).ToArray(), values = snapshot.Entries.Select(e => e.Value).ToArray(),
+            hasTimers = snapshot.Entries.Select(e => e.HasInactivityTimer).ToArray(), inactivitySince = snapshot.Entries.Select(e => e.InactivitySince).ToArray() };
+        bool ReceiveThreatFoundation(string scope, LabThreat view)
+        {
+            try {
+                if (view.actors == null || view.values == null || view.hasTimers == null || view.inactivitySince == null ||
+                    view.actors.Length != view.values.Length || view.actors.Length != view.hasTimers.Length ||
+                    view.actors.Length != view.inactivitySince.Length || view.actors.Length > 256) return false;
+                var entries = view.actors.Select((id, i) => new ThreatEntrySnapshot(new ThreatActorId(id), view.values[i], view.hasTimers[i], view.inactivitySince[i]));
+                var snapshot = new ThreatSnapshot(new ThreatEncounterId(scope, new ThreatActorId(view.enemy), view.generation), view.sequence, entries);
+                if (threatReplica == null || threatReplica.Session != scope) threatReplica = new ThreatReplica(scope);
+                threatReplica.Accept(snapshot); return true;
+            } catch (ArgumentException) { return false; }
+        }
         void Update()
         {
             if (!Ready) return;
@@ -396,7 +532,8 @@ namespace DiceFree.Development
             foreach (var pair in connections)
             {
                 var snapshot = new LabSnapshot { session=session,tick=tick,ownId=pair.Value.id,
-                    serverTime=Time.realtimeSinceStartup,actors=actors };
+                    serverTime=Time.realtimeSinceStartup,actors=actors,
+                    threatFoundation=threatFoundation == null ? null : ThreatView(threatFoundation.Snapshot(threatProbeEncounter)),targeting=targetingProof };
                 if (pair.Key==NetworkManager.ServerClientId) Latest=snapshot;
                 else Send(pair.Key,StateChannel,JsonUtility.ToJson(snapshot));
             }
@@ -531,7 +668,8 @@ namespace DiceFree.Development
                     status=Status,snapshots=ReceivedSnapshots,accepted=AcceptedCommands,rejected=RejectedCommands,
                     transitions=room.CompletedTransitions,flips=room.GetComponent<CubeEdgePresentation>().CompletedFlips,
                     localFace=room.Map.worldId,busy=room.Busy,snapshot=Latest,loadedFaces=maps.Keys.ToArray(),
-                    unityVersion=UnityEngine.Application.unityVersion},true);
+                    unityVersion=UnityEngine.Application.unityVersion,hasThreatAuthority=threatFoundation!=null,hasWorldThreatAuthority=WorldThreatSimulation.Current!=null,
+                    replicaThreat=threatReplica==null?null:ThreatView(threatReplica.Read(new ThreatActorId("fixture.threat.enemy")))},true);
                 File.WriteAllText(reportPath+".tmp",json);
                 File.Copy(reportPath+".tmp",reportPath,true);
             }
@@ -540,6 +678,9 @@ namespace DiceFree.Development
         [Serializable] sealed class LabReport
         {
             public bool ready,connected,host,busy;
+            public bool hasThreatAuthority;
+            public bool hasWorldThreatAuthority;
+            public LabThreat replicaThreat;
             public string status,localFace,unityVersion;
             public int snapshots,accepted,rejected,transitions,flips;
             public string[] loadedFaces;
@@ -548,6 +689,7 @@ namespace DiceFree.Development
         public void Leave()
         {
             leaving=true;if(net!=null)net.Shutdown();
+            WorldThreatSimulation.SetAuthority(true);
             if(room!=null)room.GetComponent<CubeEdgePresentation>()?.End();
             DiceFree.Foundation.DevelopmentSession.End();
             Destroy(gameObject);
@@ -555,7 +697,7 @@ namespace DiceFree.Development
         }
         void OnDestroy()
         {
-            if(Current==this){Current=null;EchoSaveLocation.SetTemporaryRoot(null);}
+            if(Current==this){Current=null;EchoSaveLocation.SetTemporaryRoot(null);WorldThreatSimulation.SetAuthority(true);}
             foreach(var material in ownedMaterials)if(material!=null)Destroy(material);
             foreach(var go in replicas.Values)if(go!=null)Destroy(go);
         }

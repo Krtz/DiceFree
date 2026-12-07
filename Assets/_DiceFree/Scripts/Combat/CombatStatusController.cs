@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using DiceFree.Threat;
 
 namespace DiceFree.Combat
 {
@@ -41,6 +42,7 @@ namespace DiceFree.Combat
         private readonly List<string> expired = new();
         private CombatActor actor;
         private float stunnedUntil;
+        public event Action<ResolvedControl> ControlResolved;
         private bool stunBlockApplied;
         private const string StunMotionBlock = "status.stun";
 
@@ -92,10 +94,12 @@ namespace DiceFree.Combat
                 : requestedSeconds * (1 - Mathf.Clamp01(stunResistance));
         }
 
-        public bool TryApplyStun(float requestedSeconds, bool ignoreOrdinaryResistance)
+        public bool TryApplyStun(float requestedSeconds, bool ignoreOrdinaryResistance, CombatActor source = null, double? threatWeight = null)
         {
+            if(threatWeight.HasValue) ThreatNumbers.Nonnegative(threatWeight.Value);
             float duration = ResolveStunDuration(requestedSeconds, ignoreOrdinaryResistance);
             if (duration <= 0 || actor == null || !actor.Alive) return false;
+            float before = Mathf.Max(0, stunnedUntil - Time.time);
             stunnedUntil = Mathf.Max(stunnedUntil, Time.time + duration);
             actor.GetComponent<BasicAttack>()?.Cancel();
             actor.Motor.Stop();
@@ -103,14 +107,19 @@ namespace DiceFree.Combat
             var visual=GetComponent<StunSpiralVisual>();
             if(visual==null)visual=gameObject.AddComponent<StunSpiralVisual>();
             visual.ShowUntil(stunnedUntil);
+            if(source!=null) ControlResolved?.Invoke(new ResolvedControl(source,actor,"status.stun",ThreatControl.Hard,before,Mathf.Max(0,stunnedUntil-Time.time),threatWeight));
             return true;
         }
 
-        public void ApplyAccuracyPenalty(string effectId, float missChance, float durationSeconds)
+        public void ApplyAccuracyPenalty(string effectId, float missChance, float durationSeconds, CombatActor source = null, double? threatWeight = null)
         {
+            if(threatWeight.HasValue) ThreatNumbers.Nonnegative(threatWeight.Value);
             ValidateEffect(effectId, durationSeconds);
             // Reapplying the same stable effect refreshes/replaces it; duplicate copies do not stack.
+            float before = accuracyPenalties.TryGetValue(effectId,out var previous) && previous.value>0 ? Mathf.Max(0,previous.until-Time.time) : 0;
             accuracyPenalties[effectId] = new TimedValue(Mathf.Clamp01(missChance), Time.time + durationSeconds);
+            if(source!=null && missChance>0 && actor!=null && actor.Alive)
+                ControlResolved?.Invoke(new ResolvedControl(source,actor,effectId,ThreatControl.Soft,before,Mathf.Max(0,accuracyPenalties[effectId].until-Time.time),threatWeight));
         }
 
         public void ApplyAttackSpeedBuff(string effectId, float percent, float durationSeconds)
@@ -142,13 +151,17 @@ namespace DiceFree.Combat
             actor.Stats.SetDamageTakenModifier("status:" + effectId + ":magical", new DamageTakenModifier(DamageChannel.Magical, fraction));
         }
 
-        public void ApplyMovementSpeedDebuff(string effectId, float slowPercent, float durationSeconds)
+        public void ApplyMovementSpeedDebuff(string effectId, float slowPercent, float durationSeconds, CombatActor source = null, double? threatWeight = null)
         {
+            if(threatWeight.HasValue) ThreatNumbers.Nonnegative(threatWeight.Value);
             ValidateEffect(effectId, durationSeconds);
             if (float.IsNaN(slowPercent) || float.IsInfinity(slowPercent) || slowPercent < 0 || slowPercent >= 95)
                 throw new ArgumentOutOfRangeException(nameof(slowPercent));
+            float before = movementSpeedDebuffs.TryGetValue(effectId,out var previous) && previous.value>0 ? Mathf.Max(0,previous.until-Time.time) : 0;
             movementSpeedDebuffs[effectId] = new TimedValue(slowPercent, Time.time + durationSeconds);
             actor.Stats.SetMovementSpeedPercentModifier("status:" + effectId, -slowPercent);
+            if(source!=null && slowPercent>0 && actor.Alive)
+                ControlResolved?.Invoke(new ResolvedControl(source,actor,effectId,ThreatControl.Soft,before,Mathf.Max(0,movementSpeedDebuffs[effectId].until-Time.time),threatWeight));
         }
 
         public void ApplyBasicAttackAugment(

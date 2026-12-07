@@ -47,6 +47,7 @@ namespace DiceFree.Combat
 
         public bool Cast(MagicalSkillDefinition definition, CombatActor requestedTarget = null)
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             if (!ValidateActive(definition, out int rank)) return false;
             if (definition.kind == MagicalSkillKind.IceBurst)
                 return Fail("Ice Burst requires a ground target.");
@@ -82,12 +83,12 @@ namespace DiceFree.Combat
                         target.Effects.ApplyAccuracyPenalty(
                             EffectId(definition),
                             definition.MagicSandMissChance(rank),
-                            definition.durationSeconds);
+                            definition.durationSeconds, actor);
                     break;
 
                 case MagicalSkillKind.Mend:
                     EarlySkillVfx.Play(EarlySkillVfx.Cue.MagicalMend, target.transform.position);
-                    target.Health.HealFrom(actor.Stats, definition.HealAmount(actor.Stats.Attributes, rank));
+                    target.Health.HealFrom(actor.Stats, definition.HealAmount(actor.Stats.Attributes, rank),threatEffectId:definition.stableId);
                     break;
 
                 case MagicalSkillKind.FireImbuement:
@@ -149,6 +150,7 @@ namespace DiceFree.Combat
 
         private void ResolveIceBurst(MagicalSkillDefinition definition, int rank, Vector3 point)
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             foreach (var target in FindObjectsByType<CombatActor>())
             {
                 if (target == null || !actor.IsHostileTo(target)) continue;
@@ -162,7 +164,7 @@ namespace DiceFree.Combat
                     target.Effects.ApplyMovementSpeedDebuff(
                         EffectId(definition),
                         definition.IceSlowPercent(rank),
-                        definition.slowDurationSeconds);
+                        definition.slowDurationSeconds, actor);
             }
 
             EarlySkillVfx.Play(EarlySkillVfx.Cue.MagicalIceImpact, point, definition.iceRadius);

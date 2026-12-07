@@ -2,6 +2,9 @@ using UnityEngine;
 namespace DiceFree.Combat
 {
  public interface IIncomingDamageRedirector { float RedirectDamage(float incoming); }
+ // A Mana barrier removes damage without producing a second damage packet.
+ // Other redirectors remain excluded from absorption threat by default.
+ public interface IManaDamageAbsorber : IIncomingDamageRedirector { }
  [CreateAssetMenu(menuName="DiceFree/Combat/Mage tuning")]
  public sealed class MageCombatTuning:ScriptableObject
  {

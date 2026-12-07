@@ -1,0 +1,7 @@
+{
+  "success": true,
+  "sourceFiles": 435,
+  "errors": [],
+  "warnings": 13,
+  "scope": "Unity AssemblyBuilder compile of publication runtime C# with prior game assemblies excluded; no asset rebuild."
+}

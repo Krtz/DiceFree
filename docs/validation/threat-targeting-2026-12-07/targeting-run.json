@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "T:\\TEMP\\DiceFree-Options\\tools\\validation\\ThreatTargetingValidation.cs",
+      "entry": "ThreatTargetingValidation.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 671,
+      "executeMs": 108,
+      "assemblyName": "PipelineRunScript_ThreatTargetingValidation_1816f526f7814828a14ce7edf05164ed",
+      "success": true,
+      "result": "PASS: 57 target-selection and normal AI integration assertions."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "T:\\TEMP\\DiceFree-Roadwarden-QA"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

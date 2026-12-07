@@ -1,0 +1,32 @@
+[
+  {
+    "file": "Assets\\_DiceFree\\Scripts\\Gameplay\\Threat.meta",
+    "sha256": "8CEFF7864AB7A881BD8C9F25E318EB18523F7B874F4304F6D767683B74B7D53F",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets\\_DiceFree\\Scripts\\Gameplay\\Threat\\ThreatAuthority.cs",
+    "sha256": "5B8D4C6DF42FD6F5747B3BE4DE2202F69324D62DDA37A11EAFC7A94C01547D6B",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets\\_DiceFree\\Scripts\\Gameplay\\Threat\\ThreatAuthority.cs.meta",
+    "sha256": "8EFD1CD9E3B20E02068CC55FEEA4AB1B13AA59A50E7ECE4079286BB69B25FBAA",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets\\_DiceFree\\Scripts\\Gameplay\\Threat\\ThreatContracts.cs",
+    "sha256": "07C7DCC3A3ABA74E31C574F6BAC661B5AD04E15715055C36C3A2E3534A628448",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets\\_DiceFree\\Scripts\\Gameplay\\Threat\\ThreatContracts.cs.meta",
+    "sha256": "156B58A1C0D49BEEFE265EE9D9E20909A324546622201FA0696379205827CD52",
+    "qaMatches": true
+  },
+  {
+    "file": "Assets\\_DiceFree\\Scripts\\Application\\NetworkWorldLab.cs",
+    "sha256": "0BEA659CC47907034FB2F1BF091ECB847DB20B8CED268A217E5C35C2C479B4AB",
+    "qaMatches": true
+  }
+]

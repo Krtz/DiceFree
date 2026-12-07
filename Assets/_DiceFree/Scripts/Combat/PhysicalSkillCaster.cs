@@ -42,6 +42,7 @@ namespace DiceFree.Combat
 
         public bool Cast(PhysicalSkillDefinition definition, CombatActor requestedTarget = null)
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             if (!CanBegin(definition, out int rank)) return false;
 
             switch (definition.kind)
@@ -92,7 +93,7 @@ namespace DiceFree.Combat
                 definition.DamageCoefficient(rank),definition.FlatDamage(rank));
             EarlySkillVfx.Play(EarlySkillVfx.Cue.PhysicalHeavy, target.transform.position);
             if (applied > 0)
-                target.Effects?.TryApplyStun(definition.HeavyStunSeconds(rank), false);
+                target.Effects?.TryApplyStun(definition.HeavyStunSeconds(rank), false, actor);
             Feedback = definition.displayName;
             return true;
         }

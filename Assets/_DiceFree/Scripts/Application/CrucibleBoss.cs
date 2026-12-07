@@ -88,12 +88,13 @@ namespace DiceFree.Dungeons
         }
         void Impact()
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             winding=false;actor.SetActionBlocked(CastBlock,false);actor.Motor.SetMotionBlocked(CastBlock,false);
             foreach(var target in new List<CombatActor>(CombatActor.All))
             {
                 if(!target.Alive||!Owns(target)||!actor.IsHostileTo(target)||!actor.HasSightOf(target))continue;
                 foreach(var zone in zones)if(zone.Contains(target.transform.position))
-                {DamageResolver.Hit(actor,target,special);if(cell==3)target.Effects?.ApplyMovementSpeedDebuff("crucible.roots",35f,2.2f);break;}
+                    {DamageResolver.Hit(actor,target,special);if(cell==3)target.Effects?.ApplyMovementSpeedDebuff("crucible.roots",35f,2.2f,actor);break;}
             }
             foreach(var warning in warnings)if(warning!=null)warning.Impact();warnings.Clear();zones.Clear();
             var landing=lockedTarget-Vector3.ProjectOnPlane(lockedTarget-transform.position,Vector3.up).normalized*2.1f;

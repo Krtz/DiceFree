@@ -198,6 +198,7 @@ namespace DiceFree.Skills
 
         private int BurstPulse(CombatActor center, int rank)
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             EarlySkillVfx.PlayPriestPulse("Light Burst", center.transform.position, PriestSpellRules.BurstRadius, new Color(1f, .75f, .32f));
             int earned = 1;
             foreach (var unit in Nearby(center, PriestSpellRules.BurstRadius))
@@ -208,7 +209,7 @@ namespace DiceFree.Skills
         private int IceAegis(CombatActor target, int rank, bool empowered)
         {
             shields.RemoveAll(effect => { if(effect.Target != target) return false; if(effect.Aura!=null) effect.Aura.Remove(); return true; });
-            target.Health.AddTemporaryShield(shieldId, ShieldAmount(rank), PriestSpellRules.AegisDuration, iceAura.element.stableId);
+            target.Health.AddTemporaryShield(shieldId, ShieldAmount(rank), PriestSpellRules.AegisDuration, iceAura.element.stableId, actor, true);
             var effect=Effect(target, rank, empowered, 0, PriestSpellRules.AegisTick);
             shields.Add(effect);
             if(empowered) effect.Aura=GroundAuraVisual.Create(this,target,GroundAuraStyle.Frost,
@@ -248,7 +249,7 @@ namespace DiceFree.Skills
             float amount = BaseAmount(skill, rank) * potency;
             float potential = Mathf.Max(0, amount * actor.Stats.HealingDone) * target.Stats.HealingReceived;
             float missing = target.Health.Maximum - target.Health.Current;
-            target.Health.HealFrom(actor.Stats, amount);
+            target.Health.HealFrom(actor.Stats, amount,threatEffectId:Attack(skill).stableId);
             return potential > 0 && potential <= missing ? 2 : 1;
         }
 

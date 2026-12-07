@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "T:\\TEMP\\DiceFree-Options\\tools\\validation\\ThreatGenerationValidation.cs",
+      "entry": "ThreatGenerationValidation.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 177,
+      "executeMs": 30,
+      "assemblyName": "PipelineRunScript_ThreatGenerationValidation_ef187582d75f46a58514ff439729bbc2",
+      "success": true,
+      "result": "PASS: 100 generation formula and Unity combat integration assertions."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "T:\\TEMP\\DiceFree-Roadwarden-QA"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

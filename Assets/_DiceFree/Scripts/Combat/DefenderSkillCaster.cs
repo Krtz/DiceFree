@@ -258,12 +258,13 @@ namespace DiceFree.Skills
 
         private void BashImpact(CombatActor target)
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             Face(target.transform.position - transform.position);
             int rank = skills.Rank(DefenderSkill.ShieldBash);
             if (!Hit(target, bash, rank, BashDamagePerRank)) return;
             foreach (var component in target.GetComponents<MonoBehaviour>())
                 if (component is IInterruptibleCombatCast cast) cast.TryInterruptCast();
-            target.Effects?.TryApplyStun(.75f, false);
+            target.Effects?.TryApplyStun(.75f, false, actor);
             Gain(8);
             EarlySkillVfx.PlayPriestPulse("Shield Bash", target.transform.position, .75f, Brass);
         }
@@ -350,6 +351,7 @@ namespace DiceFree.Skills
 
         private bool Hit(CombatActor target, AttackDefinition attack, int rank, float damagePerRank)
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             var action = AccuracyResolver.Resolve(actor, attack);
             var packet = DamageResolver.CalculatePacket(actor.Stats, target.Stats, attack, action,
                 finalRawMultiplier: 1 + damagePerRank * (rank - 1) / attack.RawDamage(actor.Stats.Attributes));

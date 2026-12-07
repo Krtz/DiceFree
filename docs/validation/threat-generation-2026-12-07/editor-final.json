@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return new {scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,playing=UnityEditor.EditorApplication.isPlaying,fixtures=UnityEngine.Object.FindObjectsByType<DiceFree.Combat.CombatActor>(UnityEngine.FindObjectsSortMode.None).Length};"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "StartMenu",
+        "playing": false,
+        "fixtures": 0
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "T:\\TEMP\\DiceFree-Roadwarden-QA"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

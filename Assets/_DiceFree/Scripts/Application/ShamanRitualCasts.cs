@@ -78,7 +78,7 @@ namespace DiceFree.Dungeons
             }
 
             var opponent = attack.Target;
-            if (Time.time >= nextCast && actor.CanAct && !aggro.Returning && actor.CanTargetHostile(opponent) &&
+            if (Time.time >= nextCast && actor.CanAct && aggro.SharedThreat.ForcedActive==false && !aggro.Returning && actor.CanTargetHostile(opponent) &&
                 actor.HasSightOf(opponent) && Vector3.Distance(transform.position, opponent.transform.position) < 13)
                 BeginCast(opponent);
         }

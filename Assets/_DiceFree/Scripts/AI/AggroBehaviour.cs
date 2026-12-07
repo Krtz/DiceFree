@@ -1,183 +1,129 @@
-using System.Collections.Generic;
 using DiceFree.Combat;
+using DiceFree.Threat;
 using UnityEngine;
 
 namespace DiceFree.AI
 {
-    [RequireComponent(typeof(CombatActor), typeof(BasicAttack))]
-    public sealed class AggroBehaviour : MonoBehaviour, IChallengeTarget
+    [RequireComponent(typeof(CombatActor),typeof(BasicAttack))]
+    public sealed class AggroBehaviour : MonoBehaviour,IChallengeTarget
     {
-        [SerializeField, Min(1)] private float awareness = 7;
-        [SerializeField, Min(1)] private float leash = 13;
+        [SerializeField,Min(1)] private float awareness=7;
+        [SerializeField,Min(1)] private float leash=13;
         [SerializeField] private bool useAuthoredHome;
         [SerializeField] private Vector3 authoredHome;
         [SerializeField] private bool patrolControlled;
-        [SerializeReference] private AutoAggroPolicy autoAggroPolicy = new();
-        public AutoAggroPolicy AutoAggroPolicy => autoAggroPolicy;
-        public void ConfigureAutoAggro(AutoAggroPolicy policy) => autoAggroPolicy = policy ?? new AutoAggroPolicy();
+        [SerializeReference] private AutoAggroPolicy autoAggroPolicy=new();
         private CombatActor actor;
         private BasicAttack attack;
         private Vector3 home;
-        private float nextPath, challengeUntil;
-        private CombatActor challenger;
-        private IChallengeThreatReceiver challengeReceiver;
-        private readonly Dictionary<CombatActor,float> threat = new();
-        private readonly HashSet<CombatActor> retainedPursuits = new();
-        private readonly List<CombatActor> departed = new();
-        public bool Returning { get; private set; }
-        public Vector3 Home => home;
-        public float Awareness => awareness;
-        public float Leash => leash;
-        public bool PatrolControlled => patrolControlled;
-        public void Configure(float awarenessRadius, float leashRadius) { awareness = awarenessRadius; leash = leashRadius; }
-        public void ConfigurePatrolMovement(bool enabled) => patrolControlled = enabled;
-        public void ConfigureHomePosition(Vector3 position)
-        {
-            authoredHome = position;
-            useAuthoredHome = true;
-            home = position;
-        }
-        public string State => !actor.Alive ? "Defeated" : Returning ? "Returning" : attack.Target != null ? "Aggro" : "Idle";
+        private float nextPath,noTargetSince=-1;
+        private bool hardReturning,ownsResetImmunity;
+        public ThreatAgent SharedThreat {get;private set;}
+        public AutoAggroPolicy AutoAggroPolicy=>autoAggroPolicy;
+        public bool Returning {get;private set;}
+        public Vector3 Home=>home;
+        public float Awareness=>awareness;
+        public float Leash=>leash;
+        public bool PatrolControlled=>patrolControlled;
+        public string State=>!actor.Alive?"Defeated":Returning?"Returning":SharedThreat.Primary!=null?"Aggro":"Idle";
+        public void Configure(float awarenessRadius,float leashRadius){awareness=awarenessRadius;leash=leashRadius;}
+        public void ConfigureAutoAggro(AutoAggroPolicy policy)=>autoAggroPolicy=policy??new AutoAggroPolicy();
+        public void ConfigurePatrolMovement(bool enabled)=>patrolControlled=enabled;
+        public void ConfigureHomePosition(Vector3 position){authoredHome=position;useAuthoredHome=true;home=position;}
         private void Awake()
         {
-            actor = GetComponent<CombatActor>();
-            attack = GetComponent<BasicAttack>();
-            challengeReceiver = GetComponent<IChallengeThreatReceiver>();
-            home = useAuthoredHome ? authoredHome : transform.position;
+            actor=GetComponent<CombatActor>();attack=GetComponent<BasicAttack>();home=useAuthoredHome?authoredHome:transform.position;
+            SharedThreat=GetComponent<ThreatAgent>()??gameObject.AddComponent<ThreatAgent>();
+            SharedThreat.InsideBoundary=target=>Vector3.Distance(target.transform.position,home)<=leash;
+            SharedThreat.ReengageOrdinaryReset=()=>{if(isActiveAndEnabled && Returning && !hardReturning){Returning=false;SharedThreat.Resetting=false;noTargetSince=-1;}};
         }
-        private void OnEnable() { actor.Health.Damaged += OnDamaged; actor.Health.Restored += ClearState; CombatActor.ThreatReduced += ReduceThreat; }
-        private void OnDisable() { actor.Health.Damaged -= OnDamaged; actor.Health.Restored -= ClearState; CombatActor.ThreatReduced -= ReduceThreat; ClearThreat(); attack.Cancel(); }
-        private void ClearState() { ClearThreat(); attack.ResetForSpawn(); Returning = false; nextPath = 0; }
-        private void ClearThreat()
+        private void OnEnable()
         {
-            threat.Clear();
-            retainedPursuits.Clear();
-            challenger = null;
-            challengeUntil = 0;
+            actor.Health.Restored+=ClearState;SharedThreat.TargetChanged+=ApplyTarget;SharedThreat.Resetting=false;
         }
-
-        public bool TryChallenge(CombatActor source, float duration, float extraThreat)
+        private void OnDisable()
         {
-            if (!isActiveAndEnabled || Returning || !actor.CanTargetHostile(source) ||
-                Vector3.Distance(source.transform.position, home) > leash) return false;
-            float highest = 0;
-            foreach (float amount in threat.Values) highest = Mathf.Max(highest, amount);
-            threat.TryGetValue(source, out float before);
-            float added = Mathf.Max(1, extraThreat) + highest - before;
-            threat[source] = before + added;
-            retainedPursuits.Add(source);
-            challengeReceiver?.AddChallengeThreat(source, added);
-            challenger = source;
-            bool boss = System.Array.IndexOf(actor.Stats.Definition.tags, "boss") >= 0;
-            bool force = challengeReceiver?.AllowsForcedChallenge ?? !boss;
-            challengeUntil = force ? Time.time + duration : 0;
-            if (force) attack.Order(source);
-            return true;
+            actor.Health.Restored-=ClearState;SharedThreat.TargetChanged-=ApplyTarget;
+            if(WorldThreatSimulation.IsAuthoritative){SharedThreat.Resetting=true;SharedThreat.Clear();attack.Cancel();}
         }
-
-        private bool ValidChallenger => challenger != null && actor.CanTargetHostile(challenger) &&
-            Vector3.Distance(challenger.transform.position, home) <= leash;
-        private void ReduceThreat(CombatActor source, float retained)
+        private void ApplyTarget(CombatActor target)
         {
-            if (!threat.TryGetValue(source,out float amount))
-            {
-                if (attack.Target != source) return;
-                amount = 1;
-            }
-            threat[source] = amount * retained;
-            retainedPursuits.Add(source);
+            if(!isActiveAndEnabled || !WorldThreatSimulation.IsAuthoritative)return;
+            if(target==null)attack.Cancel();else if(actor.CanAct)attack.Order(target);
         }
-        private void OnDamaged(CombatActor source, DamageResult result)
+        private void ClearState()
         {
-            if (source != null && !source.Alive) source = Summoner(source);
-            if (Returning || !actor.IsHostileTo(source) || Vector3.Distance(source.transform.position, home) > leash) return;
-            threat.TryGetValue(source, out float amount);
-            threat[source] = amount + result.applied;
-            if (ValidChallenger && threat.TryGetValue(challenger, out float challengeThreat) &&
-                (Time.time < challengeUntil || challengeThreat > threat[source]))
-            {
-                if (Time.time < challengeUntil) attack.Order(challenger);
-                return;
-            }
-            if (actor.CanTargetHostile(source)) attack.Order(source);
+            if(ownsResetImmunity){actor.Health.Invulnerable=false;ownsResetImmunity=false;}hardReturning=false;
+            SharedThreat.Clear();SharedThreat.Resetting=false;attack.ResetForSpawn();Returning=false;nextPath=0;noTargetSince=-1;
         }
-        private static CombatActor Summoner(CombatActor target) =>
-            target != null ? target.GetComponent<DefeatReporter>()?.CreditOwner : null;
-
-        private bool CanPursue(CombatActor target) => actor.CanTargetHostile(target) &&
-            Vector3.Distance(target.transform.position, home) <= leash && actor.HasSightOf(target);
-
+        public bool TryChallenge(CombatActor source,float duration,float extraThreat)
+        {
+            if((!isActiveAndEnabled && !SharedThreat.ExternalController)||Returning)return false;
+            var receiver=GetComponent<IChallengeThreatReceiver>();
+            bool boss=System.Array.IndexOf(actor.Stats.Definition.tags,"boss")>=0;
+            return SharedThreat.Challenge(source,duration,extraThreat,receiver?.AllowsForcedChallenge??!boss);
+        }
+        public bool Engage(CombatActor source)
+        {
+            if(Returning || !SharedThreat.Valid(source))return false;
+            SharedThreat.Engage(source);SharedThreat.Reevaluate();return SharedThreat.Primary!=null;
+        }
         private void Update()
         {
-            if (!actor.Alive) { attack.Cancel(); return; }
-            if (Returning)
+            if(!WorldThreatSimulation.IsAuthoritative)return;
+            if(!actor.Alive){attack.Cancel();return;}
+            if(Returning)
             {
-                if (Vector3.Distance(transform.position, home) < 0.5f)
-                {
-                    actor.Motor.Stop();
-                    var tags = actor.Stats.Definition.tags;
-                    if (tags != null && (System.Array.IndexOf(tags, "quilboar") >= 0 || System.Array.IndexOf(tags, "verdant-wilds") >= 0))
-                        ClearState();
-                    else
-                        actor.Health.Restore();
-                }
-                else if (Time.time > nextPath) { actor.Motor.MoveTo(home); nextPath = Time.time + 0.5f; }
+                // Ordinary reset never snaps HP to full on reaching home.
+                actor.Health.Heal(actor.Health.Maximum*.01f*Time.deltaTime,false);
+                if(Vector3.Distance(transform.position,home)<.5f){actor.Motor.Stop();ClearState();}
+                else if(Time.time>=nextPath){nextPath=Time.time+.5f;actor.Motor.MoveTo(home);}
                 return;
             }
-            if (Vector3.Distance(transform.position, home) > leash || (attack.Target != null && attack.Target.Alive &&
-                Vector3.Distance(attack.Target.transform.position, home) > leash))
-            { ReturnHome(); return; }
-            if (attack.Target != null && !attack.Target.Alive) attack.Cancel();
-            if (Time.time < challengeUntil && ValidChallenger)
+            var target=SharedThreat.Primary;
+            if(target!=null && !SharedThreat.Valid(target)){SharedThreat.Reevaluate();target=SharedThreat.Primary;}
+            if(Vector3.Distance(transform.position,home)>leash){ReturnHome();return;}
+            if(target!=null)
             {
-                attack.Order(challenger);
+                noTargetSince=-1;
+                if(attack.Target!=target && actor.CanAct)attack.Order(target);
                 return;
             }
-            if (attack.Target != null) return;
-            CombatActor nearest = null;
-            CombatActor known = null;
-            float strongest = 0;
-            bool concealedPursuit = false;
-            foreach (var entry in threat)
+            if(SharedThreat.HasEngagement)
             {
-                var target = entry.Key;
-                if (target == null || !target.Alive || Vector3.Distance(target.transform.position,home)>leash)
-                {
-                    departed.Add(target);
-                    var owner = Summoner(target);
-                    if (entry.Value > strongest && CanPursue(owner))
-                    { known = owner; strongest = entry.Value; }
-                }
-                else if (target.Concealed) concealedPursuit = true;
-                else if (retainedPursuits.Contains(target) && entry.Value>strongest && actor.HasSightOf(target))
-                { known=target; strongest=entry.Value; }
+                if(noTargetSince<0)noTargetSince=Time.time;
+                if(!SharedThreat.HasPotentialParticipant || Time.time-noTargetSince>=15){ReturnHome();return;}
             }
-            foreach (var target in departed) { threat.Remove(target); retainedPursuits.Remove(target); }
-            departed.Clear();
-            if (known!=null && attack.Order(known)) { retainedPursuits.Remove(known); return; }
-            float distance = awareness;
-            foreach (var candidate in CombatActor.All)
+            CombatActor nearest=null;double distance=double.PositiveInfinity;string tie=null;
+            foreach(var candidate in CombatActor.All)
             {
-                if (!actor.CanTargetHostile(candidate) || !actor.HasSightOf(candidate) ||
-                    !autoAggroPolicy.Allows(actor, candidate)) continue;
-                var candidateDistance = Vector3.Distance(transform.position, candidate.transform.position);
-                if (candidateDistance < distance) { nearest = candidate; distance = candidateDistance; }
+                if(!SharedThreat.Valid(candidate)||!actor.HasSightOf(candidate)||!autoAggroPolicy.Allows(actor,candidate)||
+                    Vector3.Distance(transform.position,candidate.transform.position)>awareness)continue;
+                double d=WorldThreatSimulation.BoundaryDistance(actor,candidate);
+                string id=WorldThreatSimulation.Current.Identity(candidate).Value;
+                if(d<distance || d==distance && string.CompareOrdinal(id,tie)<0){nearest=candidate;distance=d;tie=id;}
             }
-            if (nearest != null)
-            {
-                threat.TryAdd(nearest,1);
-                attack.Order(nearest);
-            }
-            else if (!concealedPursuit && !patrolControlled && Vector3.Distance(transform.position, home) > 0.6f) ReturnHome();
+            if(nearest!=null)Engage(nearest);
+            else if(!SharedThreat.HasEngagement && !patrolControlled && Vector3.Distance(transform.position,home)>.6f)ReturnHome();
         }
-        private void ReturnHome() { attack.Cancel(); Returning = true; nextPath = 0; }
-        // Explicit debug reset, not a spawn/loot/quest rule. Exactly one actor is reused.
-        public bool ResetEncounter()
+        private void ReturnHome()
         {
             attack.Cancel();
-            if (!actor.Motor.Teleport(home)) return false;
-            actor.Stats.ResetTransientModifiers();
-            actor.Health.Restore(); Returning = false; return true;
+            string context=ThreatSpaces.ContextOf(actor);
+            bool boss=System.Array.IndexOf(actor.Stats.Definition.tags,"boss")>=0;
+            bool instance=context.IndexOf("Dungeon",System.StringComparison.OrdinalIgnoreCase)>=0 ||
+                context.IndexOf("Lair",System.StringComparison.OrdinalIgnoreCase)>=0 || context.IndexOf("Crucible",System.StringComparison.OrdinalIgnoreCase)>=0;
+            if(boss && instance)
+            {
+                bool alreadyImmune=actor.Health.Invulnerable;actor.Health.Restore();
+                ownsResetImmunity=!alreadyImmune;actor.Health.Invulnerable=true;hardReturning=true;
+            }
+            SharedThreat.Clear();SharedThreat.Resetting=true;Returning=true;nextPath=0;
+        }
+        public bool ResetEncounter()
+        {
+            attack.Cancel();if(!actor.Motor.Teleport(home))return false;
+            actor.Stats.ResetTransientModifiers();actor.Health.Restore();Returning=false;return true;
         }
     }
 }

@@ -1,0 +1,67 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "T:\\TEMP\\DiceFree-Options\\tools\\validation\\ThreatTargetingWorldSmoke.cs",
+      "entry": "ThreatTargetingWorldSmoke.Run"
+    },
+    "result": {
+      "diagnostics": [
+        {
+          "severity": "warning",
+          "message": "'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'",
+          "line": 33,
+          "column": 65,
+          "id": "CS0618",
+          "source": "var generic=Object.FindObjectsByType<AggroBehaviour>(FindObjectsSortMode.None).Where(a=>a.isActiveAndEnabled &&"
+        },
+        {
+          "severity": "warning",
+          "message": "'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'",
+          "line": 33,
+          "column": 24,
+          "id": "CS0618",
+          "source": "var generic=Object.FindObjectsByType<AggroBehaviour>(FindObjectsSortMode.None).Where(a=>a.isActiveAndEnabled &&"
+        },
+        {
+          "severity": "warning",
+          "message": "'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'",
+          "line": 42,
+          "column": 86,
+          "id": "CS0618",
+          "source": "var wildlife=Object.FindObjectsByType<DiceFree.Ironpine.IronpineWildlife>(FindObjectsSortMode.None)"
+        },
+        {
+          "severity": "warning",
+          "message": "'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'",
+          "line": 42,
+          "column": 25,
+          "id": "CS0618",
+          "source": "var wildlife=Object.FindObjectsByType<DiceFree.Ironpine.IronpineWildlife>(FindObjectsSortMode.None)"
+        },
+        {
+          "severity": "warning",
+          "message": "Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'",
+          "line": 58,
+          "column": 18,
+          "id": "CS0252",
+          "source": "Check(boss.GetType().GetMethod(\"HighestThreatOutsideMelee\",flags).Invoke(boss,null)==dps,\"Chieftain axe ranking reads shared table\");"
+        }
+      ],
+      "compileMs": 115,
+      "executeMs": 58,
+      "assemblyName": "PipelineRunScript_ThreatTargetingWorldSmoke_04081acaac4f43348ce0239447cf1e0c",
+      "success": true,
+      "result": "PASS: 15 authored Cornberg, wildlife and Chieftain assertions."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "T:\\TEMP\\DiceFree-Roadwarden-QA"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

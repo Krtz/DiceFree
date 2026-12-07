@@ -1,0 +1,21 @@
+{
+  "branch": "feat/verdant-wilds",
+  "base": "3c041005",
+  "normalAIEnabled": true,
+  "targetingPassed": true,
+  "targetingAssertions": 57,
+  "generationAssertions": 100,
+  "foundationAssertions": 48,
+  "cornbergSmokeAssertions": 15,
+  "networkPassed": true,
+  "networkChecks": 12,
+  "networkLogIssueMatches": 0,
+  "newConsoleErrors": 0,
+  "newConsoleWarnings": 0,
+  "build": "T:\\TEMP\\DiceFree-Roadwarden-QA\\Builds\\ThreatTargeting-20261207-174330/DiceFree.exe",
+  "buildResult": "Succeeded",
+  "buildErrors": 0,
+  "buildWarnings": 0,
+  "matchedSourceFiles": 27,
+  "ownedNetworkProcessesRemaining": 0
+}

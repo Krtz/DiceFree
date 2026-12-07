@@ -45,6 +45,7 @@ namespace DiceFree.Combat
 
         public bool Cast(NoviceSkillDefinition definition, CombatActor requestedTarget = null)
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             if (!CanPrepare(definition)) return false;
             int rank = progression.Rank(definition.stableId);
 
@@ -71,7 +72,7 @@ namespace DiceFree.Combat
                     DamageResolver.Hit(actor, target, definition.attack,
                         skillFlatDamage: definition.FlatDamage(rank));
                     if (target.Alive)
-                        target.Effects.TryApplyStun(definition.StunDuration(rank), true);
+                    target.Effects.TryApplyStun(definition.StunDuration(rank), true, actor);
                     break;
 
                 case NoviceSkillKind.MagicSand:
@@ -81,7 +82,7 @@ namespace DiceFree.Combat
                     DamageResolver.Hit(actor, target, definition.attack,
                         skillFlatDamage: definition.FlatDamage(rank));
                     if (target.Alive)
-                        target.Effects.ApplyAccuracyPenalty(definition.stableId, definition.MagicSandMissChance(rank), definition.durationSeconds);
+                    target.Effects.ApplyAccuracyPenalty(definition.stableId, definition.MagicSandMissChance(rank), definition.durationSeconds, actor);
                     break;
 
                 case NoviceSkillKind.AgilityAttackSpeedBuff:
@@ -92,7 +93,7 @@ namespace DiceFree.Combat
                     break;
 
                 case NoviceSkillKind.SpiritHeal:
-                    if (target.Health.HealFrom(actor.Stats, definition.HealAmount(actor.Stats.Attributes, rank)) > 0)
+                    if (target.Health.HealFrom(actor.Stats, definition.HealAmount(actor.Stats.Attributes, rank),threatEffectId:definition.stableId) > 0)
                         { vfx?.PlayHealLight(target); EarlySkillVfx.Play(EarlySkillVfx.Cue.NoviceHeal, target.transform.position); }
                     break;
 

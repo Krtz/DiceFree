@@ -154,6 +154,7 @@ namespace DiceFree.Combat
 
         private bool ResolveImpact(CombatActor target)
         {
+            using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
             var thief = GetComponent<DiceFree.Skills.ThiefSkillCaster>();
             float opener = thief?.ConsumeOpener() ?? 1;
             var resolution = AccuracyResolver.Resolve(actor, Definition,

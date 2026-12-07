@@ -1,0 +1,607 @@
+{
+  "passed": true,
+  "error": null,
+  "assertions": 100,
+  "cases": [
+    {
+      "name": "G01 mitigation is not threat",
+      "actual": 400.0,
+      "expected": 400.0,
+      "passed": true
+    },
+    {
+      "name": "G01 full absorption counts",
+      "actual": 1000.0,
+      "expected": 1000.0,
+      "passed": true
+    },
+    {
+      "name": "G02 HP loss already capped to remaining HP",
+      "actual": 150.0,
+      "expected": 150.0,
+      "passed": true
+    },
+    {
+      "name": "G03 Mana absorption uses damage, not Mana spent",
+      "actual": 1000.0,
+      "expected": 1000.0,
+      "passed": true
+    },
+    {
+      "name": "G05 control Hard",
+      "actual": 2700.0,
+      "expected": 2700.0,
+      "passed": true
+    },
+    {
+      "name": "G05 control ActionRestriction",
+      "actual": 1620.0,
+      "expected": 1620.0,
+      "passed": true
+    },
+    {
+      "name": "G05 control MovementRestriction",
+      "actual": 1080.0,
+      "expected": 1080.0,
+      "passed": true
+    },
+    {
+      "name": "G05 control Soft",
+      "actual": 540.0,
+      "expected": 540.0,
+      "passed": true
+    },
+    {
+      "name": "G05 HP cap",
+      "actual": 750.0,
+      "expected": 750.0,
+      "passed": true
+    },
+    {
+      "name": "G06 effective Tenacity duration",
+      "actual": 1350.0,
+      "expected": 1350.0,
+      "passed": true
+    },
+    {
+      "name": "G07 two added slow seconds",
+      "actual": 360.0,
+      "expected": 360.0,
+      "passed": true
+    },
+    {
+      "name": "G07 strength-only refresh zero",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "G07 shorter replacement zero",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "G07 distinct root and stun",
+      "actual": 4500.0,
+      "expected": 4500.0,
+      "passed": true
+    },
+    {
+      "name": "G08 damage plus displacement plus stun",
+      "actual": 2750.0,
+      "expected": 2750.0,
+      "passed": true
+    },
+    {
+      "name": "G08 blocked displacement zero",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "G09 authored weight replaces default",
+      "actual": 180.0,
+      "expected": 180.0,
+      "passed": true
+    },
+    {
+      "name": "G09 independent modifiers once",
+      "actual": 8000.0,
+      "expected": 8000.0,
+      "passed": true
+    },
+    {
+      "name": "G18 zero-default basis stays zero",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "G10 active healing",
+      "actual": 500.0,
+      "expected": 500.0,
+      "passed": true
+    },
+    {
+      "name": "G10 potion healing",
+      "actual": 200.0,
+      "expected": 200.0,
+      "passed": true
+    },
+    {
+      "name": "authored healing coefficient replaces default",
+      "actual": 750.0,
+      "expected": 750.0,
+      "passed": true
+    },
+    {
+      "name": "G10 excluded Drain",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "G10 excluded Passive",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "G10 excluded Environment",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "G16 ally-capable self shield",
+      "actual": 1250.0,
+      "expected": 1250.0,
+      "passed": true
+    },
+    {
+      "name": "G16 self-only shield",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "authored shield coefficient replaces default",
+      "actual": 500.0,
+      "expected": 500.0,
+      "passed": true
+    },
+    {
+      "name": "G16 new replacement capacity only",
+      "actual": 500.0,
+      "expected": 500.0,
+      "passed": true
+    },
+    {
+      "name": "G16 duration refresh zero",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "G19 approved advancement cap reset",
+      "actual": 45.0,
+      "expected": 45.0,
+      "passed": true
+    },
+    {
+      "name": "G11 equal eligible shares",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G11 idle/reset/invalid party excluded",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "G12 first recipient budget",
+      "actual": 1000.0,
+      "expected": 1000.0,
+      "passed": true
+    },
+    {
+      "name": "G12 overlapping budget",
+      "actual": 1500.0,
+      "expected": 1500.0,
+      "passed": true
+    },
+    {
+      "name": "G12 last recipient budget",
+      "actual": 500.0,
+      "expected": 500.0,
+      "passed": true
+    },
+    {
+      "name": "G13 inclusive 30m",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G13 cannot combine range at one endpoint with LOS at another",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G13 recipient can qualify distant source",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G17 shared pool deduplicated union",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G15 live modifiers per tick",
+      "actual": 12500.0,
+      "expected": 12500.0,
+      "passed": true
+    },
+    {
+      "name": "invalid resolved amount rejected",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "invalid resolved amount rejected",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "invalid resolved amount rejected",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "runtime shield does not change HP formula",
+      "actual": 150.0,
+      "expected": 150.0,
+      "passed": true
+    },
+    {
+      "name": "runtime conventional provenance",
+      "actual": 250.0,
+      "expected": 250.0,
+      "passed": true
+    },
+    {
+      "name": "runtime HP plus shield credited once",
+      "actual": 400.0,
+      "expected": 400.0,
+      "passed": true
+    },
+    {
+      "name": "runtime causal packet identity",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "runtime multiple shields once",
+      "actual": 300.0,
+      "expected": 300.0,
+      "passed": true
+    },
+    {
+      "name": "runtime actual Mana absorption",
+      "actual": 600.0,
+      "expected": 600.0,
+      "passed": true
+    },
+    {
+      "name": "runtime Mana efficiency unchanged",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "runtime HP after Mana absorption",
+      "actual": 400.0,
+      "expected": 400.0,
+      "passed": true
+    },
+    {
+      "name": "runtime insufficient Mana uses actual absorption",
+      "actual": 0.5,
+      "expected": 0.5,
+      "passed": true
+    },
+    {
+      "name": "runtime insufficient Mana HP",
+      "actual": 999.5,
+      "expected": 999.5,
+      "passed": true
+    },
+    {
+      "name": "runtime redirection distinct from absorption",
+      "actual": 500.0,
+      "expected": 500.0,
+      "passed": true
+    },
+    {
+      "name": "legacy absorbed callback retained",
+      "actual": 500.0,
+      "expected": 500.0,
+      "passed": true
+    },
+    {
+      "name": "runtime redirected part excluded from original target",
+      "actual": 500.0,
+      "expected": 500.0,
+      "passed": true
+    },
+    {
+      "name": "runtime overkill excluded",
+      "actual": 150.0,
+      "expected": 150.0,
+      "passed": true
+    },
+    {
+      "name": "runtime immunity zero",
+      "actual": 4050.0,
+      "expected": 4050.0,
+      "passed": true
+    },
+    {
+      "name": "runtime effective heal split enemy1",
+      "actual": 250.0,
+      "expected": 250.0,
+      "passed": true
+    },
+    {
+      "name": "runtime effective heal split enemy2",
+      "actual": 250.0,
+      "expected": 250.0,
+      "passed": true
+    },
+    {
+      "name": "runtime overheal zero",
+      "actual": 250.0,
+      "expected": 250.0,
+      "passed": true
+    },
+    {
+      "name": "runtime drain zero",
+      "actual": 4150.0,
+      "expected": 4150.0,
+      "passed": true
+    },
+    {
+      "name": "runtime environmental healing zero",
+      "actual": 4150.0,
+      "expected": 4150.0,
+      "passed": true
+    },
+    {
+      "name": "runtime discarded support not banked",
+      "actual": 250.0,
+      "expected": 250.0,
+      "passed": true
+    },
+    {
+      "name": "runtime independent shield budget",
+      "actual": 875.0,
+      "expected": 875.0,
+      "passed": true
+    },
+    {
+      "name": "runtime duration refresh zero",
+      "actual": 875.0,
+      "expected": 875.0,
+      "passed": true
+    },
+    {
+      "name": "runtime exclusively self-only shield zero",
+      "actual": 875.0,
+      "expected": 875.0,
+      "passed": true
+    },
+    {
+      "name": "runtime shared capacity once across recipients",
+      "actual": 1500.0,
+      "expected": 1500.0,
+      "passed": true
+    },
+    {
+      "name": "runtime shared publication and expiry do not duplicate",
+      "actual": 1500.0,
+      "expected": 1500.0,
+      "passed": true
+    },
+    {
+      "name": "runtime Tenacity resolves nominal 1.5s within float clock precision",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "runtime Tenacity actual duration applied once",
+      "actual": 1350.0,
+      "expected": 1350.0,
+      "passed": true
+    },
+    {
+      "name": "runtime shorter cross-caster stun no new duration",
+      "actual": 1500.0,
+      "expected": 1500.0,
+      "passed": true
+    },
+    {
+      "name": "runtime stun immunity zero",
+      "actual": 5500.0,
+      "expected": 5500.0,
+      "passed": true
+    },
+    {
+      "name": "runtime slow uses approved soft category",
+      "actual": 540.0,
+      "expected": 540.0,
+      "passed": true
+    },
+    {
+      "name": "runtime cross-caster slow extension only",
+      "actual": 360.0,
+      "expected": 360.0,
+      "passed": true
+    },
+    {
+      "name": "runtime strength-only slow upgrade zero",
+      "actual": 1860.0,
+      "expected": 1860.0,
+      "passed": true
+    },
+    {
+      "name": "runtime healing coefficient override",
+      "actual": 375.0,
+      "expected": 375.0,
+      "passed": true
+    },
+    {
+      "name": "runtime shield coefficient override",
+      "actual": 50.0,
+      "expected": 50.0,
+      "passed": true
+    },
+    {
+      "name": "runtime complete action staged before commit",
+      "actual": 6220.0,
+      "expected": 6220.0,
+      "passed": true
+    },
+    {
+      "name": "runtime one enemy notification after composite",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "runtime damage plus CC atomic",
+      "actual": 2300.0,
+      "expected": 2300.0,
+      "passed": true
+    },
+    {
+      "name": "runtime one composite commit",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "runtime disposed adapter unsubscribed",
+      "actual": 8520.0,
+      "expected": 8520.0,
+      "passed": true
+    },
+    {
+      "name": "approved cross-party support uses recipient party",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "caster party engagement alone does not qualify recipient",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "support cannot pull idle enemies",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "resetting encounter excluded",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "different enemy instance excluded",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "source in another world excluded",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "solo is its own party",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "friendly solo actors are not automatically a party",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G14 closed world geometry blocks eligible recipient endpoint",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G14 open door does not block",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G14 actor collision layer does not block support LOS",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G14 decoration layer does not block support LOS",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G13 blocked near source cannot borrow distant recipient LOS",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "G14 configured collision boundary, not center distance",
+      "actual": 30.0,
+      "expected": 30.0,
+      "passed": true
+    },
+    {
+      "name": "G13 inclusive boundary with large enemy",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "dead or inactive encounter excluded",
+      "actual": 1.0,
+      "expected": 1.0,
+      "passed": true
+    }
+  ]
+}

@@ -116,10 +116,10 @@ namespace DiceFree.Combat
                 capsule.enabled=Health.Alive;
             }
         }
-        private void OnEnable() { if (!actors.Contains(this)) actors.Add(this); Health.Died += OnDeath; Health.Restored += OnRestore; Stats.Changed += OnLevel; }
-        private void OnDisable() { actors.Remove(this); Health.Died -= OnDeath; Health.Restored -= OnRestore; Stats.Changed -= OnLevel; }
+        private void OnEnable() { if (!actors.Contains(this)) actors.Add(this); Health.Died += OnDeath; Health.Restored += OnRestore; Stats.Changed += OnLevel; DiceFree.Threat.WorldThreatSimulation.Register(this); }
+        private void OnDisable() { actors.Remove(this); Health.Died -= OnDeath; Health.Restored -= OnRestore; Stats.Changed -= OnLevel; DiceFree.Threat.WorldThreatSimulation.Unregister(this); }
         private void OnLevel(float previousMaximum) => Motor.SetSpeed(Stats.MoveSpeed);
-        private void OnDeath() { Motor.SetMotionAllowed(false); SetColliders(false); }
+        private void OnDeath() { Motor.SetMotionAllowed(false); SetColliders(false); DiceFree.Threat.WorldThreatSimulation.ActorDied(this); }
         private void OnRestore() { Motor.SetMotionAllowed(true); SetColliders(true); }
         private void SetColliders(bool value) { foreach (var collider in GetComponents<Collider>()) collider.enabled = value; }
         public bool IsHostileTo(CombatActor other) => Alive && other != null && other.Alive && other != this && faction != other.faction;
@@ -133,7 +133,7 @@ namespace DiceFree.Combat
                 if (other.IsHostileTo(this) && other.GetComponent<BasicAttack>() is { } attack && attack.Target == this)
                     attack.Cancel();
         }
-        public void Reveal() => Concealed = false;
+        public void Reveal() { Concealed = false; DiceFree.Threat.WorldThreatSimulation.ValidityChanged(this); }
         public bool IsFriendlyTo(CombatActor other) => Alive && other != null && other.Alive && faction == other.faction;
         public bool HasSightOf(CombatActor other) => !Physics.Linecast(transform.position + Vector3.up * 0.8f,
             other.transform.position + Vector3.up * 0.8f, 1 << 9, QueryTriggerInteraction.Ignore);

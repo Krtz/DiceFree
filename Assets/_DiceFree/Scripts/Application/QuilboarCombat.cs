@@ -36,7 +36,7 @@ namespace DiceFree.Briarback
         }
         void ClearSpearStance(){spearMeleeAttacker=null;spearMeleeReach=0;if(basic!=null)basic.ReachOverride=-1f;}
         public bool TryRaiseWarriorShield(){
-            if(role!=QuilboarRole.Warrior||!actor.CanAct||Time.time<shieldReadyAt)return false;
+            if(role!=QuilboarRole.Warrior||(!actor.CanAct || GetComponent<DiceFree.Threat.ThreatAgent>()?.ForcedActive==true)||Time.time<shieldReadyAt)return false;
             shieldUntil=Time.time+2f;shieldReadyAt=Time.time+15f;
             // Both existing channels are covered and actions remain available as
             // provisional choices; final coverage/action rules are still open.
@@ -60,7 +60,7 @@ namespace DiceFree.Briarback
         /// value; the design leaves protection distance and threat weighting open.
         /// </summary>
         public bool TryProtectRangedAlly(){
-            if(role!=QuilboarRole.Warrior||!actor.CanAct||basic.Target!=null||Winding)return false;
+            if(role!=QuilboarRole.Warrior||(!actor.CanAct || GetComponent<DiceFree.Threat.ThreatAgent>()?.ForcedActive==true)||basic.Target!=null||Winding)return false;
             var aggro=GetComponent<AggroBehaviour>();
             if(aggro==null||aggro.Returning||Vector3.Distance(transform.position,aggro.Home)>aggro.Leash)return false;
             CombatActor selected=null;float nearest=float.PositiveInfinity;
@@ -75,7 +75,7 @@ namespace DiceFree.Briarback
             }
             // Engage through ordinary movement and body collision. This avoids a
             // bespoke taunt or overriding a Warrior's active target.
-            return selected!=null&&basic.Order(selected);
+            return selected!=null&&aggro.Engage(selected);
         }
         /// <summary>
         /// While answering a threat to a nearby ranged ally, pursue a point just
@@ -107,7 +107,7 @@ namespace DiceFree.Briarback
             return true;
         }
         public bool BeginSlam(){
-            if(role!=QuilboarRole.Harrowtusk||slam==null||Winding||!actor.CanAct||Time.time<readyAt)return false;
+            if(role!=QuilboarRole.Harrowtusk||slam==null||Winding||(!actor.CanAct || GetComponent<DiceFree.Threat.ThreatAgent>()?.ForcedActive==true)||Time.time<readyAt)return false;
             Winding=true;readyAt=Time.time+9;impactAt=Time.time+1.1f;impactCenter=transform.position;
             basic.Cancel();actor.Motor.Stop();actor.SetActionBlocked(Block,true);actor.Motor.SetMotionBlocked(Block,true);
             ShowWarning();SlamStarted?.Invoke();return true;
@@ -116,14 +116,14 @@ namespace DiceFree.Briarback
             if(role==QuilboarRole.Warrior){
                 TryProtectRangedAlly();
                 if(Time.time>=shieldUntil)ClearWarriorShield();
-                if(actor.CanAct&&basic.Target!=null&&Time.time>=shieldReadyAt)TryRaiseWarriorShield();
+                if(actor.CanAct&&GetComponent<DiceFree.Threat.ThreatAgent>()?.ForcedActive!=true&&basic.Target!=null&&Time.time>=shieldReadyAt)TryRaiseWarriorShield();
             }
             if(SpearInMelee&&(!spearMeleeAttacker.Alive||
                 Vector3.Distance(transform.position,spearMeleeAttacker.transform.position)>
                 actor.Radius+spearMeleeAttacker.Radius+spearMeleeReach))ClearSpearStance();
             if(Winding){
                 if(!actor.Alive||actor.Effects?.Stunned==true||GetComponent<AggroBehaviour>().Returning){Cancel();return;}
-                if(Time.time<impactAt)return;
+                if(Time.time<impactAt)return; using var threatAction=DiceFree.Threat.WorldThreatSimulation.BeginResolvedAction();
                 foreach(var target in CombatActor.All.ToArray()){
                     if(!actor.IsHostileTo(target)||Vector3.Distance(target.transform.position,impactCenter)>4+target.Radius||!actor.HasSightOf(target))continue;
                     DamageResolver.Hit(actor,target,slam);SlamHits++;

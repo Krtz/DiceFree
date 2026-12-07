@@ -5,6 +5,10 @@ namespace DiceFree.Combat
     public enum PacketOutcome { NoHpChange, Damage, ResistanceRestoration, Miss }
     public struct DamageResult
     {
+        // Created at application, retained through every callback for causal deduplication.
+        public System.Guid resolutionId;
+        public string threatSkillId;
+        public float conventionalAbsorbed, manaAbsorbed, redirected;
         public float baseRaw, raw, defense, afterDefense, resistance, mitigated, applied, restored, absorbed;
         public ActionResolution action;
         public ActionCriticalResolution critical;
@@ -64,7 +68,7 @@ namespace DiceFree.Combat
             float resistance = elemental.effective;
             float afterDefense = raw * DefenseMath.DamageMultiplier(defense, target.Definition.tuning);
             return new DamageResult {
-                baseRaw = baseRaw, raw = raw, critical = critical, defense = defense, resistance = resistance, elementalResistance = elemental, channel = attack.channel, element = attack.element,
+                threatSkillId = attack.stableId, baseRaw = baseRaw, raw = raw, critical = critical, defense = defense, resistance = resistance, elementalResistance = elemental, channel = attack.channel, element = attack.element,
                 afterDefense = afterDefense, mitigated = afterDefense * (1 - resistance) * target.IncomingDamageMultiplier(attack.channel)
             };
         }

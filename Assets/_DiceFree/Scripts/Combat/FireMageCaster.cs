@@ -9,7 +9,7 @@ using UnityEngine;
 namespace DiceFree.Combat
 {
     [DisallowMultipleComponent, RequireComponent(typeof(CombatActor),typeof(FireMageProgression),typeof(ActorResourceController))]
-    public sealed class FireMageCaster : MonoBehaviour,IManifestationSessionState,IIncomingDamageRedirector
+    public sealed class FireMageCaster : MonoBehaviour,IManifestationSessionState,IManaDamageAbsorber
     {
         public const string HeatId="resource.heat", ShieldId="fire-mage.flame-ward";
         [SerializeField] private AttackDefinition fire;

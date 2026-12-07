@@ -1,0 +1,118 @@
+[
+  {
+    "Count": 19,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\AI\\AggroBehaviour.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\AI\\AutoAggroPolicy.cs"
+  },
+  {
+    "Count": 2,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\AI\\IChallengeThreatReceiver.cs"
+  },
+  {
+    "Count": 11,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Application\\BriarbackChieftainEncounter.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Application\\IronpineWildlife.cs"
+  },
+  {
+    "Count": 5,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Application\\NetworkWorldLab.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Application\\PsionMirrorRun.cs"
+  },
+  {
+    "Count": 8,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Application\\QuilboarCombat.cs"
+  },
+  {
+    "Count": 2,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Characters\\PlayerAudioDirector.cs"
+  },
+  {
+    "Count": 2,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Combat\\BerserkerCaster.cs"
+  },
+  {
+    "Count": 3,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Combat\\CombatActor.cs"
+  },
+  {
+    "Count": 3,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Combat\\DefenderSkillCaster.cs"
+  },
+  {
+    "Count": 2,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Combat\\Health.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Combat\\IChallengeTarget.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Gameplay\\IActiveThreatSource.cs"
+  },
+  {
+    "Count": 4,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Gameplay\\Threat\\ThreatAuthority.cs"
+  },
+  {
+    "Count": 2,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Gameplay\\Threat\\ThreatContracts.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Tools\\Editor\\BriarbackAuthoring.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Tools\\Editor\\BriarbackChieftainPlaytest.cs"
+  },
+  {
+    "Count": 6,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Tools\\Editor\\BriarbackPlayableValidation.cs"
+  },
+  {
+    "Count": 8,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Tools\\Editor\\MagicalTouchedPlaymodeValidation.cs"
+  },
+  {
+    "Count": 2,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Tools\\Editor\\PlaytestFixesValidation.cs"
+  },
+  {
+    "Count": 2,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Tools\\Editor\\ResistanceCapValidation.cs"
+  },
+  {
+    "Count": 2,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\Tools\\Editor\\TrimeryHealerValidation.cs"
+  },
+  {
+    "Count": 4,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\UI\\ActorFeedback.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\UI\\AssassinAbilityProvider.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\UI\\DefenderAbilityProvider.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\UI\\ReturnHomeAbility.cs"
+  },
+  {
+    "Count": 1,
+    "Name": "T:\\TEMP\\DiceFree-Options\\Assets\\_DiceFree\\Scripts\\UI\\ThiefAbilityProvider.cs"
+  }
+]

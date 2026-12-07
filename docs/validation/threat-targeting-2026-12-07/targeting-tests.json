@@ -1,0 +1,235 @@
+{
+  "passed": true,
+  "checks": 57,
+  "error": null,
+  "evidence": [
+    {
+      "label": "T01 exact 110 percent does not switch",
+      "passed": true
+    },
+    {
+      "label": "T01 nearest representable value above threshold switches",
+      "passed": true
+    },
+    {
+      "label": "T01 exact 130 percent does not switch",
+      "passed": true
+    },
+    {
+      "label": "T01 outside reach above threshold switches",
+      "passed": true
+    },
+    {
+      "label": "T03 inclusive effective reach",
+      "passed": true
+    },
+    {
+      "label": "T02 highest qualifying challenger regardless of distance",
+      "passed": true
+    },
+    {
+      "label": "T02 exclude numerically larger nonqualifier",
+      "passed": true
+    },
+    {
+      "label": "T02 closest tie",
+      "passed": true
+    },
+    {
+      "label": "T02 stable identity tie",
+      "passed": true
+    },
+    {
+      "label": "T05 invalid reference loses threshold protection",
+      "passed": true
+    },
+    {
+      "label": "T05 positive before zero",
+      "passed": true
+    },
+    {
+      "label": "T05 zero entry before no entry",
+      "passed": true
+    },
+    {
+      "label": "T05 engaged no-entry fallback",
+      "passed": true
+    },
+    {
+      "label": "T05 no valid targets",
+      "passed": true
+    },
+    {
+      "label": "real damage, no extra seed on positive opening actual=10000 expected=10000",
+      "passed": true
+    },
+    {
+      "label": "real AI adopts primary after committed damage",
+      "passed": true
+    },
+    {
+      "label": "latest damage does not automatically steal aggro",
+      "passed": true
+    },
+    {
+      "label": "qualifying ordinary challenger switches immediately",
+      "passed": true
+    },
+    {
+      "label": "tiny recent attacker does not replace primary",
+      "passed": true
+    },
+    {
+      "label": "real party support adds heal threat to engaged enemy actual=501 expected=501",
+      "passed": true
+    },
+    {
+      "label": "real shield support uses same table actual=751 expected=751",
+      "passed": true
+    },
+    {
+      "label": "existing Challenge enters shared store",
+      "passed": true
+    },
+    {
+      "label": "successful taunt owns primary",
+      "passed": true
+    },
+    {
+      "label": "independent suppression threat included",
+      "passed": true
+    },
+    {
+      "label": "forced taunt precedes larger numerical threat",
+      "passed": true
+    },
+    {
+      "label": "invulnerability is not untargetability",
+      "passed": true
+    },
+    {
+      "label": "invalid concealed taunter terminates force immediately",
+      "passed": true
+    },
+    {
+      "label": "reveal retains stored threat actual=12124 expected=12124",
+      "passed": true
+    },
+    {
+      "label": "historical float-authored reduction applied once in shared store actual=1550.05002309754 expected=1550.05002309754",
+      "passed": true
+    },
+    {
+      "label": "conditional invalidity excludes concealed actor",
+      "passed": true
+    },
+    {
+      "label": "death removes personal threat actual=0 expected=0",
+      "passed": true
+    },
+    {
+      "label": "resurrection restores no old threat actual=0 expected=0",
+      "passed": true
+    },
+    {
+      "label": "immune target accepts numerical catchup",
+      "passed": true
+    },
+    {
+      "label": "immune numerical catchup is unmultiplied actual=1043 expected=1043",
+      "passed": true
+    },
+    {
+      "label": "immune boss has no forced taunt",
+      "passed": true
+    },
+    {
+      "label": "ordinary scripted fixate precedes numbers",
+      "passed": true
+    },
+    {
+      "label": "T08 fixate expiry restores valid pre-fixate reference and publishes final target",
+      "passed": true
+    },
+    {
+      "label": "escaped current retargets in-boundary alternative",
+      "passed": true
+    },
+    {
+      "label": "outside reach 120 percent not enough",
+      "passed": true
+    },
+    {
+      "label": "T03 periodic movement into reach switches without new threat",
+      "passed": true
+    },
+    {
+      "label": "return home does not instantly refill ordinary HP",
+      "passed": true
+    },
+    {
+      "label": "reset clears shared entries",
+      "passed": true
+    },
+    {
+      "label": "valid hostile outcome freshly reengages ordinary reset",
+      "passed": true
+    },
+    {
+      "label": "instanced boss reset restores HP and blocks damage",
+      "passed": true
+    },
+    {
+      "label": "owned reset immunity released on completion",
+      "passed": true
+    },
+    {
+      "label": "valid immune opening seeds one threat actual=1 expected=1",
+      "passed": true
+    },
+    {
+      "label": "composite world generation remains staged actual=0 expected=0",
+      "passed": true
+    },
+    {
+      "label": "zero damage plus positive CC does not add an extra opening seed actual=1800 expected=1800",
+      "passed": true
+    },
+    {
+      "label": "one primary notification after composite world commit",
+      "passed": true
+    },
+    {
+      "label": "independent image damage does not credit owner threat actual=0 expected=0",
+      "passed": true
+    },
+    {
+      "label": "image death selects eligible engaged owner instead of losing combat",
+      "passed": true
+    },
+    {
+      "label": "owner receives only fallback seed, not vanished image total actual=1 expected=1",
+      "passed": true
+    },
+    {
+      "label": "lethal scoped hit safely discards its reset encounter handle",
+      "passed": true
+    },
+    {
+      "label": "source death inside a composite cannot reintroduce cleared threat actual=0 expected=0",
+      "passed": true
+    },
+    {
+      "label": "persistent actor follows loaded navigation context",
+      "passed": true
+    },
+    {
+      "label": "different world absolute invalidity",
+      "passed": true
+    },
+    {
+      "label": "Chieftain duplicate float table removed",
+      "passed": true
+    }
+  ]
+}

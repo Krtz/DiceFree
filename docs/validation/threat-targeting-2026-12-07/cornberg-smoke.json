@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    {
+      "label": "reachable authored combat location",
+      "passed": true
+    },
+    {
+      "label": "hero and enemy resolve same loaded navigation context",
+      "passed": true
+    },
+    {
+      "label": "authored normal enemy holds below threshold",
+      "passed": true
+    },
+    {
+      "label": "authored normal enemy switches above threshold",
+      "passed": true
+    },
+    {
+      "label": "reachable authored combat location",
+      "passed": true
+    },
+    {
+      "label": "hero and enemy resolve same loaded navigation context",
+      "passed": true
+    },
+    {
+      "label": "authored wildlife uses shared selector with custom controller",
+      "passed": true
+    },
+    {
+      "label": "wildlife no longer chooses the latest smaller attacker",
+      "passed": true
+    },
+    {
+      "label": "wildlife receives shared primary switch",
+      "passed": true
+    },
+    {
+      "label": "reachable authored combat location",
+      "passed": true
+    },
+    {
+      "label": "hero and enemy resolve same loaded navigation context",
+      "passed": true
+    },
+    {
+      "label": "authored Chieftain remains forced-taunt immune",
+      "passed": true
+    },
+    {
+      "label": "Chieftain numerical catchup exists once in shared table",
+      "passed": true
+    },
+    {
+      "label": "Chieftain axe ranking reads shared table",
+      "passed": true
+    },
+    {
+      "label": "locked smash target survives numerical changes",
+      "passed": true
+    }
+  ]
+}

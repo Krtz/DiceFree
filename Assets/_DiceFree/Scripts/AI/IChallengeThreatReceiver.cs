@@ -2,10 +2,9 @@ using DiceFree.Combat;
 
 namespace DiceFree.AI
 {
-    // Bosses can have encounter-specific threat selection alongside ordinary aggro.
+    // Encounter immunity policy; all numerical threat lives in the shared store.
     public interface IChallengeThreatReceiver
     {
         bool AllowsForcedChallenge { get; }
-        void AddChallengeThreat(CombatActor source, float amount);
     }
 }

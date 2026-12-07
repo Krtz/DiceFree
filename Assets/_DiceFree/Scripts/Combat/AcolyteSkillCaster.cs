@@ -244,7 +244,7 @@ namespace DiceFree.Skills
                 if (heal.InversionDamage > 0)
                     recipient.Health.ApplyPacket(actor, new DamageResult { channel = DamageChannel.Magical,
                         element = mortalCoil.element, mitigated = heal.InversionDamage * actor.Stats.HealingDone * recipient.Stats.HealingReceived });
-                else recipient.Health.HealFrom(actor.Stats, heal.Healing);
+                else recipient.Health.HealFrom(actor.Stats, heal.Healing,threatEffectId:mortalCoil.stableId);
                 return;
             }
 
@@ -254,7 +254,7 @@ namespace DiceFree.Skills
             if (hit.applied > 0 || (draining && hit.absorbed > 0))
                 resources.Restore(AcolyteSkillProgression.SoulResourceId, 1);
             if (draining && hit.applied > 0)
-                actor.Health.Heal(hit.applied * (.25f + .02f * (rank - 1)));
+            actor.Health.HealAttributed(actor,hit.applied * (.25f + .02f * (rank - 1)),DiceFree.Threat.ThreatRecovery.Drain);
         }
 
         public void CancelChannel()

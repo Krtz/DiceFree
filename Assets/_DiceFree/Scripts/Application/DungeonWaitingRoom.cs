@@ -32,11 +32,14 @@ namespace DiceFree.Dungeons
         {
             if (navigation != null)
                 registeredNavigation = NavMesh.AddNavMeshData(navigation, transform.position, transform.rotation);
+            DiceFree.Threat.ThreatSpaces.Register(this,"waiting."+System.Guid.NewGuid().ToString("N"),
+                new Bounds(transform.position,new Vector3(28,20,24)));
         }
 
         private void OnDisable()
         {
             if (registeredNavigation.valid) registeredNavigation.Remove();
+            DiceFree.Threat.ThreatSpaces.Unregister(this);
         }
 
         internal void CreatePracticeTarget()

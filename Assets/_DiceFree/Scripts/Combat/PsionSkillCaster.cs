@@ -227,7 +227,7 @@ namespace DiceFree.Skills
                 if (version != sessionVersion || !actor.IsHostileTo(recipient)) return;
                 var result = recipient.Health.ApplyPacket(actor, DamageResolver.CalculateRaw(actor.Stats, recipient.Stats, bolt, raw));
                 if (recipient.Alive && (result.applied > 0 || result.absorbed > 0))
-                    recipient.Effects?.TryApplyStun(.15f * rank, false);
+                    recipient.Effects?.TryApplyStun(.15f * rank, false, actor);
                 EarlySkillVfx.PlayPriestPulse("Psychic Bolt impact", recipient.transform.position, .53f, Violet);
             });
         }
@@ -256,16 +256,20 @@ namespace DiceFree.Skills
 
         private void ApplyShield(int rank)
         {
+            float previous=shield?.Remaining ?? 0;
             shield?.Expire();
             shield = new SharedDamageShield(PreviewAmount(PsionSkill.MetalShield, rank), 8, metal);
             var party = actor.GetComponent<ICombatPartyMembership>();
+            var recipients=new List<CombatActor>();
             foreach (var ally in CombatActor.All)
             {
                 if (!actor.IsFriendlyTo(ally) || (ally != actor && party?.SameParty(ally) == false) ||
                     (ally.transform.position - transform.position).sqrMagnitude > ShieldRadius * ShieldRadius) continue;
                 ally.Health.AddSharedShield(shield);
+                recipients.Add(ally);
                 EarlySkillVfx.PlayPriestPulse("Metal Shield", ally.transform.position, .71f, Silver);
             }
+            shield.PublishApplication(actor,recipients,previous,true,"psion.metal-shield");
         }
 
         private void Face(Vector3 point)

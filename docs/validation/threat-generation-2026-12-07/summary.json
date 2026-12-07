@@ -1,0 +1,17 @@
+{
+  "branch": "feat/verdant-wilds",
+  "base": "3c041005",
+  "generationPassed": true,
+  "generationAssertions": 100,
+  "recordedCases": 100,
+  "foundationAssertions": 48,
+  "hostClientPassed": true,
+  "hostClientChecks": 9,
+  "newConsoleErrors": 0,
+  "newConsoleWarnings": 0,
+  "build": "T:\\TEMP\\DiceFree-Roadwarden-QA\\Builds\\ThreatGeneration-20261207-164622/DiceFree.exe",
+  "buildResult": "Succeeded",
+  "buildErrors": 0,
+  "buildWarnings": 0,
+  "normalEnemyAIMigrated": false
+}
