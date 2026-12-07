@@ -1043,3 +1043,7 @@ User approves explicit class passives with no hidden inherent class multiplier, 
 ## 2026-12-07 — Shared threat redesign Round 27: composite resolution
 
 User approves numerical taunt catch-up from the pre-action threat table first, then all independently generated threat contributions. Commit same-action contributions atomically before ordinary targeting reevaluation; delayed effects and periodic ticks resolve independently at actual resolution time. Preserve forced-taunt immunity, CC deduplication and ordinary multiplier separation. See [THREAT-027](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 28: summon ownership
+
+User approves independent threat entries for targetable summons, owner attribution for non-targetable proxies, and individually configurable summon threat multipliers and owner/summon distribution overrides. Owner personal modifiers affect independent summon threat only when explicitly authored. Preserve shared category rules, deduplication and separate existing-threat transfers. Summon disappearance and Psion decoy transfer details remain open. See [THREAT-028](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–27 approved through 2026-12-07; summons/decoys, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–28 approved through 2026-12-07; summon disappearance, decoy transfers, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -409,3 +409,17 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Exact server-authoritative ordering for simultaneous distinct actions, transaction identity across multiple recipients/enemies, and any genuinely multiple independent taunts within one action remain implementation details requiring deterministic resolution. Preserve previous numerical precision, eligibility, stacking and lifecycle decisions.
 
 **Next interview:** summon threat ownership, distinguishing ordinary combat summons, tanking summons and genuine decoys, then explicit image threat transfers and despawn/death behavior. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-028 — Round 28: independent summon threat ownership (2026-12-07)
+
+**USER APPROVED** independent threat for targetable summons, attribution of non-targetable proxy threat to the owner, inheritance of owner personal threat modifiers for independent summon threat only when explicitly designed, and individually configurable summon threat multipliers and owner/summon distribution overrides.
+
+- Targetable combat summons, tanking summons and targetable decoys default to their own distinct source entries on each affected enemy's threat table. Their independently eligible resolved actions generate threat under the applicable shared category rules; no automatic duplicate credit to the owner. Summons may become ordinary enemy targets subject to the same target validity and selection rules and explicitly authored encounter exceptions.
+- Non-targetable proxies attribute their otherwise eligible generated threat to their owner rather than creating an attackable threat entry for the proxy. This does not make the proxy targetable or grant it independent aggro. Preserve original causal action identity for deduplication.
+- Summons can have individually authored threat modifiers for applicable categories, using THREAT-026 multiplicative stacking and ordinary generation rules. The owner's personal threat modifiers do not automatically affect independently generated summon threat; they apply only if explicitly authored to affect summons. No particular summon multiplier or owner passive value approved.
+- Support explicit per-summon or per-skill ownership/distribution overrides, including allocating generated threat to the owner, the summon, or a defined split. A split allocates a single resolved threat contribution, not duplicate full threat for both actors. Exact modifier evaluation when a contribution is redirected or split, and proxy-specific source level/stat basis, remain open. No particular override fraction approved.
+- Example: owner deals2000 eligible damage, summon A3000 and summon B1000 at multiplier1; default entries are owner2000, A3000, B1000 on that enemy. If all three effects were owner-attributed, the owner would receive6000 instead. Preserve ordinary damage, CC, healing, shield and authored-threat rules and atomic event handling.
+- This decision concerns newly generated threat ownership, not transfer of already accumulated threat. Preserve THREAT-001's approved direction for genuine Psion image transfers; exact transfer fractions, scope, multiple images and return behavior remain open. No change to actual summon targeting, damage, HP, movement, ability behavior or class design is authorized.
+- Summon death, expiry, dismissal, owner loss, delayed effects after disappearance and threat-source validity remain unresolved; do not assume automatic owner transfer or removal yet.
+
+**Next interview:** accumulated summon threat on death, expiry and dismissal, followed by genuine decoy transfer mechanics. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
