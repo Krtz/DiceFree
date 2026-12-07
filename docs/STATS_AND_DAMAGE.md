@@ -1759,3 +1759,7 @@ User approves collision-boundary melee reach,2m fallback for enemies without mel
 ## 2026-12-07 — Shared threat redesign Round 33: attack reach and reevaluation
 
 User approves effective enemy auto-attack reach for all enemies, including ranged attacks, measured between collision boundaries; strict110% within and130% outside;2m fallback only when no auto-attack range exists. Supersedes earlier melee-only classification. Hybrid immediate reevaluation after relevant resolved events and staggered500ms periodic spatial/validity checks for active enemies. Preserve atomic resolution, ordinary candidate ranking and invalid-target rules. See [THREAT-033](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 34: targeting priority
+
+User approves absolute validity > hard-scripted overrides > conditional validity > forced taunts > ordinary fixates > numerical threat. Individual ability targets do not themselves alter primary aggro. Taunt timers continue through higher-priority scripted overrides; resume only if still active and valid. Invalid taunt source immediately terminates forced taunt; subsequent range/LOS alone do not, subject to validity and leash rules. Preserve numerical threat accounting and explicit scripted exceptions. See [THREAT-034](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
