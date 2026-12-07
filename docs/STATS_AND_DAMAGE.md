@@ -1743,3 +1743,7 @@ User approves independent threat entries for targetable summons, owner attributi
 ## 2026-12-07 — Shared threat redesign Round 29: summon disappearance
 
 User approves removal of accumulated summon threat by default on death, expiration, dismissal and replacement, with individually configurable exceptions. Resolve immediate terminal abilities and their threat before any authored transfer and cleanup. If the current summon target disappears, immediately select the highest-threat valid remaining target subject to encounter-specific mechanics; do not apply challenger thresholds to an invalid target. Preserve independent ownership and separate transfer rules. Decoy-specific return behavior and delayed-source attribution remain open. See [THREAT-029](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 30: decoy transfers
+
+User approves skill-specific rank-scalable transfer fractions, default30m image-centered range and mandatory LOS with skill-specific overrides. Transfer existing caster threat atomically per eligible enemy to the new image, using current remaining caster threat only; never duplicate or redistribute earlier images. Remove all decoy threat upon disappearance after immediate terminal effects; no return to caster. Normal numerical reevaluation, no forced taunt. Specific transfer percentages remain unassigned. See [THREAT-030](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

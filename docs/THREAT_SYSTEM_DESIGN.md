@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–29 approved through 2026-12-07; decoy transfers, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–30 approved through 2026-12-07; threat reduction, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -436,3 +436,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Preserve THREAT-001's approved direction for genuine Psion decoys transferring existing caster threat. Whether borrowed threat is removed or returned on image disappearance is a specific pending decoy-design decision; no automatic special return rule is approved here. Owner loss, disconnection/instance-transfer behavior and delayed-source attribution remain unresolved. No class-specific shield, summon or decoy ability tuning changed.
 
 **Next interview:** genuine decoy transfer fraction, affected enemy scope, multiple images and terminal return/removal semantics. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-030 — Round 30: genuine decoy threat transfers (2026-12-07)
+
+**USER APPROVED** skill-specific transfer percentage supporting skill-rank scaling; enemy eligibility within30m of image with line of sight, configurable per skill; multiple decoys transfer from caster's current remaining threat only; remove all accumulated decoy threat on disappearance; normal numerical target reevaluation, no forced taunt.
+
+- On successful creation of a valid targetable decoy, for each eligible enemy holding positive caster threat, transfer `amount = casterCurrentThreat * resolvedSkillTransferFraction` from caster entry to the new decoy entry on that same enemy table. Fraction is skill-specific, may scale with rank, and is bounded0–1 to conserve existing threat. No universal transfer fraction or particular rank curve is approved. Subtract and credit atomically, without applying ordinary generation multipliers or duplicating threat.
+- Default enemy scope is within30m of the image, with enemy-image line of sight at transfer resolution. Skill-specific eligibility overrides are supported. Require valid participating enemy and image in the same world/instance; do not create threat on idle enemies with no caster threat. Exact distance/LOS geometry remains an implementation detail. Transfer is an application event, not continuous siphoning; independently authored future transfer triggers would need explicit design.
+- Each successive decoy uses the caster's current remaining threat on each enemy, not the original pre-first-image balance. Do not redistribute earlier images' accumulated threat. Example only: starting20000, illustrative75% transfers to sequential images yield15000,3750,937.5, leaving caster312.5, absent other events. Total conserved.
+- Decoys independently generate new threat from their own qualifying actions under THREAT-028 unless an explicit skill-specific ownership override applies. Upon death, expiry, dismissal or replacement, remove all remaining decoy threat including transferred and independently generated amounts; no automatic return to caster. Resolve immediate terminal abilities and their threat before cleanup under THREAT-029. Any independently owner-attributed terminal contribution remains on the owner.
+- Transfer does not apply forced taunt, skill suppression or taunt CC threat. Reevaluate ordinary targeting after atomic transfer using THREAT-001 thresholds and valid existing forced/encounter targeting; no guaranteed switch to image. If an image current target disappears, use THREAT-029 invalid-target selection.
+- Apply this approved shared design to Tier II Psion Mental Image and Tier III Psion-lineage image variants, preserving each existing distinct combat behavior. Specific rank values, cooldown tuning and any unique exceptions remain class-design decisions. No underlying summon/ability mechanics changed.
+
+**Next interview:** numerical threat reduction and concealment, including existing Thief concealment retention of5%, permanent versus temporary reductions, and ordinary target eligibility. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

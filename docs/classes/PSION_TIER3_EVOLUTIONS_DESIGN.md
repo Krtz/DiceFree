@@ -1065,3 +1065,7 @@ All the above are fully approved **game design decisions and first-playtest numb
 ## 2026-12-02 — Shared threat redesign: image decoys
 
 User approves Psion-lineage images receiving existing caster threat while reducing caster threat, including Tier III variants. Preserve each variant's distinct combat behavior; transfer fraction, scope, multiple-image and expiration rules are not yet selected. See [THREAT-001](../THREAT_SYSTEM_DESIGN.md). Design only.
+
+## 2026-12-07 — Approved shared threat rules for image decoys (THREAT-030)
+
+This supersedes the earlier open transfer questions for Psion-lineage images. On successful creation, transfer a skill-specific, rank-scalable fraction of the caster's current threat on each eligible enemy to the image, subtracting exactly that amount from caster. Default scope: within30m of image with line of sight; configurable per skill. Multiple images draw from current remaining caster threat only, without redistributing existing images. Images generate independent threat by default; all accumulated image threat is removed upon disappearance after immediate terminal effects, with no return. Transfer uses normal numerical target reevaluation and is not a taunt. Exact transfer percentages/rank curves remain open; preserve existing class-specific image mechanics. See [THREAT-030](../THREAT_SYSTEM_DESIGN.md), THREAT-028 and THREAT-029. Documentation only.
