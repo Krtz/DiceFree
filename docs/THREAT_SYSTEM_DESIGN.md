@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–20 approved through 2026-12-07; other prevention threat, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–21 approved through 2026-12-07; buffs/debuffs, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -311,3 +311,24 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - No threat on consumption/expiry under THREAT-018. Attacker damage threat from actual absorbed damage remains independent under THREAT-002. Do not treat capacity spent as damage prevented. No change to elemental efficiency, actual shield mechanics, or any particular class shield model is approved.
 
 **Next interview:** other damage prevention and redirection (Mana-based absorption, active percentage reduction, defense/resistance buffs, invulnerability and Intercede-type damage redirection). Their default threat coefficients and triggers remain open. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-021 — Round 21: zero default threat for other protection mechanics (2026-12-07)
+
+**USER APPROVED** zero default threat coefficients for Mana-based absorption, active damage reduction, active defense and resistance increases, damage redirection, invulnerability/damage immunity, and passive mitigation from stats and equipment. User explicitly emphasizes giving individual skills threat generation only where appropriate.
+
+| Protection category | Default threat coefficient |
+| --- | ---: |
+| Mana-based absorption | 0 |
+| Active damage reduction | 0 |
+| Active defense and resistance increases | 0 |
+| Damage redirection | 0 |
+| Invulnerability and damage immunity | 0 |
+| Passive mitigation from stats and equipment | 0 |
+
+- These mechanics do not automatically generate protector-side threat on activation, incoming hits, prevented damage, redirected damage, resource consumption, duration ticks or expiration. Conventional shield application remains governed by THREAT-018–020, not this zero-default rule.
+- Individual skills must support explicit nonzero threat overrides even for zero-default categories; multiplying a zero default is insufficient. Define the trigger, basis, coefficient or flat value, source ownership, enemy routing and deduplication for each such authored exception. No specific override or nonzero coefficient is approved in this round.
+- Do not infer threat from damage merely received by a tank, armor/resistance mitigation, Mana consumed by Math Barrier, Guardian Intercede redirection or Bulwark reduction. Redirection is not automatically equivalent to prevention. Preserve actual damage resolution, shield efficiency, resource costs and existing class mechanics.
+- This is protector-side threat only. Preserve THREAT-002 ordinary attacker damage threat, and independently eligible damage, healing, shields, CC and taunt contributions from the same skill. Whether Mana-based absorption counts as eligible shield-prevented damage for the attacker's THREAT-002 basis remains an explicit unresolved classification, not a change to the approved damage formula.
+- Guardian abilities may later receive individually approved threat generation when its design resumes. Do not assign new values to Intercede, Iron Guard, Bulwark or Hold the Line now.
+
+**Next interview:** ordinary non-CC buffs, debuffs and auras; consider zero defaults with explicit skill-authored threat, separately from previously approved healing, shielding and CC. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

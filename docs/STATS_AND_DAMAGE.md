@@ -1707,3 +1707,7 @@ User approves reuse of healing support threat distribution for shields: party-wi
 ## 2026-12-07 — Shared threat redesign Round 20: shield refreshes and shared pools
 
 User approves additional-capacity-only application threat for identical nonstacking shields across all casters: `max(0, actualRemainingCapacityAfter - actualRemainingCapacityBefore)` times resolved coefficient/multiplier. Distinct successfully applied independently stacking shields earn independent threat. Shared pools generate a single contribution from actual added pool capacity, evenly split among the deduplicated union of eligible enemies across protected recipients; never duplicate capacity per member. Preserve THREAT-018/019 ownership, support routing, self-only exemption and overrides. No changes to shield mechanics. See [THREAT-020](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 21: other protection defaults
+
+User approves zero default protector-side threat for Mana-based absorption, active damage reduction, active defense/resistance increases, damage redirection, invulnerability/immunity and passive mitigation. Explicit skill-specific nonzero overrides must remain supported, with individual triggers, bases and routing defined when designed. Conventional shield threat and ordinary attacker damage threat remain separate and unchanged. No specific skill override approved. See [THREAT-021](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
