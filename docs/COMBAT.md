@@ -1071,3 +1071,7 @@ User approves effective enemy auto-attack reach for all enemies, including range
 ## 2026-12-07 — Shared threat redesign Round 34: targeting priority
 
 User approves absolute validity > hard-scripted overrides > conditional validity > forced taunts > ordinary fixates > numerical threat. Individual ability targets do not themselves alter primary aggro. Taunt timers continue through higher-priority scripted overrides; resume only if still active and valid. Invalid taunt source immediately terminates forced taunt; subsequent range/LOS alone do not, subject to validity and leash rules. Preserve numerical threat accounting and explicit scripted exceptions. See [THREAT-034](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 35: threat lifecycle
+
+User approves complete threat removal on player death (resurrection starts at zero), preservation during temporary invalidity except explicit reduction, removal on instance departure/permanent despawn, and full threat/targeting override cleanup on genuine enemy encounter reset. No universal continuous decay; user requests consideration of deliberate disengagement/inactivity-based decay after roughly15s, with exact conditions and rate still OPEN. See [THREAT-035](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
