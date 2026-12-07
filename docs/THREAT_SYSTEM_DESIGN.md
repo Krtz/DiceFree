@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–22 approved through 2026-12-07; taunts, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–23 approved through 2026-12-07; forced taunt behavior, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -344,3 +344,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Illustrative class consequences: ordinary Battle Cry buffs, Hunter's Mark's mark alone, Elemental Weaving resistance aura and Hold the Line's ordinary aura do not automatically generate threat; Half-Life damage ticks, Shield Sweep damage and Wild Growth's qualifying damage/healing/CC retain prior approved threat behavior. These are applications of the global default, not changes to skill effects or approvals of new individual overrides.
 
 **Next interview:** taunt numerical catch-up, threat margins and forced targeting, including valid taunts against taunt-immune bosses. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-023 — Round 23: hybrid numerical taunt catch-up (2026-12-07)
+
+**USER APPROVED option D:** match highest threat plus independently configurable flat and percentage bonuses. Apply all configured bonuses even when the caster already has highest threat. Taunts never reduce existing threat. Valid taunts retain their numerical contribution against enemies immune to forced targeting.
+
+- For each valid taunt against an enemy, let H be the highest existing numerical threat on that enemy's table, including the caster's own existing threat (zero for an empty table), and C the caster's existing threat (zero if absent). Let F and P be the independently authored nonnegative flat bonus and percentage fraction. Compute `B = max(C,H)`, `T_after = max(C, B + F + P*B)`. Credit the numerical delta `T_after - C` to the caster on this enemy's table, not the entire resulting total as an additive contribution.
+- Flat and percentage bonuses may independently be zero. Their exact values and scaling are skill-specific; no global positive default or new individual class value is approved. A valid taunt can establish a new caster entry. The precise eligible reference entries, validity/engagement requirements and ordering relative to other effects in a composite skill remain open.
+- Apply both configured bonuses when the caster is already leading, including tied for highest threat. Percentage scales from the pre-taunt highest existing threat, including the caster, not from the flat-bonus-inclusive result. This intentionally permits compounded growth across repeated taunts; do not silently suppress leading-caster percentage bonuses. Tune individual skill bonuses and cooldowns with that consequence in mind.
+- Example only: highest20000, caster10000, F2500, P0.10 => final24500, gain14500. Already leading at50000 with same bonuses =>57500, then65750 on the next valid taunt with no intervening changes. These values illustrate the formula and are not approved skill-specific tuning.
+- Numerical catch-up and forced targeting are separate outcomes. Valid taunts against taunt-immune enemies still apply the full numerical formula; immunity prevents forced targeting, not the numerical contribution. Ordinary threat-based target selection remains subject to THREAT-001 thresholds and encounter-specific behavior; a numerical lead does not itself guarantee immediate retargeting. No extra generic CC threat from taunt is introduced.
+- Keep prior independent damage, CC and explicit authored contributions separate; deduplicate each resolved taunt per enemy. Exact composite-effect ordering, overlapping forced taunts, expiration, duration modifiers, immunity and target validity require further design. Historical Defender/Guardian taunt values are preserved as historical or provisional; no class balance changes authorized.
+
+**Next interview:** forced-targeting duration and priority, overlapping taunts, repeated taunts and expiration behavior. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

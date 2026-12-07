@@ -1715,3 +1715,7 @@ User approves zero default protector-side threat for Mana-based absorption, acti
 ## 2026-12-07 — Shared threat redesign Round 22: ordinary utility and authored threat
 
 User approves zero automatic threat for ordinary buffs, debuffs, auras, cleanses and dispels, with explicit skill-authored threat contributions independent of damage, healing, shielding and CC. Preserve all previously approved qualifying effects (including CC delivered through debuffs/auras), category overrides and separate taunt/transfer behavior. Explicit additional threat defaults to zero; its trigger, basis and routing must be authored. No individual override value approved. See [THREAT-022](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 23: numerical taunt catch-up
+
+User approves hybrid numerical taunts: let B=max(caster existing threat, highest existing threat on the enemy, including caster); final=max(caster existing threat, B+flatBonus+percentageFraction*B). Both independently authored bonuses apply even while leading. Numerical delta is credited once per valid taunt per enemy, including forced-taunt-immune enemies. Never reduce existing threat. Forced targeting is separate; repeated percentage bonuses can compound. No individual bonus values or forced-target overlap/expiration rules approved. See [THREAT-023](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
