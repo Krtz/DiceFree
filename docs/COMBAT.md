@@ -1091,3 +1091,7 @@ User approves entirely enemy-specific leash definitions, valid in-boundary alter
 ## 2026-12-07 — Shared threat redesign Round 39: reset profiles
 
 User approves reusable configurable profiles with individual overrides. Ordinary enemies receive damage and CC during reset, regenerate1% maximum HP per second gradually, and may be reengaged by any valid hostile action. Instanced bosses default to full damage/CC immunity, no new threat, immediate full HP restoration and no reengagement until reset completes. Preserve genuine-reset threat cleanup and enemy-specific leash constraints; fresh engagement does not restore cleared threat. Exact reengagement boundary and stale delayed-effect handling remain open. See [THREAT-039](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 40: social aggro
+
+User approves independent aggro by default, configurable linked groups and active recruitment abilities. Newly recruited idle enemies start fresh with1 threat on the recruiting enemy's current valid target; no inherited threat totals or automatic recursive recruitment. Recruits may subsequently use their own recruitment abilities. Linked enemies retain independent threat tables unless explicitly overridden. Recruitment radius/types/cap/LOS configurable; preserve Wolf Howl25m/up to2/35s/hard-CC interrupt. See [THREAT-040](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
