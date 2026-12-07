@@ -1095,3 +1095,7 @@ User approves reusable configurable profiles with individual overrides. Ordinary
 ## 2026-12-07 — Shared threat redesign Round 40: social aggro
 
 User approves independent aggro by default, configurable linked groups and active recruitment abilities. Newly recruited idle enemies start fresh with1 threat on the recruiting enemy's current valid target; no inherited threat totals or automatic recursive recruitment. Recruits may subsequently use their own recruitment abilities. Linked enemies retain independent threat tables unless explicitly overridden. Recruitment radius/types/cap/LOS configurable; preserve Wolf Howl25m/up to2/35s/hard-CC interrupt. See [THREAT-040](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 41: delayed-effect attribution
+
+User approves existing applied effects continuing after death by default with skill-specific overrides, discarding dead/departed-source threat, and fresh threat from subsequent valid surviving-effect resolutions after resurrection. Summon survival is skill-specific; surviving targetable summons retain independent threat. Ordinary reset profiles allow valid delayed effects to freshly engage; instanced boss resets invalidate old encounter effects. No banking/restoration of cleared threat. See [THREAT-041](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
