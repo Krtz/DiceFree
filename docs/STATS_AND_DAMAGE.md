@@ -1751,3 +1751,7 @@ User approves skill-specific rank-scalable transfer fractions, default30m image-
 ## 2026-12-07 — Shared threat redesign Round 31: threat reduction and concealment
 
 User approves permanent existing-threat reduction by default: `max(0, T_before*(1-P)-F)`, percentage first then flat; default all enemy tables holding caster threat without range/LOS filters, skill overrides supported. Temporary suppression and concealment eligibility are separate; undetected concealed actors are temporarily invalid targets, not automatically erased from threat tables. Thief's historical95% reduction remains unchanged pending class rebalance; user considers it potentially excessive. See [THREAT-031](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 32: ordinary target selection
+
+User approves collision-boundary melee reach,2m fallback for enemies without melee attacks, strict110%/130% challenger thresholds, highest numerical threat among qualifying challengers, equal-threat ties by closest then stable entity ID, and no threshold protection for invalid targets. Interpret auto-attack-range suggestion as effective melee basic attack reach for melee enemies; ranged-only auto-attack range versus approved2m fallback remains open for clarification. See [THREAT-032](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.

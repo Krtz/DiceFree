@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–31 approved through 2026-12-07; target selection, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–32 approved through 2026-12-07; ranged-only reach clarification, targeting cadence/priority, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -462,3 +462,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Existing Thief concealment retains the historical 95% reduction (5% retained) pending its class rebalance. User explicitly questions whether95% is excessive; mark it provisional for future tuning, not a finalized balance value and not authorization to change current runtime. No replacement coefficient selected.
 
 **Next interview:** ordinary enemy target selection, challenger melee-range geometry, deterministic candidate ranking and tie handling, then reevaluation cadence, forced/scripted priority and lifecycle. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-032 — Round 32: ordinary target selection and melee geometry (2026-12-07)
+
+**USER APPROVED** enemy melee reach measured between collision boundaries, 2m fallback for enemies without melee attacks, highest numerical threat among qualifying challengers, closest candidate then stable entity ID for equal threat, strict110%/130% thresholds, and no threshold protection for invalid current targets. User additionally suggests that melee distance should be the enemy's auto-attack range.
+
+- For enemies with melee basic attacks, use the enemy's effective melee auto-attack reach as the threat melee classification distance, measured between enemy and challenger collision boundaries, not center-to-center. Use actual challenger position, not player class, weapon, current target position or special ability range. A boundary gap equal to the reach qualifies as melee. This interprets the user's auto-attack-range suggestion together with the selected melee geometry and explicit fallback.
+- For enemies without melee attacks, retain the approved default2m boundary-gap classification reach. Whether the user's auto-attack suggestion is intended to extend the110% threshold to the entire ranged auto-attack reach of ranged-only enemies remains OPEN; do not silently discard the approved2m fallback. Exact collider geometry, vertical distance, and mapping existing auto-attack range conventions to boundary gap must be reconciled with runtime before implementation; avoid adding collider radii twice.
+- With a valid ordinary current target of threat C, evaluate valid challengers independently against that same reference: challenger threat must strictly exceed1.10*C when within melee classification reach, or1.30*C otherwise. Equality does not qualify. If none qualifies, preserve current target. If multiple qualify, choose highest numerical threat, not greatest normalized threshold excess or an extra melee preference.
+- Among equal-threat qualifying candidates, prefer closest candidate, then deterministic stable server-side entity ID. Apply the same ranking when no valid current target exists, without challenger threshold protection. Exact distance metric for the tie-break and stable-ID ordering should be deterministic; zero-threat candidate participation and no-valid-target fallback remain open.
+- Example: current10000, melee challenger12000, ranged challenger13500: both qualify; ranged challenger wins. Melee11000 or ranged13000 exactly do not qualify. When current target invalid, choose highest valid remaining candidate without applying thresholds.
+- Preserve successful forced taunts, concealment validity and encounter-specific mechanics as separate layers; priority and reevaluation timing remain pending. No changes to actual attack range, collision, movement, leash or skill tuning are authorized.
+
+**Next interview:** clarify ranged-only enemy auto-attack reach versus fallback2m, ordinary reevaluation cadence, then scripted/forced targeting priority and lifecycle. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
