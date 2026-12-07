@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–30 approved through 2026-12-07; threat reduction, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–31 approved through 2026-12-07; target selection, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -449,3 +449,16 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Apply this approved shared design to Tier II Psion Mental Image and Tier III Psion-lineage image variants, preserving each existing distinct combat behavior. Specific rank values, cooldown tuning and any unique exceptions remain class-design decisions. No underlying summon/ability mechanics changed.
 
 **Next interview:** numerical threat reduction and concealment, including existing Thief concealment retention of5%, permanent versus temporary reductions, and ordinary target eligibility. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-031 — Round 31: permanent threat reduction and concealment eligibility (2026-12-07)
+
+**USER APPROVED** permanent numerical threat reduction by default, separate temporary threat suppression, all enemies holding caster threat without default range or LOS restrictions (skill-specific overrides supported), separate concealment target eligibility and numerical reduction, and percentage-first then flat reduction clamped to zero. Thief concealment's current 95% reduction is deferred for rebalancing during Thief class design; user considers it potentially excessive.
+
+- For each eligible enemy table, apply `T_after = max(0, T_before * (1 - P) - F)`, where P is the authored percentage reduction fraction (0–1) and F the nonnegative flat reduction. Either may be zero; a complete reset can use P=1. Reduce existing threat permanently by default; do not restore the removed amount when an effect expires or concealment ends. Ordinary generation multipliers do not scale this removal.
+- Default scope is every active enemy table holding the caster's threat, with no global distance or LOS filter. Explicit skill-specific scope restrictions are supported. This does not create entries on idle enemies, revive cleared encounter tables or authorize cross-instance threat persistence. Exact encounter/source lifecycle remains subject to later design.
+- Temporary suppression of stored threat is a separate explicitly authored mechanic; temporary modifiers to newly generated threat are also separate under THREAT-026. No general temporary suppression restoration formula or duration is approved here. Existing-threat transfer remains separate under THREAT-030.
+- Concealment and numerical reduction are independently authored. A concealed actor that an enemy cannot detect is temporarily invalid as a target for that enemy, irrespective of numerical threat. Concealment alone does not erase stored threat. Detection-capable enemies may still target the concealed actor subject to ordinary rules; separately authored numerical reduction is not automatically negated by detection. Preserve stored reduced threat during temporary ineligibility and use ordinary valid-target reevaluation when eligibility returns. Exact detection geometry, forced-target/fixate priority and no-valid-target fallback remain open.
+- Example: 40000 existing threat, illustrative95% reduction, F=0 =>2000 remaining; ending concealment does not restore38000; a later independently eligible5000 contribution gives7000. Example is arithmetic, not approval of a future Thief coefficient.
+- Existing Thief concealment retains the historical 95% reduction (5% retained) pending its class rebalance. User explicitly questions whether95% is excessive; mark it provisional for future tuning, not a finalized balance value and not authorization to change current runtime. No replacement coefficient selected.
+
+**Next interview:** ordinary enemy target selection, challenger melee-range geometry, deterministic candidate ranking and tie handling, then reevaluation cadence, forced/scripted priority and lifecycle. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

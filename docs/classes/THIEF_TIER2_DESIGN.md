@@ -318,3 +318,7 @@ Six skills begin at rank0 at Tier II class level1, earn1 class skill point at cl
 | 2026-10-22 | THIEF-038 | First breaking BASIC or Envenom attack attempt consumes opener on miss/full shield absorption/zero HP damage | **USER APPROVED** |
 | 2026-10-22 | THIEF-039 | Potions/UI/inventory/movement preserve Stealth; actual looting/NPC/world-object interaction breaks | **USER APPROVED** |
 | 2026-10-22 | THIEF-040 | Thief TIER II design interview COMPLETE; move to Psion; visuals and advancement quest deferred | **USER APPROVED COMPLETE DESIGN, NOT IMPLEMENTED** |
+
+## 2026-12-07 — Threat reduction rebalance follow-up (THREAT-031)
+
+The current historical concealment behavior reduces accumulated threat by95% (retains5%). User considers this potentially excessive and defers the replacement value to Thief class design. Do not treat95% as final balance or change runtime yet. Shared rules now define permanent existing-threat reduction by default, percentage first then flat, clamped to zero, with all enemy tables holding caster threat in default scope and no default range/LOS restriction. Concealment is separate target eligibility: undetected concealed actors are temporarily invalid targets; concealment itself does not automatically erase threat. See [THREAT-031](../THREAT_SYSTEM_DESIGN.md). No new Thief coefficient approved.

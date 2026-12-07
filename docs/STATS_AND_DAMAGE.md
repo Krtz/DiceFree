@@ -1747,3 +1747,7 @@ User approves removal of accumulated summon threat by default on death, expirati
 ## 2026-12-07 — Shared threat redesign Round 30: decoy transfers
 
 User approves skill-specific rank-scalable transfer fractions, default30m image-centered range and mandatory LOS with skill-specific overrides. Transfer existing caster threat atomically per eligible enemy to the new image, using current remaining caster threat only; never duplicate or redistribute earlier images. Remove all decoy threat upon disappearance after immediate terminal effects; no return to caster. Normal numerical reevaluation, no forced taunt. Specific transfer percentages remain unassigned. See [THREAT-030](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 31: threat reduction and concealment
+
+User approves permanent existing-threat reduction by default: `max(0, T_before*(1-P)-F)`, percentage first then flat; default all enemy tables holding caster threat without range/LOS filters, skill overrides supported. Temporary suppression and concealment eligibility are separate; undetected concealed actors are temporarily invalid targets, not automatically erased from threat tables. Thief's historical95% reduction remains unchanged pending class rebalance; user considers it potentially excessive. See [THREAT-031](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
