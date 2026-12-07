@@ -440,3 +440,15 @@ The **entire five-row, individual rank eligibility list in Round 19** is now **U
 ### Next content-design sequence
 
 **Psion gameplay complete → Quillboar region → major city → deferred appearance/advancement quests when geographically appropriate.** Normal World1 Tier II roster design complete; do not design Tier III descendants until World2. No Unity gameplay implementation or test execution has been authorized by this design conversation.
+
+## 2026-12-02 — Shared threat redesign: Mental Image decoy
+
+User approves the direction that Psion-lineage images receive existing caster threat while reducing the caster's corresponding threat, acting as decoys. Exact transfer fraction, scope, multiple-image behavior and expiration remain open. Preserve existing image targetability and other approved mechanics. See [THREAT-001](../THREAT_SYSTEM_DESIGN.md). Design only.
+
+## 2026-12-07 — Approved shared threat rules for image decoys (THREAT-030)
+
+This supersedes the earlier open transfer questions for Psion-lineage images. On successful creation, transfer a skill-specific, rank-scalable fraction of the caster's current threat on each eligible enemy to the image, subtracting exactly that amount from caster. Default scope: within30m of image with line of sight; configurable per skill. Multiple images draw from current remaining caster threat only, without redistributing existing images. Images generate independent threat by default; all accumulated image threat is removed upon disappearance after immediate terminal effects, with no return. Transfer uses normal numerical target reevaluation and is not a taunt. Exact transfer percentages/rank curves remain open; preserve existing class-specific image mechanics. See [THREAT-030](../THREAT_SYSTEM_DESIGN.md), THREAT-028 and THREAT-029. Documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 46 handover
+
+Shared threat design interview consolidated. Use [current implementation specification](../THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](../THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](../THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.

@@ -455,3 +455,15 @@ POC does **not** need:
 ## Current Windows playtest follow-up (implementation pending Unity verification)
 
 Options now has a Graphics tab for resolution plus Windowed, Borderless Fullscreen, Maximized Window and Exclusive Fullscreen modes. Selection is stored locally through PlayerPrefs. The Cornberg quest tracker is restricted to accepted Active and ReadyToTurnIn quests; Available quests remain at their NPCs. Action-bar skill tooltips are drawn only while the pointer is over the skill or its upgrade button. The Codex panel uses a prototype open-book paper/spine layout without changing discovery rules.
+
+## 2026-12-07 — Shared threat redesign Round 42: universal threat UI
+
+User approves independently toggleable integrated nameplate threat color/state indicators, warning80%/danger95% of applicable switching threshold, separate actual aggro and forced-taunt states, one universal display mode (no tank-specific mode), selected enemy frame showing current aggro target/personal pressure, movable/resizable/hideable detailed meter hidden by default, exact threat available to all players, and Threat Disengagement status only in detailed meter. See [THREAT-042](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 44: deterministic accounting
+
+User approves deterministic authoritative server resolution sequence,64-bit double threat precision with display-only rounding, decay-only zero cutoff strictly below0.01, existing transfer participant timers preserved/new recipient timer initialized fresh, and explicit aggro/taunt/untargetable/unstable/scripted/resetting UI states. Preserve atomic same-action resolution, zero-entry retention, strict thresholds and provisional decay review. See [THREAT-044](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 46 handover
+
+Shared threat design interview consolidated. Use [current implementation specification](THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.

@@ -1061,3 +1061,15 @@ These start higher and grow faster **in total** than the actual Tier II Psion as
 ### Approved for Codex implementation handoff, not a claim of delivery
 
 All the above are fully approved **game design decisions and first-playtest numbers**. Other unspecified UI/asset/state integration details should follow existing project systems, but never invent incompatible stacking or charge mechanics. The existing **Round16 high Mana cost and rank-scaling spell/shield formulas and cooldowns remain current initial test values**, as previously delegated and now encompassed by user's agreement. Any operational adoption by Codex/Unity requires separate implementation, source changes, tests and QA; **this GitHub commit updates design documentation only**. Prior sections in this document retained as historical round audit are superseded when their approval statuses conflict with this latest Round22 decision.
+
+## 2026-12-02 — Shared threat redesign: image decoys
+
+User approves Psion-lineage images receiving existing caster threat while reducing caster threat, including Tier III variants. Preserve each variant's distinct combat behavior; transfer fraction, scope, multiple-image and expiration rules are not yet selected. See [THREAT-001](../THREAT_SYSTEM_DESIGN.md). Design only.
+
+## 2026-12-07 — Approved shared threat rules for image decoys (THREAT-030)
+
+This supersedes the earlier open transfer questions for Psion-lineage images. On successful creation, transfer a skill-specific, rank-scalable fraction of the caster's current threat on each eligible enemy to the image, subtracting exactly that amount from caster. Default scope: within30m of image with line of sight; configurable per skill. Multiple images draw from current remaining caster threat only, without redistributing existing images. Images generate independent threat by default; all accumulated image threat is removed upon disappearance after immediate terminal effects, with no return. Transfer uses normal numerical target reevaluation and is not a taunt. Exact transfer percentages/rank curves remain open; preserve existing class-specific image mechanics. See [THREAT-030](../THREAT_SYSTEM_DESIGN.md), THREAT-028 and THREAT-029. Documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 46 handover
+
+Shared threat design interview consolidated. Use [current implementation specification](../THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](../THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](../THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.

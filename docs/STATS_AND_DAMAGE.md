@@ -741,6 +741,12 @@ Reflected/thorns damage does not trigger ordinary lifesteal, on-hit, reflection 
 
 This prevents recursive/proc-loop nonsense while preserving room for intentionally stupid builds later.
 
+## Aura targeting (global default)
+
+**2026-12-02 — explicitly user-confirmed universal rule (Guardian Round22):** Friendly/supportive auras affect **the caster themselves AND nearby eligible allies** by default. Hostile auras instead affect **eligible enemies** within their area. A specifically authored skill can explicitly override this default; existing documented exceptions remain valid. A friendly aura description saying "allies" alone does not exclude its caster. Do not default hostile auras to affecting their own caster or allies.
+
+This rule applies across all existing and future classes, not only Guardian. It determines recipients, not aura magnitude, radius, party eligibility, stacking identity, resource gain, or whether distinct effects stack; those retain their authored/global rules. Example: Guardian Hold the Line grants its caster and eligible allies in its 12m aura +20 flat PDEF and +20 flat MDEF per purchased rank (up to +500 each at rank25, provisional first-playtest balance). Its separate Resolve multiplier remains personal. Defender Hold the Line retains its own elemental-resistance effect. Audit recipient selection in implementation without overwriting explicit exceptions. This is a documentation approval, not a claim that every existing runtime aura has already been audited or changed. See [Guardian Round22](classes/GUARDIAN_TIER3_DESIGN.md).
+
 ## Aura stacking
 
 Auras/effects with the same stacking identity do **not** normally stack by multiplying copies from several players.
@@ -1625,3 +1631,183 @@ Berserker follows the **global Physical basic-attack rule: weapon/base term +1×
 ## 2026-11-26 — Berserker Round 13 APPROVED rank-scaling damage and crit exceptions
 
 Authoritative Berserker first-playtest RAW Physical damage: Wide Arc rank `r≤35`: `12+4(r−1)+[1.8+0.10(r−1)]STR`; Spin Dash `r≤30`: `8+3(r−1)+[1.2+0.08(r−1)]STR`; Rage Breaker `r≤30`: `25+8(r−1)+[2.5+0.16(r−1)]STR`. Each purchased skill rank increases FLAT and STR coefficients. Berserker basic attack is Physical weapon/base damage +1×STR under global basic rules. **Rage Breaker GUARANTEED HITS valid targets and CAN CRIT according to global crit chance/multiplier.** **Wide Arc and Spin Dash CANNOT CRIT** even if crit-enhancing gear/stats are equipped. Skills use shared equipment/item effects without adding weapon base twice. Anger Management low-HP bonus applies once to basic and offensive skill raw damage. This is approved INITIAL TEST design, not confirmed Unity gameplay. [Berserker Round13](classes/BERSERKER_TIER3_DESIGN.md).
+
+## 2026-12-02 — Shared threat redesign Round 2: damage basis approved
+
+User selects actual HP loss PLUS actual post-mitigation damage prevented by eligible shields, with baseline 1:1 threat and ability-specific multipliers: `T=(actualHpLoss+shieldPreventedDamage)*abilityThreatMultiplier`, default multiplier1. Shield-prevented damage is damage absorbed, NOT shield capacity consumed; count once, including fully absorbed valid hits. Ordinary mitigation, misses, invalid/canceled hits and overkill do not count. This supersedes historical HP-loss-only ordinary threat for the planned system; separate CC, taunt, healing and support threat rules remain undecided. Runtime must expose resolved shield absorption even without positive HP loss. See [THREAT-002](THREAT_SYSTEM_DESIGN.md#threat-002--round-2-shield-inclusive-ordinary-damage-threat-2026-12-02). Guardian paused; documentation only, no Mana or Unity changes.
+
+## 2026-12-02 — Shared threat redesign Round 3: hybrid CC scaling direction
+
+User selects hybrid CC threat scaling: enemy maximum HP as the basis, with a caster-level-dependent cap to prevent disproportionate boss threat. Exact HP coefficient, cap function, duration/cap ordering, category weights and immunity/refresh rules remain pending. See [THREAT-003](THREAT_SYSTEM_DESIGN.md). Round 2 damage threat unchanged; Guardian paused. Documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 4: CC scaling coefficients approved
+
+User approves `CCThreat = min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * ccCategoryWeight`. Free-text revision to **15** supersedes the form's 20; apply cap per second before duration and category weight. At level150 the unweighted ceiling is2250/sec. Category weights, immunity/tenacity, grant timing and overlap remain open. See [THREAT-004](THREAT_SYSTEM_DESIGN.md). Round 2 damage threat unchanged; Guardian paused. Documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 5: CC categories and skill overrides
+
+User approves default CC threat weights: hard CC1.0 (stun/freeze/fear/sleep), action restriction0.6 (silence/disarm), movement restriction0.4 (root/immobilize), soft CC0.2 (slow/blind/attack-speed reduction). **Individual skills must support explicit replacement of the default category weight**, higher or lower; unset inherits default. No individual override value approved yet. Apply resolved weight after the THREAT-004 per-second cap and duration; ordinary damage threat remains separate. Immunity, tenacity, refresh/overlap and grant timing remain open. See [THREAT-005](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 6: CC immunity and actual duration
+
+User approves actual effective CC duration only: duration reductions from Tenacity reduce CC threat proportionally; fully immune/resisted, missed, invalid and cancelled CC gives zero additional CC threat. No minimum floor or immunity coefficient. Preserve `min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * effectiveDurationSeconds * resolvedCCWeight`, category defaults and explicit skill overrides. Ordinary damage threat remains independent, and taunt-immune boss threat follows separate taunt rules. Grant timing, refresh/overlap and early-removal behavior remain open. See [THREAT-006](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 7: instant CC threat
+
+User approves instant CC threat on successful application using resolved post-Tenacity duration. Credit the eligible contribution immediately, rather than continuously or in a hybrid split; later early removal does not retroactively revoke it. Preserve THREAT-004 through THREAT-006 coefficients, skill overrides and zero CC threat on failed/immune applications. Refresh/extension deduplication and overlapping/multiple-source control remain open. See [THREAT-007](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 8: extension-only CC refresh threat
+
+User approves additional-duration-only CC threat on identical nonstacking effect refreshes **across all casters**. Credit `max(0, effectiveRemainingAfter - effectiveRemainingBefore)` seconds, using actual post-Tenacity status outcome and the applying caster's level/skill weight, immediately to that caster. No duplicate credit for already covered duration; fresh application before=0. This does not change CC stacking mechanics or resolve distinct overlapping effects/strength replacements. See [THREAT-008](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 9: distinct overlapping CC and strength replacements
+
+User approves independent threat for genuinely distinct successfully applied CC effects, even with overlapping duration or the same category. Stronger/weaker magnitudes of the same nonstacking effect share a canonical cross-caster deduplication identity: award only actual additional duration under THREAT-008, with no strength-upgrade bonus. Preserve skill-specific weights, post-Tenacity resolution and separate damage threat. Actual status stacking rules unchanged; instantaneous control and same-effect stacking remain open. See [THREAT-009](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 10: instantaneous CC threat
+
+User approves a uniform 0.5s equivalent threat duration for successful interrupts, knockups, pulls, knockbacks and other forced displacement. Individual skills may replace their default equivalent duration. Formula: `min(0.0075 * enemyMaxHP, 15 * casterCurrentClassLevel) * resolvedEquivalentSeconds`. Equivalent seconds are not actual CC duration. Failed/immune effects earn zero instantaneous threat; ordinary damage threat is independent. Combined effects and causal deduplication remain open. See [THREAT-010](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 11: interrupts yield zero additional threat
+
+User revises THREAT-010: interrupting a cast generates no additional threat by default, whether explicit or incidental. Interrupt equivalent duration0.0s; other approved instantaneous displacement defaults remain0.5s. No exceptional interrupt-specific override is approved; retain general skill override architecture. Ordinary damage and qualifying CC/displacement remain independent of interrupt credit. Combined timed/displacement causal rules remain open. See [THREAT-011](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 12: combined timed CC and displacement
+
+User approves independent threat for genuinely distinct successful timed CC and displacement effects in one action, without duplicate counting. Each resolved effect is credited once; shared movement callbacks/aliases are not extra effects. Interrupts generate zero additional threat. Preserve existing timed CC, displacement equivalents, skill overrides and independent damage threat. Example: 500 damage +450 knockback +1800 stun +0 interrupt =2750 total under the documented level60/150000 HP scenario. See [THREAT-012](THREAT_SYSTEM_DESIGN.md). Next interview: healing threat. Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 13: effective healing threat
+
+User approves `healingThreatTotal = actualHPRestored * 0.5 * resolvedSkillHealingThreatMultiplier`, default multiplier1 with individual skill-specific overrides; overheal generates zero. Divide total evenly among N eligible engaged enemies (N>0), crediting the healer on each table; do not duplicate full threat per enemy. Exact eligibility, AoE/HoT routing and recovery-source exceptions remain open. See [THREAT-013](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 14: range-restricted party-wide healing threat
+
+User approves party-wide engaged enemy eligibility, explicitly restricted by range. Healing can add the healer to an eligible enemy's existing threat table but does not automatically aggro unengaged enemies. Deduplicate and filter the eligible enemy set before evenly dividing the THREAT-013 threat budget. Exact range, reference position, spatial/encounter boundaries and solo/cross-party semantics remain open. See [THREAT-014](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 15: support threat radius and visibility
+
+User approves a global 30m support threat radius measured from either healer or healed recipient, mandatory line of sight, active party engagement, same world and instance, living enemies, excluding resetting enemies. Filter and deduplicate before evenly splitting healing threat. Exact LOS reference/raycast and distance metric remain pending; proposed interpretation is one qualifying endpoint satisfying both distance and LOS. Do not pull idle enemies or change effect/cast/leash ranges. See [THREAT-015](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 16: HP recovery coefficients
+
+User approves effective-HP-restoration threat coefficients: direct/HoT/AoE healing and active self-healing0.50; life steal/life drain0; healing potions0.20; passive HP regeneration and natural out-of-combat recovery0. Individual skill-specific overrides remain supported; coefficients are absolute, not multiplied by another global0.5. Overheal yields zero; apply existing eligible-enemy filters and even distribution. Associated life-drain damage still generates ordinary damage threat independently. AoE routing and HoT attribution remain open. See [THREAT-016](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 17: AoE and HoT routing
+
+User approves independent per-recipient AoE healing threat calculation and distribution, not pooling. Recompute effective healing and eligible enemies (including range and line of sight) on every HoT tick; attribute threat to the original caster. Overlapping eligible enemy sets receive the sum of independently calculated shares. Preserve THREAT-013–016 coefficients and filters; caster death/disconnection/instance-transfer lifecycle remains open. See [THREAT-017](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-02 — Shared threat redesign Round 18: shield application threat
+
+User approves shield threat on successful initial capacity application at coefficient0.25, original caster ownership, individual skill overrides, and zero default threat for self-only shields unless explicitly authored otherwise. No additional application threat on subsequent absorption; unused capacity is included by design. Enemy routing, refresh/replacement, shared pools and self portions of ally-capable shields remain open. Other protection mechanics are not resolved here. See [THREAT-018](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 19: shield routing and self-only ability exemption
+
+User approves reuse of healing support threat distribution for shields: party-wide active engagement, 30m from caster or recipient, mandatory LOS, same world/instance, living and non-resetting enemies, even split per independently shielded recipient, original caster ownership. Evaluate on successful application. Only exclusively self-targeted shield abilities default to zero; an ally-capable shield on its caster (including group shields) uses ordinary25% capacity threat. Individual skill overrides remain supported. Refresh/replacement and shared pool accounting remain open. See [THREAT-019](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 20: shield refreshes and shared pools
+
+User approves additional-capacity-only application threat for identical nonstacking shields across all casters: `max(0, actualRemainingCapacityAfter - actualRemainingCapacityBefore)` times resolved coefficient/multiplier. Distinct successfully applied independently stacking shields earn independent threat. Shared pools generate a single contribution from actual added pool capacity, evenly split among the deduplicated union of eligible enemies across protected recipients; never duplicate capacity per member. Preserve THREAT-018/019 ownership, support routing, self-only exemption and overrides. No changes to shield mechanics. See [THREAT-020](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 21: other protection defaults
+
+User approves zero default protector-side threat for Mana-based absorption, active damage reduction, active defense/resistance increases, damage redirection, invulnerability/immunity and passive mitigation. Explicit skill-specific nonzero overrides must remain supported, with individual triggers, bases and routing defined when designed. Conventional shield threat and ordinary attacker damage threat remain separate and unchanged. No specific skill override approved. See [THREAT-021](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 22: ordinary utility and authored threat
+
+User approves zero automatic threat for ordinary buffs, debuffs, auras, cleanses and dispels, with explicit skill-authored threat contributions independent of damage, healing, shielding and CC. Preserve all previously approved qualifying effects (including CC delivered through debuffs/auras), category overrides and separate taunt/transfer behavior. Explicit additional threat defaults to zero; its trigger, basis and routing must be authored. No individual override value approved. See [THREAT-022](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 23: numerical taunt catch-up
+
+User approves hybrid numerical taunts: let B=max(caster existing threat, highest existing threat on the enemy, including caster); final=max(caster existing threat, B+flatBonus+percentageFraction*B). Both independently authored bonuses apply even while leading. Numerical delta is credited once per valid taunt per enemy, including forced-taunt-immune enemies. Never reduce existing threat. Forced targeting is separate; repeated percentage bonuses can compound. No individual bonus values or forced-target overlap/expiration rules approved. See [THREAT-023](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 24: forced taunt behavior
+
+User approves latest successful forced taunt replacing prior state entirely, ordinary Tenacity reducing duration, no separate taunt Tenacity or global diminishing returns, and normal110%/130% threat evaluation upon expiration using the current taunted target as valid reference. During successful boss taunt, restrict normal offensive behavior to auto attacks on taunter, suppressing ordinary skill use except explicitly taunt-ignoring/hard-scripted mechanics. Preserve independent full numerical taunt contribution against forced-taunt-immune enemies. Existing cast handling, timer behavior, non-boss suppression scope and extra CC threat remain open. See [THREAT-024](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 25: taunt CC behavior
+
+User approves interruption of ordinary ongoing enemy casts unless explicitly uninterruptible or taunt-ignoring, normal cooldown progression, skill suppression for all susceptible enemies, and extra timed action-restriction CC threat at weight0.6. Preserve scripted/taunt-ignoring exceptions. Apply existing post-Tenacity duration and cross-caster nonstacking extension-only CC accounting; valid immune taunts retain numerical catch-up but earn no unsuccessful suppression threat. Interrupt itself still generates zero extra threat. Composite-event ordering remains open. See [THREAT-025](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 26: class threat modifiers
+
+User approves explicit class passives with no hidden inherent class multiplier, multiplicative stacking of independently applicable modifiers, and individually configurable threat categories. Apply to newly generated eligible threat only; do not scale accumulated threat, numerical taunt catch-up or transfers using ordinary multipliers. Preserve category defaults, overrides, deduplication and routing. No individual passive or modifier values approved. See [THREAT-026](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 27: composite resolution
+
+User approves numerical taunt catch-up from the pre-action threat table first, then all independently generated threat contributions. Commit same-action contributions atomically before ordinary targeting reevaluation; delayed effects and periodic ticks resolve independently at actual resolution time. Preserve forced-taunt immunity, CC deduplication and ordinary multiplier separation. See [THREAT-027](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 28: summon ownership
+
+User approves independent threat entries for targetable summons, owner attribution for non-targetable proxies, and individually configurable summon threat multipliers and owner/summon distribution overrides. Owner personal modifiers affect independent summon threat only when explicitly authored. Preserve shared category rules, deduplication and separate existing-threat transfers. Summon disappearance and Psion decoy transfer details remain open. See [THREAT-028](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 29: summon disappearance
+
+User approves removal of accumulated summon threat by default on death, expiration, dismissal and replacement, with individually configurable exceptions. Resolve immediate terminal abilities and their threat before any authored transfer and cleanup. If the current summon target disappears, immediately select the highest-threat valid remaining target subject to encounter-specific mechanics; do not apply challenger thresholds to an invalid target. Preserve independent ownership and separate transfer rules. Decoy-specific return behavior and delayed-source attribution remain open. See [THREAT-029](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 30: decoy transfers
+
+User approves skill-specific rank-scalable transfer fractions, default30m image-centered range and mandatory LOS with skill-specific overrides. Transfer existing caster threat atomically per eligible enemy to the new image, using current remaining caster threat only; never duplicate or redistribute earlier images. Remove all decoy threat upon disappearance after immediate terminal effects; no return to caster. Normal numerical reevaluation, no forced taunt. Specific transfer percentages remain unassigned. See [THREAT-030](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 31: threat reduction and concealment
+
+User approves permanent existing-threat reduction by default: `max(0, T_before*(1-P)-F)`, percentage first then flat; default all enemy tables holding caster threat without range/LOS filters, skill overrides supported. Temporary suppression and concealment eligibility are separate; undetected concealed actors are temporarily invalid targets, not automatically erased from threat tables. Thief's historical95% reduction remains unchanged pending class rebalance; user considers it potentially excessive. See [THREAT-031](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 32: ordinary target selection
+
+User approves collision-boundary melee reach,2m fallback for enemies without melee attacks, strict110%/130% challenger thresholds, highest numerical threat among qualifying challengers, equal-threat ties by closest then stable entity ID, and no threshold protection for invalid targets. Interpret auto-attack-range suggestion as effective melee basic attack reach for melee enemies; ranged-only auto-attack range versus approved2m fallback remains open for clarification. See [THREAT-032](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 33: attack reach and reevaluation
+
+User approves effective enemy auto-attack reach for all enemies, including ranged attacks, measured between collision boundaries; strict110% within and130% outside;2m fallback only when no auto-attack range exists. Supersedes earlier melee-only classification. Hybrid immediate reevaluation after relevant resolved events and staggered500ms periodic spatial/validity checks for active enemies. Preserve atomic resolution, ordinary candidate ranking and invalid-target rules. See [THREAT-033](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 34: targeting priority
+
+User approves absolute validity > hard-scripted overrides > conditional validity > forced taunts > ordinary fixates > numerical threat. Individual ability targets do not themselves alter primary aggro. Taunt timers continue through higher-priority scripted overrides; resume only if still active and valid. Invalid taunt source immediately terminates forced taunt; subsequent range/LOS alone do not, subject to validity and leash rules. Preserve numerical threat accounting and explicit scripted exceptions. See [THREAT-034](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 35: threat lifecycle
+
+User approves complete threat removal on player death (resurrection starts at zero), preservation during temporary invalidity except explicit reduction, removal on instance departure/permanent despawn, and full threat/targeting override cleanup on genuine enemy encounter reset. No universal continuous decay; user requests consideration of deliberate disengagement/inactivity-based decay after roughly15s, with exact conditions and rate still OPEN. See [THREAT-035](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 36: Threat Disengagement (provisional)
+
+User approves first-playtest conditional inactivity decay:15s per-actor/per-enemy grace,3% of remaining threat per second thereafter, no distance/LOS requirement, current aggro target eligible, timer resets on positive generated threat credited to that actor against that enemy only. Movement/incoming damage do not reset; common defaults with explicit class modifiers supported. **Playtest review required:** no-distance option is provisional; consider outside attack range, outside range or LOS, broader redesign, retuning or removal if the mechanic proves unnecessary or harmful. See [THREAT-036](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 37: initial engagement
+
+User approves1 initial proximity threat to closest valid detected actor only (stable entity ID tie-break), valid hostile initiation outside detection radius, separate party engagement and individual numerical threat, and retention of zero-threat entries while participating. Friendly healing/shielding/buffs cannot pull unrelated idle enemies. Preserve existing category and atomic accounting rules. Zero-only targeting, social aggro and leashing remain open. See [THREAT-037](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 38: leash and no-target grace
+
+User approves entirely enemy-specific leash definitions, valid in-boundary alternative target selection before reset when current target escapes,15s no-valid-target grace while potentially eligible participants remain (all dead/permanently departed permits immediate reset), and valid zero-threat candidates when no valid positive-threat candidates remain. Preserve existing genuine-reset threat cleanup. Bundled evade immunity, HP restoration and return-to-idle behavior explicitly NOT approved; decide separately. See [THREAT-038](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 39: reset profiles
+
+User approves reusable configurable profiles with individual overrides. Ordinary enemies receive damage and CC during reset, regenerate1% maximum HP per second gradually, and may be reengaged by any valid hostile action. Instanced bosses default to full damage/CC immunity, no new threat, immediate full HP restoration and no reengagement until reset completes. Preserve genuine-reset threat cleanup and enemy-specific leash constraints; fresh engagement does not restore cleared threat. Exact reengagement boundary and stale delayed-effect handling remain open. See [THREAT-039](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 40: social aggro
+
+User approves independent aggro by default, configurable linked groups and active recruitment abilities. Newly recruited idle enemies start fresh with1 threat on the recruiting enemy's current valid target; no inherited threat totals or automatic recursive recruitment. Recruits may subsequently use their own recruitment abilities. Linked enemies retain independent threat tables unless explicitly overridden. Recruitment radius/types/cap/LOS configurable; preserve Wolf Howl25m/up to2/35s/hard-CC interrupt. See [THREAT-040](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 41: delayed-effect attribution
+
+User approves existing applied effects continuing after death by default with skill-specific overrides, discarding dead/departed-source threat, and fresh threat from subsequent valid surviving-effect resolutions after resurrection. Summon survival is skill-specific; surviving targetable summons retain independent threat. Ordinary reset profiles allow valid delayed effects to freshly engage; instanced boss resets invalidate old encounter effects. No banking/restoration of cleared threat. See [THREAT-041](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 42: universal threat UI
+
+User approves independently toggleable integrated nameplate threat color/state indicators, warning80%/danger95% of applicable switching threshold, separate actual aggro and forced-taunt states, one universal display mode (no tank-specific mode), selected enemy frame showing current aggro target/personal pressure, movable/resizable/hideable detailed meter hidden by default, exact threat available to all players, and Threat Disengagement status only in detailed meter. See [THREAT-042](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 43: spatial support and live modifiers
+
+User approves support eligibility through source OR recipient, with both distance and LOS satisfied by the same endpoint, collision-boundary distance, dedicated world-geometry LOS mask (actors/decorations do not block by default), live threat modifiers at each delayed-effect resolution, and recipient-based routing when original caster is distant but eligible. Preserve30m radius, deduplication, per-recipient splitting, source attribution and existing combat snapshot rules. See [THREAT-043](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 44: deterministic accounting
+
+User approves deterministic authoritative server resolution sequence,64-bit double threat precision with display-only rounding, decay-only zero cutoff strictly below0.01, existing transfer participant timers preserved/new recipient timer initialized fresh, and explicit aggro/taunt/untargetable/unstable/scripted/resetting UI states. Preserve atomic same-action resolution, zero-entry retention, strict thresholds and provisional decay review. See [THREAT-044](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 45: engagement and barrier edge cases
+
+User approves1 engagement threat on valid zero-contribution hostile attempts against idle enemies (miss/evade/immunity), no-entry engaged party fallback after valid positive/zero entries with1 seed, recruitment fallback highest valid threat then closest valid participant or no engagement, restoration of valid pre-scripted-fixate ordinary reference, and actual Mana-barrier absorbed damage included in attacker threat. Preserve existing Mana formulas and zero automatic protection-caster threat. See [THREAT-045](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 46 handover
+
+Shared threat design interview consolidated. Use [current implementation specification](THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.

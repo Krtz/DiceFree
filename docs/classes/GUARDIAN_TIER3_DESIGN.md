@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** DESIGN INTERVIEW OPEN; Guardian selected by user as first Tier III coverage evolution for Tier II Defender. No Guardian skills/stats/quest/implementation yet approved beyond class identity/lineage.
+**Status:** PAUSED for shared threat redesign after Guardian Round25 (2026-12-02). All six skill caps total150, core first-playtest progressions and Provoking Strike damage approved; actual threat source audited, revised threat proposals awaiting confirmation. Level gates, attributes, advancement and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -166,3 +166,722 @@ D. Numerical defensive Intercede redirect and personal DEF buff baseline and dur
 E. Six-skill TierIII total ~150 ranks, one per class level 1..150, standard precedent but explicit user signoff and exact distribution pending.
 
 **Documentation/design only; no Unity gameplay code or class implementation, no asset editing, builds, tests or branch merge.**
+
+
+## GUARDIAN-006 — 2026-11-27 Round 5 USER APPROVES PROVOKING STRIKE NAME, SUCCESSFUL-IMPACT TAUNT INCLUDING SHIELD ABSORPTION, RESOLVE GENERATION ON HIT
+
+### User-approved choices
+
+1. **Official skill name: PROVOKING STRIKE.** This REPLACES the Round4 temporary descriptive name "Sword Strike". The two other offered name choices (Taunting Slash and Sword Strike) are NOT selected. Its Round4 core is unchanged: a straightforward, single-target ONE-HANDED SWORD melee attack with a DIRECT PHYSICAL damage packet and single-target TAUNT. It is NOT a dash, shield charge, frontal cleave, magic spell, AoE attack or new class resource.
+2. **Taunt application: ONLY ON A SUCCESSFUL HIT, INCLUDING WHEN AN ENEMY SHIELD ABSORBS THE DAMAGE.** Accuracy/target validity is checked by the normal shared attack/hit system; an actual successful impact counts for taunt even if subsequent shield absorption makes HP damage zero. A MISS, dodge, invalid target, interrupted/cancelled strike or no connecting impact grants NO TAUNT. The target is the struck enemy only; the separate skill **Challenge** remains the Guardian's AoE taunt. Reuse existing real threat + boss/forced-target immunity semantics from Defender/Challenge rather than inventing per-class overrides. User has not yet selected exact threat amount or taunt duration for Provoking Strike.
+3. **Resolve interaction: GENERATE RESOLVE ON A SUCCESSFUL IMPACT.** The same successful sword hit that earns the taunt qualifies for a Resolve gain, EVEN IF the hit was fully absorbed by an enemy shield; it is still a connecting hit. Miss, invalid target and canceled hit produce zero Resolve. Generate one intended skill-tagged Resolve event PER activation/connected target, never one extra gain for each shield/HP processing stage, and do not create gain via mere activation without impact. The exact Resolve gain number and how it changes with purchased skill ranks remain OPEN, not assumed. Guardian retains its source Resolve0..100 pre-mitigation incoming-hit gain/standard out-of-combat decay unless separately approved; no automatic free resource on all ordinary sword basics.
+4. **Damage eligibility:** direct single-target normal Physical sword skill packet; rank-scaled raw flat and attribute coefficients should be designed under global "all coefficients scale with purchased rank" principle when numbers are approved. Per-rank raw damage, skill cooldown, weapon reach, animation windup, gear contributions, natural critical eligibility, first rank unlock and all rank gates still pending. No provisional numbers are promoted to user-approved values.
+
+### Updated locked six-concept Guardian ability roster
+
+| Skill | Current approved identity | Still open |
+| --- | --- | --- |
+| **Provoking Strike** | New one-handed sword Physical SINGLE-TARGET attack, successful hit -> taunt AND Resolve, including shield-absorbed successful impacts | Damage/rank, Resolve amount/rank, cooldown, threat and taunt duration |
+| **Challenge** | Evolved AoE taunt and substantial real enemy threat | New TierIII rank coefficients, radius, cooldown, Resolve interactions |
+| **Iron Guard** | Two-second defensive stance with pre-mitigation incoming damage storage, releases PHYSICAL centered AoE shockwave | Damage distribution/rank, AoE radius, defense buff, Resolve cost/CD |
+| **Bulwark** | Inherited Resolve-spending mitigation | Rank coefficients, protection scope, cost/CD |
+| **Hold the Line** | Guardian-specific PDEF and MDEF ally defense aura (NOT parent TierII elemental-resistance aura) | Base bonus/rank, range/stacking and self coverage |
+| **Intercede** | Stationary damage redirection from nearby ally to Guardian PLUS a Guardian DEF buff; self-cast grants self buff only without self-to-self redirection | Redirect fraction/rank, DEF buff amount/rank, duration, range, Resolve cost/CD |
+
+Normal Physical sword basic attacks remain available and TierII Defender's original six abilities remain unchanged. Guardian continues to use sword+shield and Resolve, not magic shielding, retaining the dedicated party-protection classic knight role. Advancement DefenderLv60+ -> separate GuardianTierIII Lv1.
+
+### Next Round6 recommended decisions (all proposals, NOT approved)
+
+1. **Provoking Strike initial Resolve gain**: e.g. +5 per successful impact (recommended starting playtest), +8, or +10; alternatively rank-scaling gain. Limit once per successful activation, including absorbed hits. Decide its cooldown separately or combine with first-test options (e.g. 6sec, 8sec, 10sec). Avoid implying any number already approved.
+2. **Single-target Provoking Strike taunt duration**: e.g. 2s normal forced-focus duration, or match TierII Challenge handling, with ordinary threat preserved against taunt-immune bosses. Do not conflate user-approved taunt ON HIT with an approved exact duration.
+3. **Intercede mechanics**: pick redirected damage fraction/DEF buff type and whether buff applies to Guardian self while using ally-target; self-cast continues buff-only. Resolve gain from redirected damage must not double-count same source attack.
+4. **150-rank budget**: confirm whether Guardian uses one point/class level1..150 and select skill cap distribution later; do not auto-copy 80-rank TierII Defender.
+
+**DESIGN DOCUMENTATION ONLY; no Unity gameplay changes, no code tests/builds/merges.**
+
+
+## GUARDIAN-007 — 2026-11-28 Round 6 USER APPROVES PROVOKING STRIKE MAX-RANK ENDPOINTS WITH IMPROVEMENT ON EVERY RANK
+
+### Authoritative user decision and the crucial free-text override
+
+User's submitted selections:
+1. **"Provoking Strike Resolve gain: 10 Resolve per successful hit"**
+2. **"Provoking Strike cooldown: 8 seconds"**
+3. **"Successful-hit forced taunt duration against susceptible enemies: 4 seconds; preserve ordinary threat rules"**
+4. Free-text correction **"But make it all scale into those final values. So every rank reduces cooldown untill we reach that number etc"**.
+
+**Interpret the three chosen values as MAX-RANK / FINAL VALUES, NOT rank-one constants.** This user clarification OVERRIDES the initial form's otherwise ambiguous fixed-value presentation. Guardian's Provoking Strike is an improving purchased-rank ability. Skill rank purchases increase the Resolve generated on a landed hit and the duration of forced taunt, and REDUCE the cooldown **at every purchased rank** until the final cap is reached. Do not implement 10 Resolve / 8sec / 4sec at rank1 and leave them unchanged at higher rank; do not silently treat "8 second cooldown" as a fixed all-ranks cooldown.
+
+**User-approved FINAL purchased-rank outcomes:**
+- **Resolve generation on valid successful single-target hit = 10** at maximum Provoking Strike rank (still on shield-absorbed successful impacts; misses grant0).
+- **Skill cooldown = 8.0 seconds** at maximum skill rank, with a strict cooldown decrease **on EACH rank purchase** between first and last eligible rank.
+- **Successful-hit forced-target taunt = 4.0 seconds** at maximum rank against taunt-susceptible enemies, increasing across purchased ranks; regular threat remains real and uses existing boss-immunity handling.
+- **Damage and threat contributions should scale with bought skill ranks**, consistent with global all-offensive-coefficients-scale-with-rank policy, without inventing a numeric Physical damage formula in this round.
+
+### Scaling model for later approval (PARAMETERIZED, not yet numerical)
+
+Let `R` = final maximum Provoking Strike rank, `r` = currently purchased skill rank (1..R), and interpolation `t=(r-1)/(R-1)`. **R has NOT been user selected yet**, nor have any rank-one numeric values, total Guardian150 skill-rank budget, per-rank purchase gates, cost, damage, cooldown start/refund or PvP boss exceptions. A straightforward linear first-playtest proposal, to be reviewed once cap and starts are chosen:
+
+- `ResolveOnHit(r)=G1+(10-G1)*t`, where **`G1 < 10`** and `G1` is the undecided starting Resolve amount. Fractional-resource rounding/accumulation is NOT locked, and any integer rounding scheme should preserve meaningful bought-rank benefits; don't promise integer+1 Resolve at every rank unless a suitable cap/start distribution is explicitly chosen.
+- `CooldownSeconds(r)=C1+(8-C1)*t`, where **`C1 > 8 seconds`**, with one real cooldown reduction at EVERY rank increment (avoid rounding displayed or backend cooldown to a constant 8s before max).
+- `ForcedTauntSeconds(r)=T1+(4-T1)*t`, where **`0 < T1 < 4 seconds`**; every rank contributes to gradual improvement, with exact timing precision to choose.
+- R must exceed1 for these expressions; if rank cap changes to1 (not proposed), model must be revisited rather than dividing by zero.
+- These equations are ONLY candidate interpolation between user-approved endpoints, **NOT approval of the unknown starting values, total ranks or strict linearity**; exact damage and threat curves remain open.
+
+### The approved valid hit rules still hold
+
+Provoking Strike is ONE on-demand single-target normal **Physical one-handed sword attack** with normal shared accuracy. **Successful enemy impact triggers sword damage, single-target taunt and one Resolve-generation event, even if all damage is absorbed by target shield.** Miss, invalid target, dodge or cancelled swing grants NO forced taunt and NO Resolve. A boss immune to forced-target taunts can still gain standard ordinary threat unless boss rules specifically prevent it. Challenge remains separate area taunt. No magic, extra damage packet, charge, new resource, or Shield Bash movement added.
+
+### Round 7 follow-up, all undecided
+
+1. Choose **Provoking Strike max purchasable ranks R**, with appropriate Guardian six-skill progression budget; does Guardian follow **150 ranks across class levels1..150** as earlier TierIII designs? Needs explicit user acceptance.
+2. Select **rank-one starting values** for gain `G1`, cooldown `C1` and taunt `T1`, or delegate a sensible first-playtest set, then audit every rank for strictly decreasing cooldown and improving resource/taunt.
+3. Design rank-scaled **direct Physical sword damage** (both flat and STR/VIT coefficient portions where used), actual single-target threat added and boss immune handling without falsely treating these as approved.
+4. Next after this, resolve Intercede redirect/self-defensive buff details, Hold the Line flat Physical/Magical DEF aura and Iron Guard's shockwave damage.
+
+**Documentation and design only. No Unity code, scenes/assets, builds, test changes, quest implementation or merge.**
+
+
+## GUARDIAN-008 — 2026-11-28 Round 7 USER APPROVES 150-TOTAL SKILL RANKS, PROVOKING STRIKE 30-RANK CAP AND FIRST-RANK NUMERIC VALUES
+
+### Exact acceptance and applicable interpretation
+
+The user responds **"Yes"** to the immediately preceding complete proposal:
+
+- **Provoking Strike maximum purchased rank: 30.**
+- **Provoking Strike rank 1: 5 Resolve per successful sword hit, 15-second cooldown, 1.5-second forced-target taunt duration on susceptible enemies.**
+- **Provoking Strike rank 30: 10 Resolve per successful sword hit, 8-second cooldown, 4-second forced-target taunt duration on susceptible enemies.** These maximum-rank endpoints were already approved in Round 6.
+- **Guardian total skill-rank budget: exactly 150 purchasable ranks** across its approved SIX skill concepts, earned at **one point for every Guardian class level from 1 through 150**. The other five abilities together must account for the REMAINING **120 ranks**; their separate caps, first-unlock class levels and full audited exact 150 per-rank class-level eligibility gates remain OPEN, and must NOT be imported from TierII Defender's 80-rank schedule or Assassin's 150 gate schedule.
+- The proposed **gradual rank-by-rank interpolation** between chosen first and final values is accepted as initial design direction, subject to appropriate numerical representation of Resolve increments. The user specifically wanted cooldown to reduce with every rank in Round6 and did not revoke that requirement.
+
+### Working straightforward progression, anchored to now-approved endpoints
+
+Let `r` = purchased Provoking Strike rank (integer 1..30) and `t=(r-1)/29`:
+
+- **CooldownSeconds(r) = `15 - 7*t`** = 15.0s at r1, **8.0s at r30**. This is a **continuous unrounded** cooldown reducing on EVERY rank purchase by `7/29`s (about 0.241379s/rank). Do not round at runtime to whole seconds and unintentionally create non-improving rank steps. UI may show precision consistent with other class tooltips; preserve actual numeric monotonicity.
+- **ForcedTauntSeconds(r) = `1.5 + 2.5*t`** = 1.5s at r1, **4.0s at r30**; increases every rank until 4.0. Forced target behavior applies only to taunt-susceptible enemies on a successful impact; normal threat remains even for immune bosses per ordinary threat system.
+- **ResolveRawOnHit(r) = `5 + 5*t`** =5 at r1, 10 at r30. **The endpoints and gradual progression are approved; exact integer-resource policy remains OPEN.** If Resolve can store fractional points, accumulate internally with no premature rounding and preserve exact endpoints. If Resolve storage is integer-only, agree a rounding/step scheme or another progressive reward with the user during implementation design; do NOT represent Resolve as +1 integer at EVERY rank (impossible with +5 total spread over29 upgrades) and do not claim such a user approval. The raw interpolation is a proposed first-playtest math representation, not a signed-off rounding method.
+- The skill's **direct Physical sword damage flat and attribute coefficient(s)** MUST scale with rank under project-wide offensive skill policy, but **no absolute damage numbers, formulas or cooldown cost** are selected in this round. Threat increase amount and any scaling also remain numeric questions. All skill effects require a **SUCCESSFUL, valid, single-target sword IMPACT**, including fully shield-absorbed hits, and miss/cancel yields neither forced taunt nor Resolve. Passive ordinary sword basic hits do NOT automatically receive these special skill triggers.
+
+### Six selected Guardian skills and progress remaining
+
+1. **Provoking Strike 30 ranks (CONFIRMED)**: Physical single-target one-handed sword strike; rank1->30 gain5->10 Resolve, CD15->8s, taunt1.5->4s; landed hit incl fully shield absorbed required; Challenge stays separate area taunt.
+2. **Challenge (cap OPEN)**: area taunt and real threat.
+3. **Iron Guard (cap OPEN)**: fortified 2s defensive stance storing enemy PRE-MITIGATION incoming, then centered PHYSICAL area shockwave.
+4. **Bulwark (cap OPEN)**: Resolve-driven mitigation.
+5. **Hold the Line (cap OPEN)**: nearby Guardian-specific PDEF/MDEF ally aura, distinct from unchanged TierII Defender elemental resistance aura.
+6. **Intercede (cap OPEN)**: stationary partial ally-to-Guardian incoming redirection and self-defense buff; self-target yields only buff without self-to-self redirect.
+
+**Total 150 ranks APPROVED**; **120 not yet allocated** to last five skills. No extra seventh skill, no magic shield, no new resource.
+
+### Next Guardian design interview (NOT YET USER APPROVED)
+
+Move to **INTERCEDE**, as promised immediately after Round7: determine (a) redirection percent first/max rank, (b) what Guardian-specific defensive buff grants (flat PDEF+MDEF or percent mitigation) and how it scales, (c) duration, range, cooldown and whether it spends Resolve, plus eligibility of non-Physical damage and solo self-cast. Do not assume numerical choices from source Defender's Bulwark. Later distribute remaining120 skill ranks, then calculate rank-gated ability coefficients and quest/mentor.
+
+**Documentation ONLY, not implementation. No Unity code, assets, scene edits, compilation, playtesting or branch merge.**
+
+## GUARDIAN-009 — 2026-11-29 Round 8 INTERCEDE VALUES LIKED; RESOLVE ECONOMY AUDIT BEFORE ANY COST/GAIN DECISION
+
+### User's latest instruction and sign-off scope
+
+Immediately after the Round7 full Provoking Strike progression, user responds to the Round8 first-playtest Intercede values: **"I like the values. Whether to cost or generate or be neutral in resolve we have to analyze how the current resolve economy looks! What generates resolve, what costs resolve, what is neutral, what are the values?"**
+
+Treat the following as **accepted first-playtest numeric direction, still subject to real playtests**: Intercede redirects **20% of a selected nearby ally's eligible incoming damage at rank1, increasing to 60% at its eventual maximum rank**, lasts **6s**, and has a **20s cooldown**. Casting on Guardian self grants the Guardian self-defense buff WITHOUT a self-to-self redirection loop, as already explicitly approved Round3. The protection remains stationary, with no dash and no supernatural shield spell. A **Physical and Magical Defense buff on Guardian** is consistent with the prior proposal and classic knight identity, but its precise flat DEF / coefficient, first/max rank, buff scaling, target radius and effect stacking are **NOT fixed** by this acceptance. Shielded/Physical/Magical redirected damage eligibility was proposed in prose; confirm detailed channel/packet rules separately rather than invent mechanics. Crucially user has **NOT approved Intercede's RESOLVE COST, GENERATION, OR NEUTRALITY**, nor an explicit free-spell rule. Do not silently assign any of these from other classes.
+
+### Live GitHub source audit: existing implemented TIER II Defender (NOT automatic Guardian numbers)
+
+Verified from actual committed source on `feat/verdant-wilds`:
+- `Assets/_DiceFree/Scripts/Combat/DefenderSkillCaster.cs` [source](https://github.com/Krtz/DiceFree/blob/feat/verdant-wilds/Assets/_DiceFree/Scripts/Combat/DefenderSkillCaster.cs)
+- `Assets/_DiceFree/Settings/Defender/Defender Resolve.asset` [resource profile](https://github.com/Krtz/DiceFree/blob/feat/verdant-wilds/Assets/_DiceFree/Settings/Defender/Defender%20Resolve.asset)
+- `Assets/_DiceFree/Scripts/Combat/ActorResourceController.cs` [shared resource controller](https://github.com/Krtz/DiceFree/blob/feat/verdant-wilds/Assets/_DiceFree/Scripts/Combat/ActorResourceController.cs)
+- Existing `docs/classes/DEFENDER_TIER2_DESIGN.md` [parent design](DEFENDER_TIER2_DESIGN.md).
+
+**REAL implemented resource profile:** Resolve ID `resource.resolve`, maximum100, **zero passive regeneration per second**, initial Fraction0, no resource amount per INT/SPR; fractional float values supported in `ActorResourceController`. **OUT-OF-COMBAT DECAY 1 Resolve every 3 seconds**, NO in-combat decay, using Defender's combat state and combatUntil grace. Current Resolve amount is clamped to [0,100]. Source gain logic at each eligible REAL hostile raw incoming hit BEFORE mitigation and shield absorption is `min(rollingBudget, min(12, 2+0.03*packet.raw) * (1+0.035*HoldTheLineRank))`, with an additional **rolling budget starting at12 and replenishing at12 per second up to maximum12** for received-hit generation. A miss/invalid/unrelated/friendly action doesn't produce incoming Resolve; even a fully shield-absorbed connected attack can qualify. This is an IMPLEMENTATION FACT about TIERII DEFENDER; Guard's eventual calculation not yet authored.
+
+**Actual TIERII Defender skill ledger from source (not stale earlier design candidates):**
+
+| TierII skill | Type | Base Resolve before HoldTheLine multiplier | Real cooldown | Notes |
+| --- | --- | --- | --- | --- |
+| **Shield Bash** | Generator | **+8 on successful bash hit** | **8s** | Failure/miss grants0; one target, stun/interrupt |
+| **Challenge** | Generator | **+10 once if >=1 enemy actually affected** | **15s** | Does not gain merely from empty activation; required target `TryChallenge` true |
+| **Shield Sweep** | Generator | **+5 per enemy successfully hit, max+15** | **11s** | Source counts hits; 1/2/3+ => 5/10/15 |
+| **Bulwark** | Spender | **-25 per use** | **22s** | 4s Physical and Magical damage reduction; `30% + .8 percentage points*(rank-1)` in implementation, no special hit gain lost |
+| **Iron Guard** | Spender | **-20 per use** | **22s** | 2s +500 Physical AND Magical DEF per TierII skill rank, no voluntary actions, no stored-damage retaliation in TierII |
+| **Hold the Line** | Passive modifier | **0 on its own** | Passive | Self DEF bonus, nearby elemental-resist aura; boosts BOTH incoming + skill-triggered Resolve gains by **3.5% per purchased HoldTheLine rank** (max TierII rank10 => +35%, unless input is capped) |
+| **Normal sword basic attack** | Neutral | **0** | Basic interval | `BasicConnected` marks recent combat activity but does NOT restore Resolve |
+
+**Be precise:** `Gain(amount)` used by Bash/Challenge/Sweep applies the Hold the Line multiplier and is separate from the incoming-hit rolling gain budget. The latter only throttles hostile incoming-hit gain, not explicit skill gains. TierII Challenge's success requirement on bosses may mean no Resolve if the target refuses `TryChallenge`; don't assume immune bosses always yield +10. Parent TierII skill values are actual code but **do not automatically lock them as Guardian TierIII inherited values**. User selected Guardian Challenge, Bulwark, Iron Guard and HoldTheLine identities but has NOT separately locked these skills' TierIII rank caps/costs/cooldowns/Resolve amounts/aura multiplier.
+
+### What changes when Defender evolves into Guardian (confirmed vs open)
+
+**Confirmed Guardian generator:** `Provoking Strike` on successful single-target sword impact (including fully enemy-shield absorbed), **+5 Resolve at purchased rank1**, rising to **+10 at rank30**; cooldown **15s->8s** with every purchased rank improving cooldown; taunt **1.5s->4s**. The source `ActorResourceController` internally supports fractional float Resolve, so interpolated `5+5*(r-1)/29` need NOT round away the upgrades. First-level and final values are USER-approved; exact point-display rounding still a UI issue. This skill **REPLACES** Guardian's access to the Defender Bash and Sweep as explicitly rejected inherited skills; no automatic +8 Bash / +5..15 Sweep income in TierIII Guardian. Damage and threat coefficient formulas still OPEN.
+
+**Other Guardian effects not yet resource-priced:** retained Challenge may have generation similar to TII (+10 on affected enemies) but that numeric amount is NOT yet signed off for Guardian. `Bulwark` and `Iron Guard` are retained Resolve-SPENDERS in identity, but their TIERIII exact costs/cooldowns have NOT been locked. `Hold the Line` is a PDEF+MDEF ally aura in Guardian rather than the parent's elemental-resistance aura; whether it retains the parent +3.5%/rank Resolve-gain multiplier is OPEN (do not assume). Ordinary sword basic attacks currently no explicit Resolve gain. New `Intercede` resource effect is explicitly DEFERRED until economy review.
+
+### Quantified economy sanity checks (DESIGN ANALYSIS, NOT locked Guardian prices)
+
+- Parent TierII maximum cooldown-limited SKILL income, if EVERY relevant attack hits and Challenge affects an enemy, BEFORE passive modifier: Bash `8/8=1.00 Resolve/s`, Challenge `10/15=0.67/s`, Sweep `15/11=1.36/s` with 3+ targets (or `5/11=.45/s` for a single target). Combined **3.03/s multi-target** or **2.12/s single-target**, EXCLUDING hits received. Repeated full spending of Bulwark `25/22=1.14/s` and Iron Guard `20/22=.91/s` is **2.05/s**. This describes theoretical continuous scheduled casts, not guaranteed playtime.
+- Guardian with a full-rank Provoking Strike `10/8=1.25/s`, and **IF** Guardian Challenge retains TierII-style +10/15s `=.67/s`, would earn about **1.92 Resolve/s from active skills before incoming hits**. **IF** Guardian Bulwark and Iron Guard also retained their TierII cost/CD `25/22+20/22=2.05/s`, then firing both spenders on cooldown would slightly OVERSPEND by **.13/s** with no enemy attacks. At rank1 Provoking Strike yields `5/15=.33/s` instead, further reducing early passive income. These assumptions have NOT been user-approved as TierIII skill numbers, but reveal a structural issue: losing two generator skills makes Intercede's price more sensitive.
+- An unmodified incoming hostile attack of raw100 yields `2+.03*100=5` Resolve before any passive gain factor, subject to budget. One such attack **every3s** supplies about **1.67 Resolve/s** on average, easily changing the above deficit into surplus. At raw300, nominal +11 for a single eligible hit if the rolling budget is available. If Guardian itself isn't getting hit, that stream disappears.
+- Pricing Intercede at e.g. **20 Resolve per20s cooldown** (a hypothetical, NOT APPROVED) adds up to **1.00 Resolve/s additional resource spending**, making fast emergency use or casting self-protection at zero Resolve harder; exactly when protecting a vulnerable ally matters, the tank may have less resource because enemies attacked the ally instead. It would consume resources that also power Bulwark and Iron Guard.
+- Giving Intercede e.g. free +10 on activation (also hypothetical, NOT APPROVED) adds `0.50 Resolve/s` and invites solo self-cast Resolve farming on cooldown, in tension with the user's classic disciplined tank identity. **Zero direct cost and zero direct generation** is designer's initial recommendation, not a user approval.
+- **Incoming redirected damage may itself be eligible for legitimate incoming-hit Resolve** when the redirected share actually strikes the Guardian. If allowed, account for the transferred share once, using qualifying pre-mitigation raw damage for Guardian and the shared incoming-hit budget; DO NOT duplicate a gain for the original ally hit, interception and Guardian mitigation, and DO NOT create gain from self-targeted Intercede alone. Exact damage transfer order (before/after ally mitigation and target shields), enemy hit ownership and Resolve eligibility need deliberate design/engine review. This potential indirect resource income distinguishes a directly *neutral skill activation* from its combat consequences.
+
+### Recommendation, deliberately NOT a final decision
+
+**Favor Intercede costing 0 Resolve and granting 0 Resolve DIRECTLY upon activation**, with any actual REDIRECTED hostile damage able to earn normal incoming-hit Resolve on Guardian under the normal single-source/budget safeguards. This maintains an emergency-accessible party-protection button and a useful self-cast 6s/20s defensive buff when Resolve is low, without free farming by activating alone. But **do not classify Intercede officially as neutral until user explicitly chooses it**. Alternatively if a cost is desired after playtesting, start with a small fixed cost (~5-10, not20-25), but still no automatic gain on activation.
+
+Next questions: Should **Challenge** remain a Guardian Resolve generator at +10 as in TII? Should Guardian **Hold the Line** retain passive Resolve generation amplification? Both shape final net economy. And should Intercede redirect BOTH Physical and Magical channels (suggested previously) with normal premitigation single-count rules? Precise Intercede DEF buff coefficients, max ranks and damage redirection interaction remain for later rounds.
+
+**No Unity implementation, class assets, tests, compilation, deployment or branch merge; documentation only.**
+
+## GUARDIAN-010 — 2026-11-29 Round 9 USER APPROVES INTERCEDE'S DUAL RESOURCE BEHAVIOR AND RETAINING CHALLENGE RESOLVE GENERATION
+
+### Authoritative exact user response
+
+User states: **"I agree, no up front resolve cost. Redirected damage gives resolve. But I would also add that self casting intercede gives increased resolve generation from damage taken, scaling with rank. Make the increased resolve gain % match the redirected damage %. I think we should keep the challenge resolve generation."**
+
+This is the **latest authoritative decision** and explicitly settles the previously open Intercede cost/direct-generation and Challenge generator choices raised in GUARDIAN-009, without approving unrelated skill numbers.
+
+### Intercede resource model: USER APPROVED
+
+- **Zero upfront Resolve activation cost** in BOTH ally-targeted and self-targeted modes. No startup spending check or requirement to have nonzero Resolve to save an ally.
+- **Zero immediate Resolve grant from simply activating the skill**, in either mode. No free resource farming by self-casting at rest.
+- **Ally-targeted Intercede:** Guardian remains stationary and redirects the user-approved **20% of selected nearby ally's eligible incoming hostile damage at first purchased Intercede rank, scaling to 60% at maximum Intercede rank** onto Guardian. Redirected damage **DOES GENERATE RESOLVE for Guardian as a genuine incoming hostile hit**, using the underlying pre-mitigation incoming-hit Resolve rules, actual eligible redirected raw portion, and existing budget/cap rules. Credit **one qualifying Guardian incoming hit per transferred damage packet**, not duplicate resource for the original ally hit, transferred packet, shield absorption and post-mitigation HP loss. A reflected/retransferred or self-damage packet must not recursively trigger Intercede again. Guardian also receives the previously approved defensive buff in ally-target mode.
+- **Self-targeted Intercede:** No self-to-self transfer and no duplicated self-damage. Guardian gains the standard self-defense buff **PLUS an increased Resolve-generation percentage from actual qualifying damage received** for Intercede's 6-second duration. The **bonus percentage equals the ally-target damage-redirect percentage AT THE SAME PURCHASED INTERCEDE RANK**. Thus **+20% incoming-hit Resolve generation at Intercede rank1** and **+60% at Intercede maximum rank**, progressing using the same rank-scaling curve as damage redirection (not two independently adjustable curves).
+- **Example before other bonuses and budget:** An incoming hostile packet otherwise awarding 5 Resolve would award 6 Resolve at rank1 self-cast (5*1.20), or 8 Resolve at Intercede maximum self-cast (5*1.60), subject to the same incoming-hit rolling budget, resource cap100, and eventual passive stacking policy. Nothing is generated when no hostile hit connects.
+- **Only SELF-CAST mode grants the extra +20%-to-60% self incoming-gain modifier** under the user's explicit wording. Ally-cast mode generates Resolve through genuine redirected incoming hits but does not separately apply the self-cast Resolve-gain modifier to every hit unless separately approved. Both modes retain Guardian personal PDEF/MDEF defensive buff; numerical buff strength and rank scaling remain OPEN.
+- **Intercede baseline values affirmed as accepted first-playtest targets** in Round8 and not changed by this response: duration **6 seconds**, cooldown **20 seconds**, single nearby ally targeting or self-target; damage redirection **20% rank1->60% maximum Intercede rank**. Neither new mobility/dash nor magical shields are involved. User has not selected the Intercede **maximum purchased rank**, exactly how intermediate ranks interpolate (smooth linear is reasonable pending cap), what range/line-of-sight to use, DEF buff magnitude, or redirected-damage interaction with all channel/shield layers.
+
+### Challenge generator retained: USER APPROVED
+
+- **Guardian Challenge remains a RESOLVE GENERATOR** rather than being made a free neutral taunt or a spender. In continuity with the source `DefenderSkillCaster.CastChallenge` and the user's "keep the challenge resolve generation" after the source-grounded economy audit, retain the **existing +10 Resolve ONCE per activation when at least ONE enemy is actually successfully affected**, not +10 per enemy; grant 0 on ineffective/no-target casts. This is a retained generator baseline, with any Guardian-specific rank-scaling changes needing explicit future design. The known source TierII Challenge cooldown **15 seconds** is an implemented predecessor reference, not a newly approved Guardian TierIII cooldown, and its duration/threat coefficients/ranks remain OPEN.
+- Avoid classically broken cases: a boss that refuses forced-target taunt may still receive ordinary threat under normal threat semantics, but whether `TryChallenge` counts as a successful affected enemy for +10 is an existing resolver/AI edge case requiring implementation inspection or later specific rule; don't award +10 on a totally ineffective empty cast.
+
+### Resolve economy and stacking safeguards still to decide
+
+- Baseline Guardian Resolve **0..100**, starts0, OOC decay1 every3s, no passive per-second regen. Incoming valid hostile hit generation source currently used by TierII Defender is `min(12, 2+0.03*rawIncoming)` pre-mitigation, with shared rolling budget max12 replenished12/s; potential HoldTheLine passive incoming/skill multiplier is still to be determined for **Guardian**.
+- Self-targeted Intercede's increased incoming-hit Resolve should be evaluated as a modifier of the **normal single incoming-gain event**, not a new separate grant that bypasses throttling. The order and combination with Guardian Hold the Line gain multiplier remain **OPEN**, as does the exact parent-style shared rolling budget interaction. The user approved the extra +20%..+60% and real redirected gain, not any cap bypass, unlimited tick farming or new infinite Resolve engine.
+- The actual `ActorResourceController` stores float values, so fractional gains can be preserved internally, while tooltip representation/rounding are later UI decisions.
+- **Do not add Intercede's gain modifier to Guardian's own Provoking Strike or Challenge active skill income** based only on this instruction. User specified "increased resolve generation from DAMAGE TAKEN", not all sources or free casts. For example, self-casting does NOT automatically change Provoking Strike's rank1->30 gain5->10 or Challenge's +10 skill-triggered generation.
+- Both physical and magical redirect eligibility were suggested earlier but not expressly resolved here; source tracking and damage-transfer stage must avoid damage duplication. Redirection must be safe under armor, damage reduction, protective shields, and boss attacks before approving implementation.
+- **Guardian Hold the Line generating additional Resolve as in TierII Defender remains an OPEN explicit decision.** It is not assumed that Guardian inherits +3.5% per purchased rank just because Challenge's +10 generator is now retained. Guardian Bulwark and Iron Guard are still spenders in identity, with numerical TIII costs/ranks/cooldowns not yet fixed. Other Guardian skill rank cap allocations (150 total, Provoking Strike30, remaining five sum120) remain OPEN.
+
+### Next design focus
+
+Review `Hold the Line` Guardian passive Resolve amplification (retain source-inspired scaling, replace with personal PDEF/MDEF only, or tune smaller), how its bonus stacks with self-cast Intercede on incoming-hit Resolve, plus Intercede rank cap, exact PDEF/MDEF buff at rank1/max, and redirect packet/mitigation order. **Do NOT assign new values without user approval.**
+
+Documentation only; no gameplay/Unity changes, build, testing, branch merge or deployment.
+
+## GUARDIAN-011 — 2026-11-30 Round 10 USER APPROVES RETAINING DEFENDER HOLD THE LINE RESOLVE-GENERATION SCALING, PLAYTEST FIRST
+
+### Exact user decision and what it overrides
+
+Asked whether Guardian Hold the Line should retain a passive Resolve-generation bonus from the implemented TierII Defender, versus focus entirely on Physical/Magical Defense, and whether to cap that bonus around +25%, user replies **"Retain it, it's fine! And if it's not we fix it later"**.
+
+**USER APPROVES RETAINING THE EXISTING DEFENDER HOLD THE LINE RESOLVE GENERATION MODIFIER AT +3.5% PER PURCHASED HOLD THE LINE SKILL RANK** for the separate TierIII Guardian evolution, with first-playtest tuning allowed later. This expressly **rejects automatically reducing/capping it to the designer's proposed +25% maximum now**. Do not silently clamp to +25%, substitute a constant +3.5% total, or remove this income multiplier when changing Guardian's aura to PDEF/MDEF.
+
+### Guardian Hold the Line approved behavior
+
+- **Resolve-gain factor from Hold the Line at purchased rank rH:** `HoldTheLineResolveFactor(rH) = 1 + 0.035*rH` (where rH = Guardian's purchased Hold the Line rank). Rank0 has no passive factor. Applies to eligible Resolve gains in the same scope as the *implemented TierII* `DefenderSkillCaster.ResolveGainFactor`: both **qualified incoming PRE-MITIGATION hostile damage** generation (including legitimate redirected damage while ally-targeted Intercede is active) and **skill-tagged Resolve generation** such as successful Provoking Strike and effective Challenge. A shield-absorbed valid enemy impact still counts per existing hit rules. The multiplier acts on generation, **not** max Resolve100, spending costs, cooldowns or outgoing skill damage.
+- Guardian version of **Hold the Line's party aura grants Physical Defense AND Magical Defense**, not original TierII Defender's elemental resistance aura, as separately approved Round3. The normal parent TII Defender implementation/elemental-resistance aura remain unchanged.
+- **No final Guardian Hold the Line skill rank cap yet.** The scaling is per purchased rank, regardless of cap when selected. As **illustrations, not rank-cap approvals**, r1 -> +3.5%, r5 -> +17.5%, r10 -> +35%, r15 -> +52.5%, r20 -> +70%. Do not impose TII Defender cap10 automatically; Guardian has **150 total rank purchases**, Provoking Strike cap30, remaining five caps sum120 still unallocated.
+- Preserve the **existing incoming-hit rolling gain budget** concept (TierII max12 budget restored12/s, resource overall0..100), no per-hit/DoT exploit. Preserve source amplification of **explicit skill gains** independently of incoming-hit throttle, not multiply the timer itself. Exact Guardian reuse of source numeric budget and status ordering still requires final Guardian combat balance/implementation review.
+- **Intercede ally cast:** 0 activation Resolve, redirect actual eligible hostile damage (20% rank1 to60% at max Intercede rank, 6s duration/20s CD) to Guardian, and **that incoming damage earns Resolve** and qualifies for Hold the Line's generator multiplier, subject to normal budget/caps. No double credit.
+- **Intercede SELF cast:** 0 activation Resolve, no self-to-self redirection, Guardian self-defense buff plus **extra incoming-hit Resolve-generation modifier +20% at Intercede rank1 to +60% at cap**, matching its damage-redirect percentage at the same rank for 6s. Both the Hold the Line factor and self-cast Intercede modifier are USER APPROVED, but their exact stacking/combination (multiplicative `(1+.035*rH)*(1+pI)` versus additive `1+.035*rH+pI`) is **NOT YET explicitly selected**, so do not claim one was voted upon. Neither choice should bypass the established rolling incoming-hit budget or resource cap. The Intercede self-mode modifier applies only to actual incoming damage, **not** Provoking Strike or Challenge tagged gains.
+- **Challenge retains +10 Resolve ONCE on a truly affected hostile target** (source TII behavior; not +10 per enemy), and Provoking Strike retains user-approved +5..+10 on hit across30 ranks, before Hold the Line amplification. TierIII costs/ranks/cooldowns for other skills still require design. Passive does not grant Resolve when nothing eligible happens.
+
+### Playtest stance and next design items
+
+User explicitly prefers **retaining the known +3.5%/rank bonus now and rebalancing later only if empirical playtesting warrants it**, rather than spending another design round nerfing it preemptively. Keep the bonus visibly tunable through skill rank.
+
+Continue with **INTERCEDE rank cap** and **Guardian's flat PDEF/MDEF buff at first and final rank** (self-target and ally-target behavior already approved), **range/damage transfer order**, and eventually finalize **Hold the Line / self-Intercede stacking order** and per-Guardian source burst-budget treatment. Do not silently approve any numbers not submitted.
+
+**Documentation only: no Unity C#, skill assets, builds/tests, quests, class stats, merges or deployments.**
+
+## GUARDIAN-012 — 2026-11-30 Round 11 USER APPROVES 20-RANK INTERCEDE AND DEFENSIVE VALUES AS FIRST-PLAYTEST TARGETS
+
+### Exact user signoff
+
+User responds **"Looks good for now, untill it's playtested"** to the explicit proposed Round11 Intercede table: 20 maximum purchased ranks, redirection20% at rank1 to60% at rank20, self-target incoming-damage Resolve generation bonus+20% to+60%, **+100 to+500 FLAT Physical Defense AND +100 to+500 FLAT Magical Defense** on Guardian, 6-second duration and 20-second cooldown at both first and maximum rank. The proposal stated that the personal defense bonus applies in BOTH ally-target and self-target modes and that scaling values improve with rank. Treat all of the above as **USER-APPROVED FIRST-PLAYTEST targets, explicitly changeable after empirical tests**, not irrevocable end-state balance.
+
+### CURRENT USER-APPROVED INTERCEDE ABILITY (max20 ranks)
+
+| Mechanic | Intercede rank1 | Intercede rank20 (cap) |
+| --- | ---: | ---: |
+| Redirect eligible damage from selected nearby ally toward Guardian when targeting ally | 20% | 60% |
+| **Self-cast only:** increased incoming-hit Resolve-generation percentage from damage personally taken | +20% | +60% |
+| **Personal Guardian FLAT Physical Defense** (+PDEF) while active, independent of selected ally | +100 | +500 |
+| **Personal Guardian FLAT Magical Defense** (+MDEF) while active, independent of selected ally | +100 | +500 |
+| Duration, regardless of targeting mode | 6 seconds | 6 seconds |
+| Cooldown, regardless of targeting mode | 20 seconds | 20 seconds |
+| Resolve upfront cast cost; direct grant on pressing button | 0 / 0 | 0 / 0 |
+
+- Intercede is **stationary**; cast on ONE nearby qualifying friendly or self. **Ally mode** redirects a fraction of genuine hostile incoming damage to Guardian and gives Guardian the PDEF+MDEF buff. The transferred portion grants Guardian the normal eligible incoming-hit Resolve **ONCE**, based on actual qualified incoming premitigation damage and subject to normal rolling budget/resource cap, not by pressing the button.
+- **Self-cast mode** grants Guardian the SAME PDEF+MDEF personal buff and temporarily boosts the Resolve produced by REAL incoming hostile damage by the matching rank-specific redirection percentage (20%..60%), **WITHOUT any self-to-self damage redirection**. This bonus does not increase tagged Provoking Strike / Challenge skill-triggered generation or give free Resolve merely for activation.
+- **Approved same-percent linkage:** at every Intercede purchased rank the self-target incoming-hit Resolve bonus percentage is EQUAL to the ally-target damage-redirect percentage. Never independently change these two without user discussion.
+- **First-playtest simple interpolation** for `r=1..20`, `t=(r-1)/19`: `redirectFraction(r)=0.20+0.40*t`; `selfCastIncomingResolveBonus(r)=redirectFraction(r)`; `personalFlatPDEF(r)=personalFlatMDEF(r)=100+400*t`. These straightforward continuous formulas preserve the agreed endpoints and provide rank-by-rank improvements. Float/fractional defense handling and tooltip rounding should follow shared engine standards; do not make a rank purchase a no-op due to premature integer rounding. **Duration=6s and cooldown=20s deliberately remain constant** because user approved same values at r1 and r20; do NOT invent a duration increase/CD decrease for Intercede.
+- Guardian personal PDEF and MDEF bonuses are **FLAT DEF STATS** passed into existing Physical/Magical Defense mitigation, NOT +100% to+500% reduction, not a magical shield pool. Only Guardian receives this Intercede defense buff. The ally benefits via redirected share; no separately promised +PDEF/MDEF Intercede buff on the ally.
+- Continued stacking/context: Guardian Hold the Line's **+3.5% Resolve generation PER purchased HoldTheLine rank**, affecting qualified incoming and tagged skill gains, remains USER APPROVED without arbitrary +25% cap. Self-Intercede's +20%..+60% applies **only to incoming-hit Resolve** and affects one legitimate incoming gain calculation; **multiplicative versus additive stacking with Hold the Line remains OPEN**. Budget/cap and no-double-credit safeguards persist.
+- **Detailed packet transfer order still OPEN**: exact timing relative to original ally's DEF, Guardian's DEF, elemental resistance, damage shields, source attribution and reflect/transfer loops. Intercede applies to intended valid enemy damage, but exact eligible channels (Physical/Magical) and target-range/LoS/cancel mechanics still need technical design; no accidental duplication. The 6s duration and20s CD are FIRST PLAYTEST targets, not already implemented in Unity.
+
+### Guardian rank-budget update: 150 total
+
+- **Provoking Strike: 30 ranks user approved** (rank1->30 +5->10 Resolve on hit, CD15->8s, taunt1.5->4s; Physical sword damage coeffs pending).
+- **Intercede: 20 ranks user approved this round** (confirmed full table above).
+- **Exactly 100 rank purchases remain to allocate** among the other **FOUR** Guardian skills: **Challenge, Iron Guard, Bulwark, Hold the Line**. These four individual rank caps, first-unlock class levels and complete 150-class-level purchase eligibility schedule remain unapproved. Do not copy Assassin/Defender progression, invent a rank budget, or add arbitrary skill slots.
+
+### Next design focus, NOT YET APPROVED
+
+1. **Intercede range** (e.g. 5m vs 8m), line-of-sight requirements and whether target must stay in range for the entire 6s.
+2. **Intercede redirect damage pipeline**: fraction of premitigation hostile damage vs mitigated damage, Guardian mitigation order; shield and boss interaction; avoid damage/resource duplication.
+3. **Choose stacking** of Guardian HoldTheLine and self-Intercede Resolve gain modifiers as multiplicative or additive, respecting source rolling budget.
+4. Allocate the remaining100 purchased skill ranks and balance **Challenge, Iron Guard, Bulwark, Hold the Line**, followed by direct Physical damage coefficients and exact class-level skill-gate schedule.
+
+**Documentation/design only: NO Unity code, class implementation, assets, test runs, merges or deployment.**
+
+## GUARDIAN-013 — 2026-11-30 Round 12 USER APPROVES INTERCEDE PRE-MITIGATION RAW DAMAGE SPLIT
+
+### Precise user decision, following Round11
+
+Asked whether Guardian Intercede should split damage **before or after the ally's mitigation**, with explicit example "against a 1,000-damage attack at 60% Intercede: 600 raw damage is redirected to Guardian, then reduced by Guardian's own defenses; 400 raw remains on ally, reduced by ally's own defenses; Guardian earns Resolve from redirected incoming hit, subject to normal limits", user responds: **"Sounds good with Pre-mitigation split"**. **PRE-MITIGATION SPLIT IS NOW USER-APPROVED.** Do not recast Intercede as moving the ally's already-mitigated HP damage or copy the final damage from the ally to Guardian.
+
+### Canonical ally-target Intercede damage transfer
+
+Let a single valid incoming hostile **raw damage packet** with magnitude `D >= 0` target a protected nearby ally while ally-target Intercede is in its active 6-second window. Let `p(r)=0.20+0.40*(r-1)/19` be the already accepted first-playtest ally-target redirect fraction with Intercede purchased rank `r=1..20`. Once the incoming attack has resolved its own eligibility/accuracy, **but BEFORE target Physical or Magical Defense, elemental resistance, damage reduction and barrier/shield HP absorption**, partition the packet's raw magnitude:
+
+- **Ally raw share = `(1-p(r))*D`**, resolved for final damage through **ALLY's own** Physical/Magical Defense as determined by source packet channel, elemental resistance, own mitigation modifiers and barriers, as appropriate.
+- **Guardian raw share = `p(r)*D`**, resolved for final damage through **GUARDIAN's own** matching-channel Physical/Magical Defense, elemental resistance, mitigation modifiers and barrier absorption. During Intercede, Guardian also holds the ability's independently approved **+100..+500 FLAT PDEF and MDEF personal buff** in either cast mode, so that buff can mitigate the Guardian's redirected raw share. The Guardian's armor, NOT the ally's armor, determines mitigation of redirected raw share.
+- **Example rank20:** hostile raw1,000 with p=.60 => **600 raw to Guardian, 400 raw to ally** before EACH resolves personal mitigation. The result is **NOT necessarily600 lost Guardian HP /400 lost ally HP** since defenses, resistance and shields alter the actual HP losses separately. The split preserves raw allocation `600+400=1,000` without creating or destroying source raw damage, but post-defense combined HP damage may differ from unsplit damage; that is intentional.
+- Carry over the incoming hostile packet's original **damage channel, elemental tag, source attribution and applicable action context** to both branches where compatible with the game's shared packet system. This is a **single original successful hostile attack** with split consequences, not two new attack rolls or two independent new critical hit rolls. Do not have the Guardian share inherit an ally's mitigated outcome or accidentally run its mitigation twice.
+- **Resource credit:** Guardian's genuine redirected eligible incoming raw share qualifies for **the normal incoming-damage Resolve gain ONCE** as already explicitly user approved Round9. Resolve is calculated from the Guardian share before Guardian's mitigation/shields and under the same burst/time budget, Hold the Line passive +3.5%/rank gain multiplier and total Resolve cap100. Do not award extra Resolve for processing the ally share, original full packet, Guardian shield absorption or final HP loss. No Resolve is earned simply by casting Intercede or if no eligible hostile damage arrives. A fully shield-absorbed eligible Guardian share still qualifies as a connected incoming hit.
+- **Self-cast unchanged:** Intercede on self redirects NOTHING, applies personal flat Physical/Magical DEF buff (+100..+500 across20 ranks), plus temporary increased incoming-damage Resolve gain +20%..+60% linked to Intercede rank; activation still costs0 and grants0. The buff lasts6s with20s cooldown in either mode.
+- This pre-mitigation split follows the **user-approved high-level design**. Precise low-level ordering relative to e.g. critical action resolution, offensive penetration snapshots, damage-over-time tick ownership, hit-reactive statuses, defensive blocks/reflects, ally death, simultaneous overlapping transfers, or barriers with custom resource ratios must be reconciled with engine combat pipeline **WITHOUT silently adding double hits, double crits, recursively re-intercepted packets or double proc/Resolve events**. Special-case shield handling and whether all Physical/Magical/elemental/DoT packet kinds are eligible remain **OPEN** until specifically designed/tested. Intercede targeting radius/LoS and whether target must stay in range for the duration are also OPEN. Do not claim these are decided by "pre-mitigation" alone.
+
+### Existing approved first-playtest Intercede values are unchanged
+
+- **20 ranks**; p20% at rank1 to60% at rank20; linked self-cast Resolve bonus same percentage; Guardian personal flat PDEF+100->+500 and MDEF+100->+500; duration6s, CD20s; zero activation Resolve cost and direct grant.
+- Guardian Hold the Line +3.5% per rank Resolve-generation modifier is retained without preemptive +25% cap, Challenge remains +10 Resolve once per truly effective AoE taunt, Provoking Strike30 ranks +5->+10 Resolve on landed Physical sword hit (including shield absorption).
+- Guardian TierIII total150 rank purchases, **50 allocated** (ProvokingStrike30 + Intercede20); remaining **100 ranks** unallocated over Challenge, Iron Guard, Bulwark and Hold the Line.
+- Exact additive/multiplicative stacking between Hold the Line and self-cast Intercede's incoming-hit Resolve-generation bonuses remains OPEN, as do the exact Guardian spender costs and rank caps.
+
+### Next design round suggestions (NOT USER-APPROVED)
+
+1. Decide **Intercede ally range** (e.g. same5m as Defender aura versus an independent8m reach), whether it requires line of sight, and whether out-of-range movement occurs under global settings or cast simply fails.
+2. Decide whether protection **snapshots eligible target for full6s when cast** or only continues while Guardian/ally remain in range; ensure predictable combat feel.
+3. Choose how **Hold the Line bonus and self-cast Intercede Resolve-gain increase stack**: multiplicative or additive, always respecting incoming 12-point rolling budget and total resource cap.
+4. Proceed to remaining100 skill ranks across Challenge, Bulwark, Iron Guard, Hold the Line and damage/defensive numeric tuning.
+
+**DOCUMENTATION ONLY. No Unity code, asset, class implementation, builds, tests, quest changes, merge or deployment.**
+
+## GUARDIAN-014 — 2026-11-30 Round 13 USER APPROVES 12m DEFENDER + GUARDIAN AURAS AND 10m INTERCEDE CAST RANGE
+
+### Exact user directive
+
+User: **"I think both the defenders aura and guardian aura should be like 12m. And intercede should have like 10m cast range"**.
+
+**NEW AUTHORITATIVE FIRST-PLAYTEST RANGES** (supersede prior 5m Defender Hold the Line shared-circle range and all previously open Guardian Hold the Line / Intercede cast-range questions):
+
+1. **TierII Defender's Hold the Line ally aura is 12 meters radius centered on Defender**, rather than the historical 5 meters. This is the existing ELEMENTAL RESISTANCE aura (+1 percentage point per rank to every element), NOT a redesign of it into Guardian's PDEF/MDEF aura. Original stacking strongest overlapping same-identity Defender aura and allied-target eligibility remain unchanged.
+2. **TierIII Guardian's Hold the Line ally aura is 12 meters radius centered on Guardian**, with the Guardian-specific previously approved **Physical Defense AND Magical Defense** support (NOT TierII elemental-resistance aura). Guardian self-inclusion, exact PDEF/MDEF per rank, other allied-target eligibility and overlap/stacking details remain to be finalized; do not copy Defender's elemental aura.
+3. **Guardian Intercede CAST/INITIAL TARGET ACQUISITION range is 10 meters**, reaching one eligible nearby ally from Guardian's position at activation; self-cast remains explicitly legal and does not have a meaningful distance check. It remains stationary, no dash/gap closure specified; rank20/20%->60% premitigation damage split, personal +100->+500 PDEF/MDEF, selfcast incoming Resolve gain +20%->+60%, duration6s, cooldown20s and 0 Resolve upfront unchanged. **Only initial cast range is now locked**. Whether line of sight is required, global out-of-range Move Into Range vs Do Nothing applies, and whether the ally must REMAIN within10m for the full6s are NOT decided by this answer. Do not silently add an unapproved tether, cancellation, chase, LoS requirement or permanent effect-after-range rule.
+4. **Preserve Defender's previously authored SHARED Hold the Line / Shield Sweep ALLIED RECIPIENT radius relationship.** Original TierII Defender design says Shield Sweep's PDEF/MDEF **ALLY BENEFICIARY CIRCLE is identical to Hold the Line aura's circle**, so under the newly approved12m aura baseline the TierII Shield Sweep protection should also reach allied recipients within12m, including self. This is the DIRECT consequence of the earlier user-approved same-radius relationship, **not an increase to Shield Sweep's ENEMY HIT CONE**. The Shield Sweep frontal hostile-damage radius/hit cone, duration4s, ranks, effect formula and max-five affected hostile counts stay unchanged.
+5. **Do not increase Defender Challenge enemy-taunt radius to12m just because its historical Unity source shares a constant with the aura**, and do not alter its 5m Shield Bash charge reach. TierII Challenge currently targets enemies at `SelectHostiles(AllyRadius,false)` and the implemented `AllyRadius=5f`; the user's new request names **AURAS**, not Challenge. Keep Challenge AoE radius at its existing baseline unless user separately approves a change. Guardian Challenge radius is still a separate OPEN design value.
+
+### Verified current Unity source, future implementation precaution
+
+The current committed TierII Defender code in `Assets/_DiceFree/Scripts/Combat/DefenderSkillCaster.cs` defines `AllyRadius=5f`, and reuses it across `Protects(ally)` (elemental-resistance aura AND Shield Sweep recipients), `CastChallenge()` hostile target selection and `EarlySkillVfx` display. The source also has `BashRange=5f` and separate `SelectHostiles(3.3f,true)` for Shield Sweep enemy cone. **Do NOT blindly change `AllyRadius=5f` to `12f` in gameplay code**, because doing so also changes Challenge AoE targeting and radius unintentionally. At implementation, split independent constants/named configuration: e.g. `SupportAuraRadius=12f`, `ChallengeRadius=5f` (current source baseline), `BashRange=5f` unchanged, `ShieldSweepEnemyConeRadius=3.3f` unchanged, and `IntercedeCastRange=10f` in new Guardian code. Match Shield Sweep buff visuals and effective range to12m, keep Challenge enemy-target VFX at its own radius and ensure aura visualization scales correctly. **These are implementation instructions only; NO Unity source is changed by this documentation round.** The current playable Defender remains 5m until implemented. The source is not proof of the user-approved new effective runtime radius.
+
+### Open questions for next design discussion
+
+- Once ally-target Intercede is cast within10m, should its6s effect **persist if the protected ally moves out of range** (recommended for predictable protection), or **cease/tether if distance exceeds10m**? This has NOT been approved.
+- Should Intercede require actual line of sight and/or obey the shared out-of-range auto-approach setting? Unapproved.
+- Whether BOTH Physical and Magical packet types and DoTs trigger redirect, and how special shields/procs are resolved across the approved PRE-mitigation split.
+- How Guardian Hold the Line's +3.5% Resolve generation per purchased rank STACKS with selfcast Intercede bonus on actual damage taken, plus exact Guardian Hold the Line PDEF/MDEF per rank and eventual skill-cap distribution (150 total, ProvokingStrike30, Intercede20, other four remaining100).
+
+**Design-only change. TierII Defender parent gameplay implementation remains at5m until later development; no Unity code, builds/tests, merges or assets modified in this round.**
+
+## GUARDIAN-015 — 2026-11-30 Round 14 USER APPROVES FULL SIX-SECOND INTERCEDE PROTECTION AFTER ALLY LEAVES 10m CAST RANGE
+
+### Authoritative choice
+
+After Guardian Round13 established **10m initial ally-target casting range**, user chooses **Option A** explicitly: **"Persist for the full six seconds regardless of subsequent distance"**.
+
+**NOW CONFIRMED:** Ally-target Intercede performs the **10-meter valid-target distance check when initially casting**, then grants that selected ally the **full SIX-SECOND protection window** without requiring them to stay near Guardian. If the ally moves outside10m, even well beyond it, the existing Intercede link and redirection continue for the rest of the six seconds. **Do not end, pause, weaken, recheck, or otherwise cancel active ally protection based only on subsequent Guardian/ally distance.** This supersedes any earlier suggestion of a 10m continuous tether or pause-and-resume mechanic.
+
+- At activation, the Guardian is stationary and must acquire ONE eligible ally within10m (or self, for which a distance check is inapplicable). The skill has an unchanged **20-second cooldown** and **zero Resolve upfront cost**. Do not silently add dashing, pursuit or a free beyond-range start.
+- After valid ally-target cast, **snapshot the selected beneficiary identity** for the full6s. The redirect fraction is determined by the purchased Intercede rank: first-playtest **20% at rank1 ->60% at rank20**. Any eligible incoming hostile raw damage packet striking that beneficiary is split **BEFORE defenses** into ally raw `(1-p)*D` and Guardian raw `p*D`, regardless of how far apart the two have subsequently moved. Each character applies their own mitigation/shield layers to their raw share.
+- Guardian earns legitimate incoming PRE-MITIGATION Resolve from redirected damage **once** under the normal rolling budget/100 cap and HoldTheLine generator factor. The Intercede personal **+100->+500 flat PDEF and MDEF** applies to Guardian for the6s whether cast on ally or self. **Do not tether the Guardian DEF buff to current ally distance either.**
+- **Self-cast mode unchanged:** the personal flat DEF buff plus the rank-linked **+20%->+60% Resolve generation from actual incoming damage received** (not from skill-tagged gains), with **no** self-to-self redirection or direct on-cast Resolve.
+- **Movement does not alter the already active six-second effect**. Generic global state transitions such as beneficiary death/disconnection, Guardian death, manifestation changes, map instance changes, status dispels, and whether an already active link survives major scene boundaries remain technical edge cases for implementation, not newly approved guarantees. The user authorized distance-independence, not bypassing every other combat effect termination rule.
+- **Line of sight at INITIAL CAST, global out-of-range Move Into Range vs Do Nothing behavior, and whether line of sight matters AFTER activation remain UNDECIDED**. The chosen rule only explicitly waives **post-cast distance**, not all other targeting/visibility conditions; do not invent extra ongoing LoS cancellation or claim initial LoS approved.
+
+### Locked ranges and unchanged role separation
+
+- Defender TierII **Hold the Line aura 12m** (elemental resistance); its **Shield Sweep allied protection recipients 12m** per pre-existing linked range; independent Defender Challenge enemy taunt5m and Shield Bash dash5m current baseline remain unchanged.
+- Guardian TierIII **Hold the Line 12m PDEF+MDEF ally aura**, distinct from Defender elemental aura.
+- Guardian **Intercede 10m CAST RANGE, then fixed6s distance-independent effect**. The 12m Hold the Line aura is a separate proximity-based passive; **do not expand Intercede's cast acquisition radius to12m** or make the lasting Intercede effect extend the passive aura beyond its own12m radius.
+
+### Progression and open points
+
+Guardian still has **150 class-level-earned skill ranks**, with **Provoking Strike30 + Intercede20 confirmed** and **100 ranks** unallocated over Challenge/IronGuard/Bulwark/HoldTheLine. Intercede remains 20s CD, six seconds, linear first-test 20%..60% redirection and self-only incoming-Resolve bonus, +100..+500 FLAT Guardian PDEF/MDEF, no direct resource spending or cast generation. Challenge retains +10 Resolve when genuinely effective, HoldTheLine source +3.5% resource generation per rank remains retained.
+
+Still unresolved: initial-cast line of sight and out-of-range movement rules; Physical/Magical/DoT packet eligibility; any transfer/reflect/shield/crit complex ordering; additive-vs-multiplicative stacking of HoldTheLine and self Intercede incoming-Resolve buffs; Guardian Challenge/Bulwark/IronGuard/HoldTheLine numeric progression; direct sword damage coefficients; full 150-class-level rank-gating.
+
+**Design docs ONLY. No Unity gameplay code, class assets, tests, builds, merges, quests or deployment changed in this round.**
+
+## GUARDIAN-016 — 2026-11-30 Round 15 USER APPROVES PHYSICAL + MAGICAL INTERCEDE REDIRECTION INCLUDING DIRECT HITS AND DOT TICKS
+
+### Exact user directive
+
+**"DiceFree Guardian Tier III Round 15: Intercede redirects both Physical and Magical damage. Damage eligibility: A. Include direct damage and damage-over-time ticks. Continue Guardian design and update, commit and push the three GitHub design documents."**
+
+**AUTHORITATIVE DECISION:** Ally-targeted Guardian **Intercede redirects BOTH PHYSICAL AND MAGICAL eligible hostile incoming damage**, including **immediate/direct attacks or spells AND each individual qualifying DAMAGE-OVER-TIME (DoT) tick**. Elemental tags do not negate eligibility: for example, a Physical Nature poison tick and a Magical Fire burning tick are both eligible if their resolved damage CHANNEL is Physical or Magical respectively. The ability is not physical-only, magical-only, direct-damage-only, or DoT-immune. The previous packet-type eligibility question in Guardian Round12-14 is superseded by this Round15 choice.
+
+### How to apply the already approved pre-mitigation split to direct hits AND DoT ticks
+
+- For any qualifying valid hostile **direct damage packet or periodic DoT tick** originally intended for the selected protected ally while the full six-second Intercede effect remains active, first obtain that packet/tick's legitimate **raw amount `D` BEFORE defense/elemental resistance/reduction/shield absorption**. Let `r` be the purchased Intercede rank1..20 and `p(r)=0.20+0.40*(r-1)/19`.
+- Split that **specific raw packet/tick**: **Guardian share = `p(r)*D`**, **ally share = `(1-p(r))*D`**. Preserve its original Physical or Magical damage CHANNEL and element as applicable for both shares. Apply **Guardian's own** PDEF or MDEF, element resistance, damage reduction and defensive shields to the Guardian share; apply **ally's own** equivalent defenses to the ally share. Intercede's **Guardian-only +100..+500 FLAT PDEF+MDEF** buff is active for both cast modes and can mitigate the redirected share.
+- **Direct example (rank20):** incoming 1000 raw Physical damage -> Guardian600 raw Physical, ally400 raw Physical; each independently mitigated afterward. **DoT example (rank20):** each Fire Magical DoT tick of100 raw, if the tick occurs during active protection -> Guardian60 raw Magical Fire and ally40 raw Magical Fire, independently mitigated. Each tick is partitioned separately; a DoT applied earlier can have later eligible ticks protected if they occur during the current six-second effect. A tick outside the effect's active duration isn't redirected retroactively. The user did not approve redirection of a DoT's initial STATUS APPLICATION as an extra new damage event.
+- This remains **one original hostile action/one original damage or tick event with two mitigation branches**, not a duplicate attack, an extra accuracy roll, a second forced crit roll, a second DoT status instance, or new DoT application on Guardian. Keep damage type/source/action provenance for existing downstream mechanics, and avoid effects proccing twice solely due to the split. Exact application/ownership of ancillary status effects, on-hit procs and other unusual packet side effects is STILL OPEN for engine-level review, not silently decided by selecting DoTs.
+- **Redirected damage DOES GIVE Guardian legitimate incoming-hit Resolve ONCE for each qualifying transferred incoming packet/tick**, using the PRE-mitigation Guardian raw SHARE, subject to normal shared rolling incoming-hit budget/12-per-second refill and Resolve maximum100; source Guardian Hold the Line **+3.5% Resolve generation per purchased HoldTheLine rank** applies to eligible incoming gain. **DoT TICKS DO NOT BYPASS THE ANTI-SPAM BUDGET** or earn duplicate resource for the original full packet, the ally share, shield absorption, HP loss or child-effect processing. Do not invent extra flat Resolve grants for many tiny ticks or allow DoT-based infinite resource generation.
+- **This permission applies to valid hostile damage actually received**, not friendly heals, regeneration, positive restoration, self-inflicted damage, reflected redirected packets, friendly fire or non-damage status effects. **Pure/true or special non-Physical/non-Magical damage channel eligibility was NOT requested/approved**, and its treatment remains open rather than assuming it is protected. Damage over time that uses a Physical or Magical channel is eligible independently of its elemental tag.
+- **No new distance/target constraint:** Intercede initial cast range10m with stationary valid ally acquisition; selected ally protection persists full6s EVEN after ally moves beyond10m, subject only to unrelated ordinary effect termination rules. Guardian Hold the Line 12m aura is a separate continuously area-based aura. Initial-cast line-of-sight and out-of-range setting are still to be decided.
+- **No change to self-target mode:** self-cast does not redirect and still boosts Resolve gained from real incoming eligible hostile damage by the rank-linked +20%..+60%, with personal +100..+500 PDEF/MDEF, zero upfront cost, no free activation grant,6s duration and20s CD. Self-mode's bonus does not increase Resolve from skill hits directly.
+- First-playtest balance is intact; the 20-rank Intercede p20%->60% progression and continuous personal defense scaling were already user-approved. Guardian Challenge +10 once per genuinely affected cast and Provoking Strike30 ranks +5..+10 on hit remain unchanged. Guardian Hold the Line per-rank generation factor is preserved, but exact **Hold the Line + self-cast Intercede incoming-gain STACKING** (additive versus multiplicative) is still unapproved.
+
+### Unresolved implementation details, not settled by Round15
+
+1. **Self-cast incoming Resolve stacking formula:** decide additive versus multiplicative with Hold the Line, while respecting the rolling incoming-hit budget and cap100.
+2. **Intercede original DoT/source provenance and ancillary proc semantics**, simultaneous multiple DoTs, snapshots vs dynamic raw tick amounts, periodic tick impact timing, reflection/immunity and multiple simultaneous party Intercede links: implement no recursive redirects or duplicate damage and ensure one resource event per qualifying transferred tick. These precise rules are still technical design questions.
+3. **Initial cast line-of-sight and out-of-range behavior**, extraordinary cancellation (death/zone) and any pure/true damage.
+4. **Guardian remaining skill caps** across Challenge, Bulwark, Iron Guard, Hold the Line totaling100 ranks; offensive coefficients and progression level gates.
+
+**Documentation only: do not modify Unity code, class assets, scenes, tests, builds or merge branches.**
+
+## GUARDIAN-017 — 2026-11-30 Round 16 USER APPROVES MULTIPLICATIVE HOLD THE LINE × SELF-CAST INTERCEDE INCOMING RESOLVE GAIN
+
+### Exact user directive
+
+**"DiceFree Guardian Tier III Round 16: Hold the Line and self-cast Intercede incoming-damage Resolve generation bonuses stack multiplicatively. Continue Guardian design and update, commit and push all three GitHub design documents."**
+
+**AUTHORITATIVE DECISION: MULTIPLICATIVE STACKING.** Reject the alternative additive combination for these two bonuses. Applies ONLY to the single qualifying hostile **incoming-damage Resolve-generation event** on Guardian while **SELF-TARGETED** Intercede is active. The underlying effect remains limited by the existing rolling incoming-hit anti-spam budget, maximum100 Resolve, and all genuine-hostile-hit eligibility rules.
+
+### Confirmed stacking math
+
+Let `h` = Guardian's PURCHASED Hold the Line rank (its maximum rank still OPEN), `i` = purchased Intercede rank1..20, and `p(i)=0.20+0.40*(i-1)/19` (the same fraction used for ally-mode pre-mitigation redirection). While **SELF-CAST Intercede** is active for6 seconds, define:
+
+- `HoldMultiplier(h)=1+0.035*h` (the UNNERFED already approved +3.5% Resolve generation per purchased Hold the Line rank).
+- `SelfIntercedeMultiplier(i)=1+p(i)`, from **1.20 at Intercede rank1** to **1.60 at Intercede rank20**.
+- **`IncomingResolveMultiplier(h,i) = HoldMultiplier(h) * SelfIntercedeMultiplier(i)`.** This is **multiplicative**, not `1+0.035*h+p(i)`.
+- Thus a **rank10 Hold the Line** and **rank20 self-cast Intercede** yield `1.35 * 1.60 = 2.16×` eligible incoming Resolve, a **+116% bonus** (not additive +95%). For an otherwise eligible **base gain5** incoming hit, that gives **10.8 potential Resolve before normal rolling-budget and max100 capping**. If remaining incoming rolling budget is below10.8, the actual gain is limited to budget; if resource already near100, actual restored amount is smaller.
+- A practical **first-playtest interpretation consistent with implemented TierII incoming gain architecture**, NOT separate new Guardian pre-mitigation coefficients: `eligibleIncomingGain = min(rollingIncomingBudget, min(12, 2+0.03*rawEligibleIncomingDamage) * (1+0.035*h) * (1+p(i)))`, then `Restore` subject to max100. This uses the shared premitigation damage amount and the source's 12-point rolling incoming budget refilling up to12 at12/s. **Whether Guardian reuses EXACT source incoming-hit coefficients/budget is a future implementation/playtest decision**; the USER-approved part here is the **multiplicative combined factors and still respecting the resource limits**, not a new unconditional promise of a specific amount on every hit.
+- No second Restore/Resolve event is created for the self-cast modifier. Do NOT calculate regular incoming resource, restore it, then create an extra Intercede bonus grant that bypasses the common incoming-hit burst cap. Apply approved multipliers to ONE qualifying incoming-gain calculation before enforcing normal rolling budget/maximum.
+
+### Keep the two Intercede cast modes and active skill income separate
+
+- **Self-cast only:** no redirected damage; Guardian personal flat +100..+500 Physical DEF and Magical DEF for6s plus bonus incoming Resolve factor `1+p(i)` at purchased Intercede rank. Activation costs0 Resolve and gives0 direct Resolve. Damage taking is mandatory for bonus resource.
+- **Ally-targeted cast:** 10m initial acquisition, then full6s selected-ally redirection **regardless of subsequent separation**. Physical and Magical direct packets and eligible DoT ticks split **pre-mitigation** into Guardian raw `p(i)*D` and ally raw `(1-p(i))*D`, followed by each recipient's own mitigation. Guardian qualifies for ordinary incoming-hit Resolve ONCE on transferred raw portion, with **HoldMultiplier(h)** and normal incoming-budget rules. **Do NOT add SelfIntercedeMultiplier to ally-mode redirected hits**: user specifically gave this bonus to *self-casting*. Guardian flat defensive buff still applies in ally mode.
+- **Tagged skill-generated Resolve remains Hold the Line only:** successful Provoking Strike (purchased30-rank, +5..+10 on hit before Hold modifier) and genuinely effective Challenge (+10 once before Hold modifier) multiply by `1+0.035*h`, **NOT** by `1+p(i)`. Self-cast Intercede improves Resolve earned **from damage TAKEN**, not from attacks/taunts cast. No normal basic attack Resolve unless later separately approved.
+- Qualifying incoming Physical/Magical **DoT tick** damage under these standard rules should not produce unlimited Resolve through numerous tiny ticks; keep the incoming budget and single-event provenance safeguards. Friendly/self-inflicted/invalid non-hostile events grant no qualifying gain. Self-casting at zero incoming damage grants none.
+- Guardian Resolve retains maximum100, starts0, no passive in-combat regen, outside-combat1 per3s decay. The **Hold the Line max rank**, Guardian PDEF/MDEF aura numeric magnitude per rank (aura range12m), other Guardian spenders' costs and ranks, and whole class level-rank schedule are still OPEN. Exactly150 total points; ProvokingStrike30 + Intercede20 committed; remaining100 across Challenge/IronGuard/Bulwark/HoldTheLine.
+
+### Next design round (not yet user approved)
+
+Now that Intercede's income stacking, packet type, raw split and distance persistence are locked, proceed to distribute **remaining100 skill ranks** among **Challenge, Iron Guard, Bulwark, Hold the Line** and determine corresponding defensive coefficients and Resolve expenditures. Alternatively finalize initial cast line-of-sight and global out-of-range behavior. Avoid inventing costs, caps or formulas before user review.
+
+**DESIGN DOCUMENTATION ONLY. No Unity gameplay code, class assets, scenes, tests, builds, quest content, branch merge, or deployment modified.**
+
+## GUARDIAN-018 — 2026-11-30 Round 17 USER APPROVES ALL SIX GUARDIAN SKILL RANK CAPS, EXACTLY 150 TOTAL
+
+### Explicit user acceptance
+
+The previous Guardian design round proposed the following full 150-rank first-playtest budget and asked **"Would you approve this 150-rank distribution as our first-playtest setup?"** The user replies **"Sure"**. Therefore the following **ALL-SIX SKILL RANK CAPS ARE NOW USER APPROVED FOR FIRST PLAYTEST**, superseding every earlier statement claiming the four remaining caps or 100-rank distribution are OPEN:
+
+| Guardian TierIII skill | Maximum purchased skill rank | Approval |
+| --- | ---: | --- |
+| **Provoking Strike** | **30** | Previously approved in GUARDIAN-008, unchanged |
+| **Intercede** | **20** | Previously approved in GUARDIAN-012, unchanged |
+| **Challenge** | **20** | **NEWLY approved in Round17** |
+| **Iron Guard** | **25** | **NEWLY approved in Round17** |
+| **Bulwark** | **30** | **NEWLY approved in Round17** |
+| **Hold the Line** | **25** | **NEWLY approved in Round17** |
+| **TOTAL** | **150** | **ALL RANKS ALLOCATED, 0 UNASSIGNED** |
+
+Arithmetic validation: `30+20+20+25+30+25=150`. TierIII Guardian remains a **separate Level1-to150 class manifestation** unlocked from eligible TierII Defender Lv60+, with **one skill-rank point earned at each Guardian class level1..150**, exactly150 purchases total across the approved roster. These caps set the maximum investable ranks in each of the six abilities; the actual one-per-level purchase gate eligibility lists, first unlock levels, rank prerequisites, UI rank distribution layout and whether any skill starts at free rank1 are **NOT signed off in this answer**. Preserve standard one earned point per class level and do not invent extra ranks or cross-class prerequisites.
+
+### User-approved high-rank Hold the Line implication
+
+Guardian Hold the Line **retains +3.5 percentage points Resolve GENERATION per purchased Hold the Line skill rank** with no designer-imposed +25% cap, and user had explicitly said to test and rebalance later if needed. With this Round17 newly approved **Hold the Line cap25**, its **MAX-rank generation factor is `1+0.035*25=1.875×`, equivalent to +87.5% Resolve generation**, covering valid incoming hostile premitigation damage and skill-tagged Provoking Strike / Challenge gains under their existing qualification and burst rules. This numeric maximum follows mathematically from two previously approved values and is an expected first-playtest outcome, **NOT** a fresh new global Resolve formula or cap override. Guardian Hold the Line's 12m ally aura still grants **both PDEF and MDEF** rather than parent's elemental resistances. The flat PDEF/MDEF magnitude PER Hold the Line rank has NOT been determined yet.
+
+With self-cast **Intercede rank20 (+60% damage-taken-only Resolve income)** concurrently active and **Hold the Line rank25**, their approved multiplicative combination is `(1+0.035*25)*(1+0.60) = 1.875*1.6 = 3.00×` eligible incoming-hit Resolve **before the ordinary rolling incoming budget and resource cap100**. This 3× value is a calculated high-rank peak, **not** unrestricted actual regeneration; no source packet duplication, no additional passive per-second regen and no extra resources if the incoming-event budget is exhausted. Ally-target Intercede does not receive the self-mode multiplier, only normal incoming Resolve credit on transferred raw damage and Hold the Line boost. Do not silently nerf to a smaller cap or bypass anti-DoT spam just because 3× looks high: user wants actual playtest first.
+
+### All other previously approved mechanics stay intact
+
+- Provoking Strike Physical direct single-target sword attack with on-successful-hit Resolve **5 at rank1 to10 at rank30**, cooldown **15s to8s** with every purchased rank lowering cooldown, and eligible target forced taunt **1.5s to4s**. Exact Physical sword damage coeffs and ordinary threat numbers remain OPEN.
+- Intercede rank20: 20%..60% ally-target **Physical/Magical direct or DoT hostile RAW pre-mitigation damage redirection**, 10m initial cast range, effect persists6s regardless of later ally distance, 20s CD, +100..+500 FLAT Guardian PDEF and MDEF in both modes, self-target +20%..+60% incoming-damage-only Resolve bonus, no upfront Resolve or on-cast grant. Multiplicative self-Intercede × Hold-the-Line incoming gain approved Round16. Pure damage and ancillary on-hit/proc/reflect specifics still unresolved.
+- Guardian Challenge retained true AoE taunt / ordinary threat and **+10 Resolve once when at least one enemy genuinely affected**, with Hold the Line generator factor; its new cap20 does **not** automatically approve a 20-rank Resolve gain increase, taunt radius/CD/threat or duration.
+- Iron Guard retains user-selected 2s high-defense action-locked stance storing incoming PRE-MITIGATION raw hostile damage followed by PHYSICAL centered AoE shockwave; at new cap25, **exact damage storage/release coefficient, cap, personal defenses, Resolve price and cooldown are still OPEN**. Do not copy TierII fixed per-rank defense progression as TierIII balance without review.
+- Bulwark remains Resolve-spending mitigation and now cap30, with **TierIII cost, reduction scaling, duration, cooldown OPEN**.
+- Hold the Line now cap25 with Resolve bonus+3.5% per rank and 12m PDEF+MDEF ally aura; **exact ally flat defense coefficient per rank, recipient/overlap details OPEN**.
+- Other defense mitigation, the original 0..100 Resolve maximum with no ambient regen and OOC decay, single-resource-generation-event rules and anti-spam budget are unchanged; numeric Guardian implementation tuning remains for later review.
+- **No extra seventh skill, no new resource, no new active magical shield ability or inherited Guardian Shield Bash/Shield Sweep**.
+
+### Next design round proposals, not approved by this "Sure"
+
+Now that all six caps add to150, focus on first-playtest numeric design of **Challenge rank1->20** (AoE enemy taunt duration, cooldown/radius, real threat and whether +10 generator flat or rank-scaled), then price/scope **Bulwark rank1->30** and **Iron Guard rank1->25**, and define Hold the Line's flat ally PDEF/MDEF per rank. Finally draft/audit the exact Guardian Lv1..150 rank unlock and skill-point gate schedule. All numbers remain DRAFT until separately agreed.
+
+**DOCUMENTATION ONLY. No Unity gameplay code, class assets/scenes, playtests/builds, branches merges, quests or deployment modified in this approval round.**
+
+## GUARDIAN-019 — 2026-11-30 Round 18 USER APPROVES 20-RANK CHALLENGE FIRST-PLAYTEST PROGRESSION
+
+### Exact user signoff
+
+Designer offered the following **Guardian Challenge** rank1/rank20 table and asked "**Would you approve these values as our first-playtest Challenge progression?**" The user replied **"Yes"**. Therefore the following numeric endpoints and their stated per-rank improvements are now USER-APPROVED FIRST-PLAYTEST values, adjustable later only after discussion/playtesting. This replaces historical statements that Guardian Challenge cooldown/duration/radius were all open.
+
+| Guardian Challenge mechanic | Purchased rank 1 | Purchased rank 20 (cap) |
+| --- | ---: | ---: |
+| **AoE enemy-taunt radius** | **5 meters** | **5 meters** |
+| **Forced-target taunt duration** on an eligible susceptible enemy | **2.0 seconds** | **4.0 seconds** |
+| **Cooldown** | **15 seconds** | **10 seconds** |
+| **Resolve generated** when >=1 enemy genuinely affected | **+10 once** | **+10 once** |
+| Genuine ordinary threat | **Substantial, including against enemies immune to forced targeting** | **Substantial, including against enemies immune to forced targeting** |
+
+- **All 20 Challenge ranks are already allocated in the Guardian 150-point rank cap** approved Round17: ProvokingStrike30, Intercede20, Challenge20, IronGuard25, Bulwark30, HoldTheLine25.
+- **Duration improves at EACH purchased rank; cooldown decreases at EACH purchased rank**, with suggested simple linear first-playtest interpolation preserving the approved endpoints: `t=(r-1)/19`, `TauntDuration(r)=2+2*t` seconds, `Cooldown(r)=15-5*t` seconds, for purchased Challenge rank `r=1..20`. Keep fractional seconds internally; don't prematurely round cooldown or duration so several rank buys do nothing. These formulas are faithful implementation directions for the user-approved smooth progression; exact display precision is a later presentation decision.
+- **Taunt area remains a 5m enemy-radius at ALL Challenge ranks**, measured around Guardian, independent of the **12m Guardian Hold the Line PDEF/MDEF ally aura**, **10m Intercede ally-target cast reach** and **5m existing TierII Defender Challenge enemy taunt**. Increasing the Guardian support aura did not increase the taunt radius. Do NOT accidentally reuse the support-aura constant when implementing Challenge.
+- **Resolve gain is a FLAT +10 PER EFFECTIVE CAST, not rank-scaling and not +10 per enemy**: one or more genuinely affected enemy targets is required. Empty/ineffective casts do NOT grant free Resolve. The already approved Guardian Hold the Line **+3.5% resource generation per purchased HoldTheLine rank** amplifies tagged successful Challenge +10 (up to factor1.875 at Hold rank25); **self-cast Intercede incoming-hit bonus does NOT amplify skill-generated Challenge Resolve**. Never award Resolve once per enemy hit.
+- Challenge is a genuine **AoE enemy-focused forced-target taunt PLUS substantial ordinary threat**, including real threat against foes **immune to forced targeting**. For immune bosses, do not claim forced-target duration applies; immunity still suppresses forced taunt while appropriate ordinary threat can be applied. **Actual threat coefficient, target-selection logic, precise boss immunity success classification for the +10 resource condition, threat-per-rank curve, any enemy-CC edge cases, and whether Resolve is granted if ONLY ordinary threat succeeds on an immune enemy remain OPEN** pending explicit design or threat implementation audit. The user approved "substantial ordinary threat", not a fixed raw threat numerical value. Existing TierII `TryChallenge` success behavior remains reference, not a secretly changed boss rule.
+- **No new damage, Resolve spend, sprint/dash, extra spell effect or expanded AoE radius** was approved. Keep Guardian's stationary classic knight combat identity and all earlier ally protection mechanics.
+- No changes to other established rules: Intercede 20 ranks, six-second duration/20-second CD, zero activation cost, 10m initial cast then distance-independent ally protection, Physical+Magical direct/DoT raw pre-mitigation split 20%..60%, Guardian personal flat +100..+500 PDEF/MDEF, self-cast incoming-hit bonus+20%..+60%, and multiplicative factor with Hold the Line on eligible incoming damage only. Defender TierII existing skills unchanged except separately approved 12m aura+Shield Sweep support-radius pending code implementation.
+
+### Next Guardian numeric design questions (NOT approved in this round)
+
+Proceed to **Bulwark rank1..30**: choose Guardian Resolve spend (source TierII currently spends25 per cast), mitigation percentage at first/max rank, duration, cooldown and whether each rank improves the effect, with no silent copy of TierII values. Then **Iron Guard rank1..25** Resolve price/defense/stored-damage shockwave, followed by **Hold the Line rank1..25** flat PDEF/MDEF ally aura coefficients, and exact Guardian Lv1..150 skill rank purchase gates.
+
+**Documentation only: no Unity source, assets, class implementation, builds, tests, branch merges, quests or deployment modified.**
+
+## GUARDIAN-020 — 2026-11-30 Round 19 USER APPROVES 30-RANK GUARDIAN BULWARK FIRST-PLAYTEST VALUES
+
+### Exact user sign-off
+
+Following the designer's proposed table for **Guardian Bulwark** (rank1 Resolve cost25, Physical and Magical damage reduction30%, duration4s, cooldown22s; rank30 Resolve cost25, Physical and Magical damage reduction55%, duration4s, cooldown16s; damage reduction increases and cooldown decreases every purchased rank), user answers **"Sure"**. These endpoints and described progression are therefore **USER-APPROVED FIRST-PLAYTEST targets**, subject to later actual-playtest balancing. They replace older uncertainty about Guardian Bulwark's cost/duration/CD and mitigation coefficients.
+
+| Guardian Bulwark mechanic | Purchased rank 1 | Purchased rank 30 (cap) |
+| --- | ---: | ---: |
+| Resolve cost per activation | **25** | **25** |
+| Incoming PHYSICAL damage reduction | **30%** | **55%** |
+| Incoming MAGICAL damage reduction | **30%** | **55%** |
+| Defensive duration | **4 seconds** | **4 seconds** |
+| Cooldown | **22 seconds** | **16 seconds** |
+
+### Per-rank math and expected behavior
+
+- Bulwark has **exactly 30 purchased ranks** as previously approved Round17, and costs **25 Resolve at EVERY purchased rank**. Resource cost does not decrease with purchases, and activating it is a spender, not a Resolve generator. Enforce adequate current Resolve and existing resource use/activation rules.
+- For purchased skill rank `r=1..30`, first-playtest smooth interpolation: `t=(r-1)/29`; `PhysicalReduction(r)=MagicalReduction(r)=0.30+0.25*t`; `CooldownSeconds(r)=22-6*t`. The rank-linked reduction improves at **EVERY rank** and cooldown gets shorter at **EVERY rank**, with no integer truncation of fractional intermediate rank steps. `DurationSeconds(r)=4`, `ResolveCost(r)=25`, unchanged.
+- The Physical/Magical values are **separate channel-specific reductions, not summed to 60%..110%**. Each qualifying incoming Physical or Magical packet receives the ONE matching channel's Bulwark percentage reduction for that four-second buff window. Example at r30: a 1000 raw Physical packet entering this reduction stage would be reduced 55% to 450 damage **at that stage**, before any further independently applicable defenses or shields according to the existing global pipeline. Do not equate this example with an unconditional final HP loss amount.
+- Preserve the existing source Defender Resolve acquisition logic: eligible hostile received raw incoming damage earns premitigation Resolve despite Bulwark subsequently reducing HP damage; the Bulwark mitigation should not incorrectly reduce the premitigation **raw basis** for resource gain. The normal rolling incoming-hit budget and max100 Resource limit remain in force. This skill itself gives no direct Resolve on activation.
+- Guardian Bulwark evolves the **same grounded nonmagical sword-and-shield dedicated defensive ability** as TierII Defender Bulwark, but the Guardian rank30 endpoints are newly chosen and **must not be silently substituted for the TierII parent values**. Existing Defender TierII Bulwark remains its own implementation, 25 Resolve cost,22s cooldown and4s duration per current source. No TierII gameplay change is authorized by this decision.
+- For overlap with Intercede: guardian personal Intercede flat PDEF/MDEF and Bulwark percent mitigation apply under the shared combat pipeline, without double-processing same packet. Special cases, mitigation stacking order and damage immunity rules should follow global system, not be invented here. The approved **Physical+Magical direct/DoT** damage eligibility for ally-target Intercede remains independent of Bulwark's four-second protection.
+- Do not extrapolate extra physical counterattack damage, reflected damage, taunt, ally-wide buff, cost refund, cooldown reset or animation locking into Guardian Bulwark merely from these numbers. **Bulwark is self-focused damage mitigation**; ally-protection is Intercede and Hold the Line.
+
+### Guardian rank economy and remaining skill balance
+
+All six caps remain locked at `ProvokingStrike30 + Intercede20 + Challenge20 + IronGuard25 + Bulwark30 + HoldTheLine25 = 150`. Challenge at r1->20 5m enemy AoE, forced taunt2->4s, cooldown15->10s and +10 Resolve once on effective cast (Hold the Line gain bonus applies). Guardian Hold the Line r1..25 retains +3.5% earned Resolve per rank, maximum+87.5%, 12m ally Physical+Magical DEF aura whose flat defense amount/rank is still OPEN. Intercede r1..20 retains 20%..60% RAW premitigation ally redirection including Physical and Magical direct and DoT, 10m initial cast, full6s effect regardless of later range, personal flat PDEF/MDEF+100..+500, self-target incoming-gain bonus+20%..+60%, multiplicative self bonus with Hold the Line and no upfront cost; ordinary resource throttling persists. Provoking Strike's damage coefficients and Challenge's exact threat formula OPEN.
+
+**Next design focus NOT yet approved:** Guardian **Iron Guard** rank1..25: fixed2s action-locked defensive stance storing eligible PRE-MITIGATION incoming hostile damage, then PHYSICAL centered shockwave at expiry. Need decide exact Resolve cost, cooldown, physical/magical defensive buff scaling, captured raw-damage-to-shockwave coefficient by rank, maximum storage/shockwave cap (if any), and AoE radius. Later Hold the Line flat PDEF/MDEF aura rank scaling, precise first-unlock/150-level purchase gates and quest/mentor.
+
+**Documentation only: NO Unity combat C#, assets, playtests, builds, branch merges, quests or deployment changed in this round.**
+
+## GUARDIAN-021 — 2026-11-30 Round 20 USER OVERRIDES PROPOSED IRON GUARD COOLDOWN: 60s AT RANK1, MINUS EXACTLY 1s PER PURCHASED RANK
+
+### Exact user directive and scope
+
+In response to the first-playtest Iron Guard concept/table offering a 22s rank1 ->16s rank25 cooldown (plus other suggested Resolve, defensive, stored-raw-damage and AoE values), user replies: **"Longer cooldown! 60sec at rank 1, minus 1 second cooldown per rank"**.
+
+**USER APPROVES THIS SPECIFIC COOLDOWN PROGRESSION and explicitly REJECTS the previously proposed 22s->16s Iron Guard cooldown.** Iron Guard's pre-approved **25 purchased rank maximum** means:
+
+```text
+IronGuardCooldownSeconds(r) = 60 - (r - 1) = 61 - r
+r is purchased Iron Guard skill rank from 1 through 25.
+Rank 1 = 60 sec
+Rank 2 = 59 sec
+Rank 5 = 56 sec
+Rank 10 = 51 sec
+Rank 15 = 46 sec
+Rank 20 = 41 sec
+Rank 25 = 36 sec
+```
+
+- **Every additional purchased Iron Guard rank decreases the cooldown by exactly ONE SECOND**, starting at60 seconds for the first purchased rank. This is NOT a cooldown multiplier, not minus1% per rank, not60 seconds at rank0, and not a 60-second minimum. At the maximum rank25, the cooldown is precisely36 seconds. Every one of24 rank increases from rank1 to rank25 reduces by1 second.
+- Iron Guard remains the user-approved TierIII Guardian ability concept: **2-second grounded self-defensive stance locking voluntary actions**, storing eligible incoming **PRE-MITIGATION raw hostile damage** during stance, then releasing **PHYSICAL AoE shockwave around Guardian** on completion. The duration2s, nonmagical Physical AoE identity, defender-to-guardian progression and total six-skill budget150 were established previously and are unchanged by this reply.
+- IMPORTANT APPROVAL BOUNDARY: The user **changed only cooldown in their reply**. Their response did NOT explicitly approve/reject the other new values from the previous proposal. Keep **Resolve cost20, +500->+5000 flat PDEF and MDEF, 25%->100% of stored raw damage shockwave, 5m shockwave radius, and unconditional storage100%** in the **PROPOSED/PENDING USER CONFIRMATION** category, NOT as locked TierIII numerical mechanics. The existence of premitigation damage storage and Physical AoE release is approved, but exact shockwave damage coefficients, cap, specific stored-packet eligibility, defense scaling/cost/radius remain open. No new damage/DEF numbers are authorized solely from the longer cooldown.
+- The previous suggestion to have all scaling values increase every rank was a proposal; only **cooldown -1s per purchased rank** is now numerically approved. Do not silently decide a storage cap or change Bulwark/Challenge/Intercede cooldowns.
+- TierII parent Defender Iron Guard (source-based 20 Resolve, 2s stance and its separate cooldown) must remain unchanged; this long cooldown is **Guardian TIERIII ONLY**.
+- Guardian other approved caps remain ProvokingStrike30, Intercede20, Challenge20, IronGuard25, Bulwark30 and HoldTheLine25 = 150; one skill point earned at each Guardian class level1..150, precise purchase level gates still pending.
+
+### Next design step, not yet approved
+
+Review the remaining **Iron Guard** first-test proposals now against the newly approved **60s->36s** cooldown. Suggested discussion table, NOT locked: Resolve cost20 flat, +500 PDEF/MDEF at rank1 to+5000 at rank25, fixed2s duration, stores100% of eligible raw incoming packets during stance, Physical 5m AoE shockwave release25%->100% of stored raw damage. Determine whether these values and an unlimited vs limited stored damage cap are acceptable, including damage source/mitigation/proc safeguards, before treating them as finalized. Then decide HoldTheLine25 flat PDEF/MDEF party aura numerical progression and exact skill rank level-gate timetable.
+
+**DOCUMENTATION ONLY. No Unity gameplay code, assets, builds, tests, branch merges, quests or deployment modified.**
+
+## GUARDIAN-022 — 2026-11-30 Round 21 USER APPROVES REMAINING GUARDIAN IRON GUARD FIRST-PLAYTEST NUMBERS
+
+### Latest explicit user approval
+
+Immediately after Guardian Round20 locked Iron Guard's cooldown at **60 seconds at purchased rank1, minus exactly1 second per purchased rank, reaching36 seconds at rank25**, user was presented the full remaining Iron Guard numerical table (**Resolve cost20, flat PDEF+500->+5000, flat MDEF+500->+5000, fixed2-second stance, 25%->100% of stored raw damage as Physical AoE shockwave, 5m radius**, plus explicit **store100% of eligible raw incoming damage**), and was asked whether those remaining values were acceptable. User responds **"Sounds good for now"**. This explicitly accepts the full presented numerical package as **USER-APPROVED FIRST-PLAYTEST VALUES**, tune after real gameplay; no longer treat them as pending proposals. Does not approve a final stored-damage cap, a more complex multiplier, or any unrelated engine mechanics.
+
+### Approved Guardian Iron Guard (25 purchased skill ranks)
+
+| Mechanic | Purchased rank1 | Purchased rank25 (cap) |
+| --- | ---: | ---: |
+| Resolve cost per activation | **20** | **20** |
+| Flat Guardian Physical Defense bonus for the stance | **+500 PDEF** | **+5,000 PDEF** |
+| Flat Guardian Magical Defense bonus for the stance | **+500 MDEF** | **+5,000 MDEF** |
+| Action-locked defensive stance duration | **2 seconds** | **2 seconds** |
+| Raw hostile incoming damage tracked/stored during stance | **100% of eligible PRE-MITIGATION raw damage** | **100% of eligible PRE-MITIGATION raw damage** |
+| Released shockwave coefficient | **25% of stored raw damage** | **100% of stored raw damage** |
+| PHYSICAL AoE shockwave radius centered on Guardian | **5 meters** | **5 meters** |
+| Cooldown | **60 seconds** | **36 seconds** |
+
+**Rank-by-rank first-playtest interpolation**, with `r=1..25` and `t=(r-1)/24`:
+- `IronGuardCooldownSeconds(r)=60-(r-1)=61-r` (EXACTLY **-1 second** per skill rank; r1=60, r25=36, as user specifically chose in Round20). Do NOT resurrect rejected22s->16s proposal.
+- `IronGuardFlatPhysicalDefense(r)=IronGuardFlatMagicalDefense(r)=500+4500*t`. The increases are flat Defense STAT POINTS, NOT percentage damage reduction or shield HP. Each additional rank adds187.5 flat Defense before any UI rounding; don't prematurely quantize into no-op purchases.
+- `IronGuardShockwaveFraction(r)=0.25+0.75*t`. The shockwave coefficient improves by **0.03125** (3.125 percentage points) per extra purchased rank; r25 reaches1.0x of stored total. Damage released on EACH qualifying hostile hit by the AoE is **storedRawTotal*IronGuardShockwaveFraction(r)**, dealt as **PHYSICAL damage** and then processed against EACH enemy's own applicable defenses. This is not a magical reflect, ally retaliation aura, or direct true damage.
+- `Duration=2s`, `ResolveCost=20`, `ShockwaveRadius=5m` and `StoredEligibleRawFraction=1.0` at EVERY purchased rank (these fixed values are intentional, not rank-scaling). A successful activation requires20 Resolve under normal resource-spend checks. The stance restrains Guardian voluntary actions for its two seconds, while its defensive bonuses apply over that window.
+- **Damage storage semantics:** store the raw eligible incoming hostile damage **pre-mitigation**, before own PDEF/MDEF/Bulwark, Intercede interactions, elemental resistance and barriers/shield absorption as appropriate to the final single-event combat pipeline. Tracking100% of the raw *does NOT itself absorb/prevent 100%* of the incoming damage; Guardian still takes appropriately mitigated damage during the stance. The +PDEF/+MDEF bonuses protect Guardian. Do not double-count the same attack or DoT tick in stored total.
+- At stance completion, if any valid stored damage exists, release one **centered 5m Physical AoE shockwave** with total raw damage coefficient applied **per enemy** in range (normal AoE multi-target, not a damage pool divided among victims). Do NOT mistakenly use Guardian's own Defense to reduce enemy damage; victim defenses apply. If stored raw damage is zero, the shockwave has **zero stored-damage-based damage**; no designer-added flat base damage was approved.
+- **Example, not a separate approval:** Guardian r25 stores1000 raw incoming damage during its2s stance and retaliates with a centered5m Physical AoE, **1000 raw Physical shockwave damage PER enemy** before each target's mitigation. At r1 same stored amount yields250 raw Physical PER enemy. The stance's own defenses mitigate incoming HP damage but do not lower the raw1000 stored reference.
+- **No numerical cap on stored damage has been SELECTED by the user.** Do not quietly impose an arbitrary cap, but also do not state user explicitly signed off "unlimited" storage as a permanent balance promise; record cap as TBD for playtests / boss spike safeguards. Similarly whether every DoT tick qualifies for Iron Guard storage, reflected damage recursion, what happens on lethal hit/CC interrupt, and the precise packet ordering for ally-target Intercede plus stance remain ENGINE EDGE CASES for later review. The approved single-event/no-exploit resource and mitigation rules still apply. The stance does not create free Resolve beyond legitimate incoming-hostile-hit gains; **20 Resolve is SPENT upfront**.
+- **Different parent class:** TierII Defender Iron Guard remains original 2s +500 PDEF/MDEF per TierII skill rank and its existing cooldown/cost; its ability DOES NOT acquire Guardian's storage/shockwave or 60-to36s cooldown. No original Defender Unity mechanics changed by this DESIGN-ONLY approval.
+
+### Guardian overview and remaining work
+
+Guardian **six skill rank caps total150**: ProvokingStrike30, Intercede20, Challenge20, IronGuard25, Bulwark30, HoldTheLine25. This round completes the main numeric first-pass Iron Guard role alongside previously approved Provoking Strike, Intercede, Challenge and Bulwark. The remaining major unselected skill scaling is **Hold the Line's 12m ally PDEF+MDEF AURA flat/rank formula**. Its self Resolve-generation multiplier is already approved +3.5% per purchased rank, cap25 =>+87.5% at full rank, and self Intercede incoming gain multiplies with it. Other open details include Provoking Strike physical damage coefficient, exact Challenge ordinary threat, Guardian Lv1..150 skill-rank purchase gates, class attributes, advancement quest/mentor, unique damage packet edge cases, and implementation.
+
+### Next design proposal, NOT YET APPROVED
+
+Agree Guardian Hold the Line's **25-rank flat Physical+Magical Defense bonus to nearby allies in12m aura** (including whether Guardian counts as beneficiary, overlap/stacking and how strong the rank25 aura should become). Keep it flat DEF, distinct from Defender TierII elemental-resistance aura. Only after user signoff on these amounts should a full-rank class balance pass be considered.
+
+**DOCUMENTATION ONLY. No Unity C# gameplay, assets, scenes, unit tests, playtest/builds, branches merges, quests or deployment modified.**
+
+## GUARDIAN-023 — 2026-12-02 Round 22 Hold the Line first-playtest defense progression and universal aura recipient rule
+
+User responds to the proposed +25 flat PDEF/MDEF per rank: **"hmmm, maybe +20 per rank?"**, and explicitly confirms that **"Guardian themselves and nearby allies"** is the universal default rule for all auras, except hostile auras, with individual exceptions possible.
+
+### Hold the Line: first-playtest balance
+
+Use the user's revised **+20 flat Physical Defense AND +20 flat Magical Defense per purchased rank**, rather than the earlier +25 proposal. This is a provisional playtest balance choice, not a permanent guarantee against later tuning.
+
+| Mechanic | Rank 1 | Rank 25 (cap) |
+| --- | ---: | ---: |
+| Flat Physical Defense to each eligible recipient | +20 | +500 |
+| Flat Magical Defense to each eligible recipient | +20 | +500 |
+| Radius centered on Guardian | 12m | 12m |
+| Personal Resolve generation bonus | +3.5% | +87.5% |
+
+For purchased rank `r=1..25`: aura PDEF bonus = aura MDEF bonus = `20*r` flat stat points; personal Resolve generation multiplier = `1+0.035*r`. Rank0 supplies no purchased-rank benefit. The aura benefits Guardian THEMSELVES and nearby eligible allies. The Resolve generation multiplier is personal to the Guardian who purchased the passive; it is not an allied resource-generation aura. No activation cost or new cooldown is introduced. Guardian retains its previously approved multiplicative self-cast Intercede incoming-damage Resolve interaction, reaching 3x potential incoming gain at both caps before ordinary resource limits.
+
+Retain the existing global strongest-eligible-same-stacking-identity aura rule (see [Stats and Damage](../STATS_AND_DAMAGE.md)); overlapping copies of Guardian Hold the Line are not additive. This is application of the existing global stacking policy, not a newly independent user decision about stacking; the current reply explicitly confirms the recipient rule. Different authored aura identities and explicitly defined exceptions follow existing global rules.
+
+### Global rule, explicitly user confirmed
+
+**All friendly/supportive auras by default affect their caster AND nearby eligible allies. Hostile auras instead affect eligible enemies within their area.** A specifically authored skill may explicitly override the default recipient rule. Do not silently exclude the caster from a friendly aura just because a description says "allies"; do not make a hostile aura damage or debuff its own caster or allies by default. Existing range, target eligibility, stacking identity and documented skill-specific exceptions remain intact. This is a global targeting rule for current and future classes, not just Guardian. See [Stats and Damage: aura targeting](../STATS_AND_DAMAGE.md#aura-targeting-global-default).
+
+Defender retains its distinct 12m all-element resistance aura; Guardian's revised +20 flat dual-defense/rank is not a change to Defender's effect. No existing game code is modified in this design round; implementation should audit existing aura recipient selection against the new explicit global rule while respecting authored exceptions.
+
+### Remaining design
+
+All six Guardian skill caps still total150 (Provoking Strike30, Intercede20, Challenge20, Iron Guard25, Bulwark30, Hold the Line25). Core numeric progressions now exist for all six; remaining work includes Provoking Strike damage coefficients, Challenge ordinary threat, exact level-rank gates, class attributes, advancement and technical edge cases (Iron Guard storage cap among others).
+
+**Documentation only; no Unity code, builds, tests, assets or deployment changes.**
+
+## GUARDIAN-024 — 2026-12-02 Round 23 Provoking Strike damage direction approved; increase flat rank scaling
+
+After the designer proposed raw Physical damage `10+3*(r-1)+(1.5+0.05*(r-1))*STR`, guaranteed hit against valid targets, no critical hits and additional threat, the user replies **"Yes, but I think maybe increase the flat damage per rank"**.
+
+### Approved direction
+
+- Provoking Strike remains the existing **30-rank, single-target Physical sword attack** with on-successful-hit taunt and Resolve generation. Preserve existing cooldown (15s at rank1 to8s at rank30), taunt (1.5s to4s), and base successful-hit Resolve (+5 to+10) progression.
+- Rank1 flat damage10 and STR coefficient1.50; each extra purchased rank increases the STR coefficient by0.05, reaching2.95 at rank30. Both flat and attribute damage coefficients must improve with purchased skill rank.
+- **Guaranteed hit against a valid target**, i.e. bypass normal hit/evasion accuracy rolls, but do not bypass target validity/range, attack interruption, applicable immunity or other normal execution constraints. Successful shield-absorbed hits still count under the prior approved rule. No taunt or Resolve from an invalid/canceled strike.
+- **Cannot critically hit**. Generate additional ordinary threat beyond the damage-derived threat, as well as the existing taunt against susceptible targets. Exact threat coefficient and its rank progression remain OPEN.
+- User wants **greater flat damage growth than +3 per extra rank**. Do not retain +3 as final. User has not specified the replacement numeric coefficient yet.
+
+### Revised designer proposal, pending confirmation
+
+Suggest doubling flat growth to **+6 per additional purchased rank** without changing the rank1 damage or STR coefficient progression:
+
+`RawPhysicalDamage(r)=10+6*(r-1)+(1.5+0.05*(r-1))*STR`, for purchased rank r=1..30.
+
+| Rank | Proposed flat damage | Approved STR coefficient |
+|---:|---:|---:|
+|1|10|1.50|
+|10|64|1.95|
+|20|124|2.45|
+|30|184|2.95|
+
+Old proposed rank30 flat damage97 increases to184 (+87). The exact **+6 per rank is a designer proposal**, NOT user-approved yet. No double-counting weapon/base damage or implicit changes to normal basic attacks. Apply shared damage mitigation after the raw calculation.
+
+All other Guardian mechanics and six skill rank caps totaling150 remain unchanged. Documentation only; no Unity code, builds, tests or deployment changes.
+
+## GUARDIAN-025 — 2026-12-02 Round 24 Provoking Strike +15 flat damage per additional rank approved
+
+User chooses **"i think +15 damage per rank"** in response to Round23's pending flat-growth proposal. This selects **+15 flat raw Physical damage per additional purchased skill rank** instead of the previous +6 designer proposal or original +3. Keep the approved rank1 flat10, STR coefficient1.50 and +0.05 STR coefficient per additional rank.
+
+### Approved first-playtest raw damage formula
+
+For purchased Provoking Strike rank `r=1..30`:
+
+`RawPhysicalDamage(r)=10+15*(r-1)+(1.5+0.05*(r-1))*STR`
+
+| Purchased rank | Flat raw damage | STR coefficient |
+|---:|---:|---:|
+|1|10|1.50|
+|10|145|1.95|
+|20|295|2.45|
+|30|445|2.95|
+
+Example at STR300, rank30: raw Physical damage = 445 + 2.95*300 = **1330**, before applicable enemy mitigation. This is a first-playtest calculation, not measured runtime DPS.
+
+### Preserve previously approved mechanics
+
+- Single-target Physical sword skill; guaranteed hit on a valid target, cannot crit, additional ordinary threat beyond damage-derived threat.
+- Rank1->30 cooldown15s->8s, forced taunt1.5s->4s on susceptible targets, Resolve+5->+10 once on successful hit (including shield absorption). Hold the Line personal Resolve multiplier applies; self-target Intercede incoming-damage-only bonus does not.
+- Both flat and attribute damage coefficients increase with each purchased rank. Follow the shared raw damage/mitigation pipeline and avoid double-counting weapon damage.
+- Exact additional threat magnitude/progression and Challenge's ordinary threat coefficients remain open. No changes to basic attacks, other skill rank progressions, global aura rules, or all-six caps totaling150.
+
+This supersedes the pending +6 flat-growth suggestion in GUARDIAN-024. User selected the replacement number; no extra approval required for this first-playtest formula. Later tuning through actual playtesting remains possible.
+
+**Documentation only: no Unity source, assets, builds, tests, branch merges or deployment changed.**
+
+## GUARDIAN-026 — 2026-12-02 Round 25 threat proposal and source audit before final approval
+
+User responds **"i thiink yes... but how does threat work in our game?"** to proposed Guardian Provoking Strike damage-derived threat multiplier3x at r1 to6x at r30 and Challenge flat extra threat500 at r1 to2500 at r20. Treat this as favorable but tentative feedback and a request to examine current mechanics before finalizing numeric threat design. No Unity changes authorized.
+
+### Verified committed source (snapshot c5be44320b0fda1086fa9d6e9d01d26252e3f606)
+
+- `Assets/_DiceFree/Scripts/AI/AggroBehaviour.cs` lines24,59–103,110–173: ordinary enemies keep a Dictionary<CombatActor,float> per enemy. Sight/awareness autoacquisition seeds nearest eligible target with1 threat. OnDamaged adds result.applied (actual HP damage) to the attacker's entry, not raw damage. This is not a fully general highest-threat selector: outside the valid-challenger guard, OnDamaged orders the latest eligible attacker; Update retains a current target, and on reacquisition chooses strongest retained pursuit or eligible departed summon owner, otherwise nearest eligible target. A lower-threat attacker can therefore pull a mob simply by damaging it. Active forced challenge protects the challenger; after expiry the challenger can still suppress a new switch when its threat exceeds the incoming attacker's threat. Neither case amounts to continuously selecting the highest eligible threat across the entire table.
+- `Assets/_DiceFree/Scripts/Combat/Health.cs` lines80–116: Health.Damaged only fires for applied HP damage >0, after shields/redirectors and actual current-HP clamp. Miss/fully shielded hit gives no normal damage threat through this path; overkill beyond remaining HP does not count. Heal/HealFrom calculate actual restored HP and emit Healed(applied) without healer identity. `PriestSkillCaster.cs` calls HealFrom(actor.Stats,amount). No ordinary healing threat hookup exists in the inspected AggroBehaviour/Health/Priest path. Do not equate this narrow audit with exhaustive proof no bespoke encounter can add healer/support threat.
+- `docs/COMBAT.md` lines230–261 documents intended general action-specific threat coefficients, healing threat, optional detailed UI and encounter overrides. The implementation audited here is narrower than that design intent.
+- `AggroBehaviour.TryChallenge` lines59–76 sets caster's entry to highest existing threat plus max(1,extraThreat); it does NOT simply add extraThreat to caster's prior entry. It also retains pursuit, passes the delta to an optional encounter-specific IChallengeThreatReceiver, and forces attack target for duration only if receiver permits or enemy is not boss-tagged by default. A valid immune boss challenge can return true and gain ordinary threat without forced targeting.
+- `Assets/_DiceFree/Scripts/Combat/DefenderSkillCaster.cs` lines55,271–284: current parent Challenge invokes TryChallenge(actor, ChallengeDuration(rank),35+8*rank). Parent duration=2+.08*(rank-1). Parent Challenge grants10 base Resolve once if at least one target succeeds; the existing TryChallenge boolean includes valid boss targets even without forced targeting. This is current parent source, not a new Guardian boss Resolve signoff.
+- `Assets/_DiceFree/Scripts/Application/BriarbackChieftainEncounter.cs` lines25–42,98–107,123–166,227–238: maintains a separate encounter-specific threat table, opts out of forced Challenge and accepts added challenge delta; damage increments by max(1,applied), axe selects highest threat outside melee, while main attack/overhead Smash use current BasicAttack target. Ordinary and encounter threat tables can diverge; audit consistency before assuming a common global boss target selector.
+- `CombatActor.cs` lines128–135 and `ThiefSkillCaster.cs` line108: Conceal(.05f) fires ThreatReduced retention .05 and cancels enemy basic attacks targeting concealed actor. AggroBehaviour.ReduceThreat multiplies stored entry by retention; inspected boss receiver handles event too. No passive time-based decay found in AggroBehaviour; tables reset on restoration/return-to-home state clearing/disable, with invalid entries pruned during relevant reacquisition. Bosses may have bespoke lifecycle.
+
+### Recommended design revision, awaiting user confirmation
+
+1. Preserve proposed Provoking Strike total damage-derived threat factor3x->6x, i.e. total=applied HP damage * factor, not ordinary damage threat PLUS another full factor. For r1..30 suggest factor=3+3*(r-1)/29. A max-rank strike applying1000 HP damage generates6000 total damage-derived threat, including normal1000. Whether the forced-taunt portion also catches up to leader and what minimum threat applies to a fully absorbed valid hit remain separate questions; do not silently use TryChallenge and unintentionally double-count or snap the table.
+2. Interpret Guardian Challenge's proposed500->2500 as the **lead ABOVE highest existing threat on each affected enemy**, preserving parent taunt catch-up identity, rather than ordinary additive-only flat threat. Suggested margin=500+2000*(r-1)/19, r1..20. Keep previously approved duration2->4, radius5m, cooldown15->10 and +10 base Resolve once on effective cast. Boss forced-target immunity remains; normal threat still applies. This leader-relative interpretation is a new recommendation not explicitly accepted yet.
+3. Before Guardian runtime balance, finish a coherent shared threat implementation: all eligible ordinary targeting should obey highest stored threat outside active forced targeting, with encounter-specific overrides respected; healing attribution/coefficients, shield-only hits, support threat, switching thresholds and event order remain design questions. Do not assume the previous 3x/6x and 500/2500 proposal fixes the current target selection gap.
+
+All approved Guardian skill formulas and ranks preserved. Documentation/source audit only. No gameplay changes, tests or balance validation performed.
+
+## 2026-12-02 — Guardian interview paused
+
+User explicitly pauses Guardian after Round 25 to redesign the shared threat system from scratch. Existing approved Guardian skill values are preserved; provisional threat coefficients remain provisional. Continue the [shared threat redesign](../THREAT_SYSTEM_DESIGN.md) before resuming Guardian. No Unity changes.
+
+## 2026-12-07 — Shared threat redesign Round 46 handover
+
+Shared threat design interview consolidated. Use [current implementation specification](../THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](../THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](../THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.
