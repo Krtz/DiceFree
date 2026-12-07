@@ -1,6 +1,6 @@
 # Shared threat system redesign
 
-**Status:** Design interview in progress; Rounds 1–21 approved through 2026-12-07; buffs/debuffs, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
+**Status:** Design interview in progress; Rounds 1–22 approved through 2026-12-07; taunts, source lifecycle, spatial implementation details and remaining threat rules pending. Guardian design is paused at Round 25 until shared threat behavior is designed and repaired. This document governs new threat design; historical class-specific notes are preserved. No gameplay implementation authorized by this round.
 
 ## THREAT-001 — Round 1: Hybrid threat architecture
 
@@ -332,3 +332,15 @@ Guardian remains paused. Documentation only; no Unity code, builds, tests, balan
 - Guardian abilities may later receive individually approved threat generation when its design resumes. Do not assign new values to Intercede, Iron Guard, Bulwark or Hold the Line now.
 
 **Next interview:** ordinary non-CC buffs, debuffs and auras; consider zero defaults with explicit skill-authored threat, separately from previously approved healing, shielding and CC. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.
+
+## THREAT-022 — Round 22: zero default utility threat and explicit authored contributions (2026-12-07)
+
+**USER APPROVED option A:** zero automatic threat for ordinary buffs, debuffs, auras, cleanses and dispels. Support explicit skill-authored threat contributions independent of damage, healing, shielding and CC.
+
+- Ordinary non-CC buffs/debuffs, friendly and hostile auras, cleanses and dispels do not automatically generate threat merely through application, refresh, periodic maintenance, removal or expiration. This includes ordinary damage/attack-speed/movement-speed/attribute/critical buffs, Mana and class-resource restoration, non-CC defense/resistance reductions, damage-taken amplifiers and enemy damage reduction. Previously approved CC categories (including hostile slows and attack-speed reduction), healing, conventional shields and other independently qualifying effects retain their own rules; do not zero these contributions merely because their delivery is described as a buff, debuff or aura.
+- Explicit skill-authored numerical threat contributions independent of damage, healing, shields and CC must be supported. A skill may generate such threat even with no positive contribution in those categories. The generic default is zero; only an explicitly authored contribution generates this extra threat. Existing coefficient and multiplier overrides remain supported, including nonzero overrides for zero-default categories.
+- For each authored exception, define the successful trigger, numerical value/formula, skill-rank/stat scaling if applicable, source ownership, eligible enemy routing and event deduplication. Support both directly targeted and support-style routed threat where explicitly defined. Do not prescribe a universal flat value, scaling curve, distribution mode, failed-application behavior, or automatic pull policy for all custom contributions; these are skill/implementation decisions still pending. No new individual skill threat values are approved.
+- Explicit threat contributions are separate from forced targeting/taunts, threat transfers and threat reduction. Preserve all prior independently qualifying damage, CC, healing, shield and protection rules; count each authored resolved contribution only once and do not infer an extra contribution from duplicate callbacks.
+- Illustrative class consequences: ordinary Battle Cry buffs, Hunter's Mark's mark alone, Elemental Weaving resistance aura and Hold the Line's ordinary aura do not automatically generate threat; Half-Life damage ticks, Shield Sweep damage and Wild Growth's qualifying damage/healing/CC retain prior approved threat behavior. These are applications of the global default, not changes to skill effects or approvals of new individual overrides.
+
+**Next interview:** taunt numerical catch-up, threat margins and forced targeting, including valid taunts against taunt-immune bosses. Guardian remains paused. Documentation only; no Unity code, builds, tests, balance validation or Mana changes.

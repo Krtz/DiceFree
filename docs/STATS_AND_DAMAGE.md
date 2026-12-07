@@ -1711,3 +1711,7 @@ User approves additional-capacity-only application threat for identical nonstack
 ## 2026-12-07 — Shared threat redesign Round 21: other protection defaults
 
 User approves zero default protector-side threat for Mana-based absorption, active damage reduction, active defense/resistance increases, damage redirection, invulnerability/immunity and passive mitigation. Explicit skill-specific nonzero overrides must remain supported, with individual triggers, bases and routing defined when designed. Conventional shield threat and ordinary attacker damage threat remain separate and unchanged. No specific skill override approved. See [THREAT-021](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
+
+## 2026-12-07 — Shared threat redesign Round 22: ordinary utility and authored threat
+
+User approves zero automatic threat for ordinary buffs, debuffs, auras, cleanses and dispels, with explicit skill-authored threat contributions independent of damage, healing, shielding and CC. Preserve all previously approved qualifying effects (including CC delivered through debuffs/auras), category overrides and separate taunt/transfer behavior. Explicit additional threat defaults to zero; its trigger, basis and routing must be authored. No individual override value approved. See [THREAT-022](THREAT_SYSTEM_DESIGN.md). Guardian paused; documentation only.
