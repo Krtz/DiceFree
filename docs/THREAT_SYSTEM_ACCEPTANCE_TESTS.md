@@ -25,6 +25,7 @@
 | G16 | G A/E | Ally-capable shield5000=>1250 including self; exclusively self-only0; replacement3000 to5000=>500; equal or duration refresh0. |
 | G17 | G A/E | Shared5000 pool four recipients, union5 enemies=>250 each; four independent5000 shields total5000 before routing; consumption/expiry0. |
 | G18 | G A/E | Ordinary buffs, cleanse, aura, mitigation, resource restoration zero; authored extra contribution once; independent qualifying CC/damage retained. |
+| G19 | G A/E/P | Advancement: sufficiently healthy enemy, hard CC3s at current class L60=>2700; after advancement to L1=>45 before modifiers. Verify actual active manifestation level and log playtest impact; no formula substitution without approval. |
 | T01 | T A/E | Current10000: in reach11000 and outside13000 exactly no switch; just above applicable threshold qualifies. |
 | T02 | T A/E | Melee12000 and ranged13500 both qualify=>13500; ranged12900 fails, melee11500 wins; ties closest then stable ID. |
 | T03 | T E | Ranged enemy reach15m uses110% within inclusive boundary; no reach fallback2m; move across boundary without new threat switches by next500ms check. |
@@ -42,6 +43,8 @@
 | M07 | M A/E | Transfer75% of20000=>15000/5000, second=>3750/1250; total conserved; scope image30m+LOS, no forced switch. |
 | M08 | M E | Targetable summon own threat; proxy owner; authored split not duplicated; terminal damage before removal; decoy disappearance no return. |
 | M09 | M A/E | Reduction40000 P.5 F1000=>19000, clamp0; no distance/LOS default; no restoration; Thief legacy95% preserved pending review. |
+| M10 | M E/P | Two or more tanks chain valid taunts against susceptible boss; latest wins, normal skills suppressed, cooldowns continue, exempt mechanics remain functional, immune boss receives numerical catch-up only. Record suppression uptime and missed skill opportunities; no automatic DR. |
+| M11 | M E/P | Repeated image creation and expiry with controlled authored transfer fixtures: conserved transfer then permanent deletion; measure shedding versus cooldown, flag unapproved class tuning. |
 | L01 | L E | Initial proximity closest valid seed1; others no entry; hostile success uses normal contribution; miss/evade/immune seed1 only idle; cancelled/invalid none. |
 | L02 | L E | Party combat does not assign all entries; healing idle enemy no pull; valid no-entry fallback after zero entries. |
 | L03 | L E/P | Death clears actor only, resurrection zero; later surviving DoT/HoT credits new threat only; dead ticks discarded. |
@@ -58,6 +61,8 @@
 | D03 | D A | Existing transfer donor/receiver timers preserved, newly created recipient fresh15s; reduction does not reset. |
 | D04 | D A | Decay result below0.01 clamps0, exactly0.01 retained; non-decay tiny positive contribution retained. |
 | D05 | D E/P | Disabled configuration no decay; other threat mechanics unaffected; compare A/B playtest, tank penalties and actual usefulness before final tuning. |
+| D06 | D A/E | Positive numerical taunt catch-up delta resets only credited actor/enemy timer even without ordinary generated threat or successful force; zero delta and no other positive contribution do not reset. Independent positive suppression CC resets normally. |
+| D07 | D E/P | Matched decay on/off encounters: tank defensive interval and scripted downtime while healer continues effective healing; capture threat/aggro timelines, useful recovery, tank penalties and relevance. Record observations, no preapproved change. |
 | U01 | U E/P | Universal toggleable nameplate state separate HP, warning80/danger95 inclusive, actual aggro distinct from numerical>100%. |
 | U02 | U E | No current or zero denominator no invalid numeric display; explicit aggro/taunt/untargetable/unstable/scripted/resetting states; concealed stored value visible where applicable. |
 | U03 | U E/P | Selected enemy frame authoritative primary target; detailed meter hidden default, move/resize/hide, exact values all roles, independent summon rows; decay status only meter. |
@@ -65,6 +70,9 @@
 | I02 | I P | Host and at least one remote client: tank/DPS/healer gameplay, proximity pull, threshold switch, taunt immune/normal, death/revive, concealment, summon, linked pack, reset; authoritative agreement and no stale events. |
 | I03 | I E/P | Repeat under latency/reordering/disconnect, scene/instance transitions, many enemies and periodic ticks; no duplicate contributions or runaway scans; profile performance and report observed results. |
 | I04 | I E | Unity regression and target-platform build; report actual errors/warnings and evidence, no unrelated regressions; no claim of playtest completion from build alone. |
+| I05 | I E/P | Early playable tank/healer/DPS small-pack milestone using integrated mechanics or controlled fixtures: diagnostic server trace explains each switch with sequence, attribution/category, base/modifiers, per-enemy delta and before/after, override, threshold/eligibility and reason. Extend to images, stealth, immune bosses and resets as gates allow. |
 
 ## Sign-off and deferred cases
 All mandatory applicable rows pass or have explicit user-approved deferral; unresolved material gameplay decisions in specification section9 require review before relevant phase is signed off. Add targeted acceptance cases for those resolutions; do not invent expected values. Record Threat Disengagement A/B findings (usage, aggro recovery, tank penalty, exploits, relevance), decide keep/retune/remove separately. Class coefficient review remains outside shared implementation. Final validation must include actual multiplayer gameplay; if unavailable mark blocked, not passed. No test execution or Unity modification in Round46.
+
+Post-Round46 Codex review adds targeted progression, chained-taunt, decay and diagnostic milestone tests; no balance changes or execution claims. See specification review section.
