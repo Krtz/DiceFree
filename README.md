@@ -9,6 +9,10 @@ The game is intended to combine:
 - DiceBound's love of hidden unlocks, strange classes, build-changing loot, account progression, secrets and escalating difficulty;
 - a proper standalone 3D action-RPG structure with visible equipped gear and a world that can grow for years.
 
+## Language and spelling convention
+
+**User-approved global standard (2026-12-08): British English (en-GB)** is DiceFree's player-facing English spelling convention. Use British spelling for menus, HUD, tooltips, item and ability descriptions, quests, NPC dialogue, tutorial/help text, and English localisation strings (e.g. armour, defence, colour, centre, behaviour, favourite, customise, honour). Follow the same convention in new design prose where practical. Preserve established proper names, third-party terms, API/code identifiers, asset paths, save keys and external interface contracts; do not mechanically rename them. Existing American-spelled player-facing strings should be audited and migrated separately without breaking identifiers or saves. This is a documentation rule, not a completed localisation pass.
+
 ## Current status
 
 **Cornberg blockout, combat, timed respawn, XP and the first crop quest.**
