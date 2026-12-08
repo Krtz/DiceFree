@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** Active, Rounds25–27 approved 2026-12-08; threat, taunt cooldowns and Iron Guard storage/release rules approved for first playtest. Six caps total150. Level gates, attributes, advancement and implementation remain open.
+**Status:** Active, Rounds25–28; core skill and Iron Guard rules approved, first unlocks and early specialisation approved, exact 150 gate proposal audited and pending sign-off; attributes, advancement and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -930,3 +930,19 @@ User explicitly requires **British English (en-GB)** spelling throughout DiceFre
 **USER APPROVED:** No stored-damage cap; hostile direct damage and hostile damage-over-time ticks (including pre-existing DoTs) during the stance contribute eligible pre-mitigation raw damage; include the portion redirected to Guardian by Intercede exactly once, not the original ally packet again; exclude reflected damage. Successful hard CC ends the stance and immediately releases the accumulated Physical AoE shockwave. Lethal damage/death during the stance also releases the accumulated shockwave instead of discarding it. Normal expiry still releases after two seconds. No new CC immunity. Preserve rank1..25, cost20 Resolve, +500..+5000 each PDEF/MDEF, 25%..100% release ratio, radius5m, cooldown60..36s, action lock, normal1x outgoing damage threat modified by Hold the Line where eligible, and zero extra protection-side threat. All six Guardian caps still total150; TierII Defender and shared threat/Mana rules unchanged.
 
 **Implementation recommendations, not additional user-approved balance rules:** include the eligible triggering damage packet before terminal release; guard each activation against duplicate release when hard CC, death and expiry coincide; use authoritative causal packet identities and exclude reflection recursively. Resolve exact hard-CC classification using shared status rules. Death-triggered damage must not restore dead actor threat or override shared death/lifecycle eligibility; verify damage attribution and ordering with regression cases. Test uncapped storage under large boss hits, redirected DoT, full mitigation, hard CC, death and coincident terminal events. No gameplay validation claimed. Next: Guardian skill first-unlock levels and exact per-rank gates, starting attributes/growth, advancement mentor/trial. Documentation only.
+
+
+## GUARDIAN-030 — 2026-12-08 Round 28: first unlocks approved, early-specialisation rank gates designed and audited
+
+**USER APPROVED:** first unlocks Provoking Strike1, Hold the Line2, Challenge3, Bulwark6, Intercede10, Iron Guard12; early-specialisation distribution; one earned skill point at every Guardian class level1..150, no free starting ranks. User requests exact 150 individual gates and mathematical audit. **DESIGNER PROPOSAL produced under that instruction (exact gate integers await explicit sign-off):** maximum eligibility levels65/85/95/110/120/125 respectively. Each rank r uses gate a+floor((r-1)*(b-a)/(N-1)), with a first level, b final level and N cap. Sequential purchase, normal available-point constraint; eligibility never grants free ranks.
+
+| Skill | Cap | First | Last | Exact eligibility levels in rank order |
+|---|---:|---:|---:|---|
+| Provoking Strike | 30 | 1 | 65 | 1, 3, 5, 7, 9, 12, 14, 16, 18, 20, 23, 25, 27, 29, 31, 34, 36, 38, 40, 42, 45, 47, 49, 51, 53, 56, 58, 60, 62, 65 |
+| Hold the Line | 25 | 2 | 85 | 2, 5, 8, 12, 15, 19, 22, 26, 29, 33, 36, 40, 43, 46, 50, 53, 57, 60, 64, 67, 71, 74, 78, 81, 85 |
+| Challenge | 20 | 3 | 95 | 3, 7, 12, 17, 22, 27, 32, 36, 41, 46, 51, 56, 61, 65, 70, 75, 80, 85, 90, 95 |
+| Bulwark | 30 | 6 | 110 | 6, 9, 13, 16, 20, 23, 27, 31, 34, 38, 41, 45, 49, 52, 56, 59, 63, 66, 70, 74, 77, 81, 84, 88, 92, 95, 99, 102, 106, 110 |
+| Intercede | 20 | 10 | 120 | 10, 15, 21, 27, 33, 38, 44, 50, 56, 62, 67, 73, 79, 85, 91, 96, 102, 108, 114, 120 |
+| Iron Guard | 25 | 12 | 125 | 12, 16, 21, 26, 30, 35, 40, 44, 49, 54, 59, 63, 68, 73, 77, 82, 87, 92, 96, 101, 106, 110, 115, 120, 125 |
+
+**Mathematical audit PASSED:** 150 entries; all requested first gates match; each skill strictly increases; all gates in1..150; for every integer L=1..150 total eligible rank count >= L, so no forced unspent point on an eligible sequential purchase path. Eligible counts at levels1/10/25/50/65/75/100/125/150 = 1/13/36/78/102/114/137/150/150. All eligible by125, all points only by150. Earlier specialisation trades off other ranks, not extra points. No gameplay validation. Preserve GUARDIAN-029 Iron Guard and prior skill balance. Next: exact schedule sign-off, Guardian attributes/HP and growth, mentor/trial. No Unity changes.
