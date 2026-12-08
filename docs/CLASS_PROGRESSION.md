@@ -1228,3 +1228,12 @@ See [Guardian Round39](classes/GUARDIAN_TIER3_DESIGN.md).
 **Global healer design principle:** user wants all healers to have some form of Revive/resurrection. Apply to dedicated healer designs, with class-specific mechanics subject to shared resurrection/death rules; no automatic retrofit or universal exact cast/cost/CD. Parent Priest Revive retained for selected first evolution, exact tuning pending. Preserve SPR-based parent identity as reference, no stat or resource formula changes. All questionnaires include optional comments field. Documentation only; no Unity changes or gameplay tests.
 
 See [Priest Tier III Round1](classes/PRIEST_TIER3_DESIGN.md).
+
+
+## PRIEST-T3-002 — 2026-12-08 Round 2: Bishop identity and initial kit approved
+
+**USER APPROVED:** current first Priest Tier III evolution is BISHOP. Free-text explicitly supersedes the form's other-name selection and historical High Priest/Hierophant direct-healing concepts. Keep the direct-healing archetype and all six selected ability concepts: Greater Holy Light, Divine Radiance, Prayer of Restoration, Purify, Revive, Divine Grace. Exclusively Light elemental magic (supersedes dominant-plus-secondary direction); non-elemental utility/resurrection and ordinary Physical non-elemental basic attacks remain possible under shared rules. SPR primary for both spell damage and healing, staff compatibility, Mana + evolved Grace; automatically empower next spell when Grace reaches maximum, rather than manual arming. Exact Grace generation, cap, consumption, empowered effects, eligible spells, ranks, mana costs, cooldowns and coefficients remain open. No automatic transfer of parent numbers. Preserve dual-purpose solo viability and all-healer resurrection principle.
+
+**Future lineage direction:** user prefers Mystagogue and Hierophant for buff-focused healer identity, rather than Bishop; Mystagogue as possible Tier III and Hierophant as possible Tier IV. Oracle remains prevention-focused concept, Prophet possible Tier IV. Bishop's possible Archbishop/Cardinal higher evolution remains provisional; no final Tier IV tree/mechanics approved. Druid future separate Tier II candidate; finish original Priest and Acolyte coverage first. No new World1 roster expansion. All questionnaires include optional comments field. Next design Greater Holy Light and automatic Grace behaviour, then other selected abilities and exact rank budget. Documentation only; no Unity changes or gameplay tests.
+
+See [Bishop Round2](classes/PRIEST_TIER3_DESIGN.md).
