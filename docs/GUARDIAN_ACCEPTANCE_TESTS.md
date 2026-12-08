@@ -1,0 +1,37 @@
+# Guardian and Forsaken Quarry acceptance checklist
+Status: NOT EXECUTED. Design checklist, not evidence. Record test IDs, build SHA, expected/actual, pass/fail, logs and manual multiplayer evidence. Reference GUARDIAN_IMPLEMENTATION_SPEC.md and shared threat acceptance suite.
+- [ ] ADV-01: Defender59 rejected; 60+ active quest and qualified clear accepted; no class/quest gate for ordinary dungeon; world gate preserved
+- [ ] ADV-02: Separate Lv1 Guardian with point1/ranks0, parent unchanged; repeat turn-in/reload cannot duplicate class or items
+- [ ] ADV-03: Compatible sword/shield/armour retained, no training grant even empty slots; incompatible gear safe inventory/bank reconciliation, atomic rollback if full
+- [ ] ADV-04: Catalogue, portraits, dev room, quest and atlas markers, save reload and manifestation switch; British English
+- [ ] GATE-01: Compare all 150 literal gates with approved table; verify per-skill sequential ranks, point budget at every level1..150, no rank0 activation
+- [ ] GATE-02: Check exact stat endpoints and intermediate growth, gear and shared HP regen; no Mana; parent unaffected
+- [ ] RES-01: Incoming raw before mitigation/shield, fully absorbed hit eligible, miss/friendly/invalid not; cap100, rolling capacity/refill12, fractions, out-of-combat decay and no combat decay
+- [ ] RES-02: Hold rank0/1/25 generation, self Intercede max2.4 before caps; explicit skill grants separate from incoming budget; basic neutral
+- [ ] PS-01: Rank1/30 raw formula, CD30/20, Resolve5/10, forced duration1.5/4; guaranteed valid hit noncrit, shield absorption; invalid no grant
+- [ ] PS-02: Numerical match-highest then ordinary damage and suppression atomic; immune boss handling and no duplicate threat
+- [ ] CH-01: Radius5m, rank endpoints CD40/30, duration2/4, flat500/2500; zero damage; +10 once per effective cast including immune positive numerical, none empty
+- [ ] CH-02: Both taunts post-Tenacity CC .6 extension-only, replacement, numerical catchup unscaled; Hold affects generated threat only; no permanent taunt assumption
+- [ ] HOLD-01: 12m aura self and allies, strongest identical only, +20/rank each defence; rank25+500 each; personal Resolve/threat1.5, not ally multiplier; no aura threat
+- [ ] HOLD-02: Verify parent aura range decoupled from hostile Challenge/Bash where approved; no unintended parent balance changes
+- [ ] BUL-01: Cost25, 4s, CD22/16, reduction30/55% per matching channel once, insufficient resource rejected; no mitigation threat, raw Resolve unaffected
+- [ ] INT-01: Ally raw1000 rank20 split600/400 before separate mitigation, both schools direct/DoT, original attribution, no duplicated proc/crit/Resolve; full absorption
+- [ ] INT-02: Initial10m, persist6s after leaving range; CD20, zero cost/grant, personal defence100/500; self no redirect, incoming-only gain bonus; no additional threat
+- [ ] INT-03: Overlapping redirect, invalid/dead actors, cancellation and logout clean up; no loops or stale buffs
+- [ ] IRON-01: Cost20, CD60/36 exactly -1 per rank, duration2, action lock, defence500/5000, radius5; stored raw1000 gives250/1000 per enemy, zero gives0
+- [ ] IRON-02: Uncapped large hits; direct/DoT pre-existing, redirected portion once, reflected excluded; mitigation does not reduce storage
+- [ ] IRON-03: Expiry/hard CC/lethal death release exactly once including triggering packet as appropriate; coincident events, no restored dead threat, no stale stance; ordinary damage threat only
+- [ ] DUN-01: All classes access, recommended60 no min, physical entrance, fixed stats for solo and 4 players; 60s staging, dummy, one occupancy, lock roster/gear, no late join or class switch
+- [ ] DUN-02: All players dead or all NPCs dead failure; full reset with no leftover state; free unlimited retry; individual death with survivors can win
+- [ ] DUN-03: Standard reconnect, disconnect actor, abandon/reset, self-respawn world forfeits credit/reward and cannot rejoin; normal resurrection before departure
+- [ ] DUN-04: Quest credit all eligible active quest Defender60+ with damage/threat, no credit idle/ineligible, qualifying dead remaining participant gets credit; durable save before extraction and repeat-safe turn-in
+- [ ] BOSS-01: HP50000, raw350/2s, level60, defence150/150, speed4, Tenacity50, zero passive regen; fixed regardless party size
+- [ ] BOSS-02: Sweep700 cone90/5m 1s/10s; Earth1050 radius6 2s/18s; Execution2100 random living NPC 3s/25s interrupt/taunt suppression
+- [ ] BOSS-03: Piercing1750 width2 3s/25s furthest player/NPC incl aggro, follows until release, first collision only, any eligible interceptor, no charge, uninterruptible/taunt ignoring; test tie/obstruction/death and chosen damage school
+- [ ] BOSS-04: Independent cooldowns no overlapping special casts; NPC ordinary AoE avoidance and not auto-solving protected mechanics; exact NPC stats, unlimited resources, healer lowest percentage and cadence; ordinary threat
+- [ ] LOOT-01: Exact six ilvl60 stats/rarities/eligibility; normal private reward choice 5% rare override/75-25 normal branch, no duplicate choices or premature gear award
+- [ ] LOOT-02: Boss XP3300 ordinary rules; alternative3000 XP+1000 gold, choose once, no double claim, save/reconnect/shared bank
+- [ ] LOOT-03: Ring +3% outgoing Fire/Metal damage/heal/shield each, other elements unchanged, no flat regen, no incoming/penetration/resistance/efficiency effects; snapshot/stacking and removal verified
+- [ ] PLAY-01: Solo minimum eligible Defender with reasonable gear and real 2–4 player session; threat, healing and interception observable, test failures and recovery
+- [ ] PLAY-02: Record encounter duration, NPC deaths, damage/heal/threat logs, gear, performance and network behavior; no arbitrary duration target; report tuning separately
+- [ ] PLAY-03: Run shared threat suite and existing class/dungeon/save regression tests; compile/build with evidence; verify no unrelated global Mana change
