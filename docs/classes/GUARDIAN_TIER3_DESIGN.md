@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** Active, Round25 resumed and approved 2026-12-08; threat coefficients and Hold the Line revision approved for first playtest; substantially longer taunt cooldown endpoints pending. Six caps total150. Defensive threat overrides, Iron Guard edge cases, level gates, attributes, advancement and implementation remain open.
+**Status:** Active, Rounds25–26 approved 2026-12-08; threat coefficients, Hold the Line revision, longer taunt cooldowns and defensive threat rules approved for first playtest. Six caps total150. Iron Guard edge cases, level gates, attributes, advancement and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -911,3 +911,15 @@ User explicitly requests much longer cooldowns at maximum rank for both taunt sk
 User explicitly requires **British English (en-GB)** spelling throughout DiceFree's player-facing English text. See root README language convention. Apply to new/revised UI, tooltips, dialogue, quest text, item/skill descriptions and localised English strings; legacy text audit/migration is separate. Preserve proper names and technical identifiers unless explicitly authorised to rename.
 
 **Next:** decide taunt cooldown endpoints, then defensive threat overrides, Iron Guard edge cases, level gates, attributes and advancement. Design documentation only; no Unity code, builds, tests, Mana changes or localisation implementation.
+
+## GUARDIAN-028 — 2026-12-08 Round 26: taunt cooldowns and defensive threat finalised
+
+**USER APPROVED** Provoking Strike cooldown30s at purchased rank1 to20s at rank30; Challenge cooldown40s at purchased rank1 to30s at rank20; preserve both previously approved taunt duration curves. Intercede generates no additional redirection threat, Bulwark generates no additional mitigation threat, Iron Guard shockwave uses normal1x damage threat modified by Hold the Line.
+
+- Provoking Strike cooldown(r)=30-10*(r-1)/29 seconds for purchased rank1..30; base taunt duration(r)=1.5+2.5*(r-1)/29 seconds. Challenge cooldown(r)=40-10*(r-1)/19 seconds for purchased rank1..20; base taunt duration(r)=2+2*(r-1)/19 seconds. Smooth linear interpolation follows the presented proposal and approved endpoints; retain fractional internal values. These cooldowns supersede15->8s and15->10s respectively in all historical Guardian entries; TierII Defender remains unchanged.
+- At both maximum ranks and zero Tenacity, the simple sustained suppression upper bound from these two abilities alone is4/20+4/30=1/3 (33.33%). This is a theoretical bound assuming successful, nonoverlapping applications, not measured uptime. No change to global Tenacity, taunt suppression, replacement, numerical catch-up, CC or diminishing returns.
+- Intercede and Bulwark retain zero automatic protection-side threat, including redirected damage, prevention, activation or duration; no extra authored threat override. Preserve their existing Resolve and mitigation mechanics.
+- Iron Guard shockwave: ordinary eligible resolved damage threat (actual HP loss + eligible conventional shield and Mana-barrier absorbed damage) at skill multiplier1, per affected enemy; Hold the Line personal generated-threat multiplier1+0.02*HoldRank applies as usual. Rank25 Hold yields1.5x total in absence of other modifiers. No additional stance, incoming-damage storage or defence-buff threat; no implicit reflect or taunt. Hold the Line aura itself has zero automatic threat.
+- Preserve GUARDIAN-027 numerical taunt parameters, Resolve rules, revised personal Hold the Line +2 percentage points per rank for both Resolve and threat (max50% each), and all six rank caps totalling150. No change to Mana or British English standard.
+
+**Next interview:** Iron Guard storage cap, direct/DoT/redirected damage eligibility, reflected damage safeguards, hostile CC and lethal interruption, then level gates, attributes and advancement. No additional Iron Guard edge-case policy approved by this round. Documentation only; no Unity code, builds, tests or balance validation.
