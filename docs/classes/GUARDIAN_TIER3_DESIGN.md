@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** Active, Rounds25–26 approved 2026-12-08; threat coefficients, Hold the Line revision, longer taunt cooldowns and defensive threat rules approved for first playtest. Six caps total150. Iron Guard edge cases, level gates, attributes, advancement and implementation remain open.
+**Status:** Active, Rounds25–27 approved 2026-12-08; threat, taunt cooldowns and Iron Guard storage/release rules approved for first playtest. Six caps total150. Level gates, attributes, advancement and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -923,3 +923,10 @@ User explicitly requires **British English (en-GB)** spelling throughout DiceFre
 - Preserve GUARDIAN-027 numerical taunt parameters, Resolve rules, revised personal Hold the Line +2 percentage points per rank for both Resolve and threat (max50% each), and all six rank caps totalling150. No change to Mana or British English standard.
 
 **Next interview:** Iron Guard storage cap, direct/DoT/redirected damage eligibility, reflected damage safeguards, hostile CC and lethal interruption, then level gates, attributes and advancement. No additional Iron Guard edge-case policy approved by this round. Documentation only; no Unity code, builds, tests or balance validation.
+
+
+## GUARDIAN-029 — 2026-12-08 Round 27: Iron Guard storage and release edge cases approved
+
+**USER APPROVED:** No stored-damage cap; hostile direct damage and hostile damage-over-time ticks (including pre-existing DoTs) during the stance contribute eligible pre-mitigation raw damage; include the portion redirected to Guardian by Intercede exactly once, not the original ally packet again; exclude reflected damage. Successful hard CC ends the stance and immediately releases the accumulated Physical AoE shockwave. Lethal damage/death during the stance also releases the accumulated shockwave instead of discarding it. Normal expiry still releases after two seconds. No new CC immunity. Preserve rank1..25, cost20 Resolve, +500..+5000 each PDEF/MDEF, 25%..100% release ratio, radius5m, cooldown60..36s, action lock, normal1x outgoing damage threat modified by Hold the Line where eligible, and zero extra protection-side threat. All six Guardian caps still total150; TierII Defender and shared threat/Mana rules unchanged.
+
+**Implementation recommendations, not additional user-approved balance rules:** include the eligible triggering damage packet before terminal release; guard each activation against duplicate release when hard CC, death and expiry coincide; use authoritative causal packet identities and exclude reflection recursively. Resolve exact hard-CC classification using shared status rules. Death-triggered damage must not restore dead actor threat or override shared death/lifecycle eligibility; verify damage attribution and ordering with regression cases. Test uncapped storage under large boss hits, redirected DoT, full mitigation, hard CC, death and coincident terminal events. No gameplay validation claimed. Next: Guardian skill first-unlock levels and exact per-rank gates, starting attributes/growth, advancement mentor/trial. Documentation only.
