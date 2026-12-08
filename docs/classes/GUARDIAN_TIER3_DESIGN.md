@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** Active, Rounds25–31; core mechanics, exact 150 rank gates, global resource scaling, numerical attributes and advancement concept approved. Trial encounter details and implementation remain open.
+**Status:** Active, Rounds25–32; core mechanics, exact rank gates, attributes and advancement direction approved. Boss identity, detailed encounter mechanics and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -963,3 +963,16 @@ User explicitly requires **British English (en-GB)** spelling throughout DiceFre
 ## GUARDIAN-033 — 2026-12-08 Round 31: advancement concept approved
 
 **USER APPROVED:** The Unbroken Shield (option C), a powerful single boss encounter alongside friendly NPCs that periodically threatens allies and tests tanking/positioning/taunts/defensive cooldown management; mentor named exactly Frederik Shineshield in Anvilreach, World 2; group assistance permitted (not solo-only); at least one protected NPC must survive; friendly damage dealers AND healer support the Defender. Preserve existing Defender level60+ eligibility, parent manifestation and separate level1 Guardian advancement with one earned point and zero purchased ranks. Trial uses existing Defender abilities, not future Guardian abilities. Solo with provided NPCs remains intended; no requirement to recruit another player. Existing world-access and advancement transaction rules remain intact. Exact mentor position, boss identity and mechanics, NPC count/stats/AI, player group size/scaling, quest credit, death/retry/extraction and occupancy handling remain open; do not infer new global rules or implement yet. Preserve GUARDIAN-032 final attributes and all approved skill/rank/threat rules. Documentation only; no Unity changes, builds or tests.
+
+
+## GUARDIAN-034 — 2026-12-08 Round 32: encounter decisions and interception mechanic
+
+**USER APPROVED:** Boss identity must fit the biome where trial takes place; exact identity not selected. Three friendly NPCs: ranged Physical DPS, ranged Magical DPS, healer (supersedes proposed melee DPS composition). Retain Crushing Sweep, Execution Protocol and Earthshatter concepts; Armour Breaker remains optional/undecided. Add a boss attack selecting the furthest-away target and attacking towards that target; Defender must physically stand between boss and target to intercept. Exact targeting eligibility, telegraph, projectile/line collision, interception eligibility and damage consequences remain open. No automatic requirement for Armour Breaker. Fixed encounter difficulty regardless of assisting player count; bringing friends intentionally helps. Defender death does not itself fail trial: remaining players/NPCs may finish; credit requires candidate to have dealt damage to boss and/or generated threat against it. All participating eligible Defenders with active quest receive credit subject to this contribution condition and successful encounter (at least one friendly NPC survives). No arbitrary target duration; design encounter first, tune through actual playtesting. Preserve Frederik Shineshield, Anvilreach, Defender60+, parent preservation and new Guardian Lv1. Exact encounter numbers, boss model, reset/occupancy and implementation pending.
+
+**Biome reference:** docs/ANVILREACH_AND_BIOMES_2026-11-25.md describes Coppervein Highlands around Anvilreach, oxidised soil, mineral seams, quarry stone and ore workings. Designer suggestion for later discussion: local mineral-armoured creature rather than generic construct, not user-approved.
+
+**Design workflow:** user requests an optional free-text thoughts/comments field at the end of every design questionnaire, included in submitted response. Apply across future DiceFree design rounds.
+
+**Resource correction to investigate:** 2026-12-08 resource discrepancy: user recalls shared ManaRegen/sec changed to 0.4+0.1*SPR. Verified committed ClassResourceProfile.cs at a6603c33a3e1e63e226105f4001adb2d2b1ccb85 still declares ManaBaseRegeneration=4, ManaRegenerationPerSpirit=.1f, ManaPerIntelligence=5; ActorResourceController composes profile regeneration with flat modifiers and strongest aura. User recollection not yet verified in local workspace/other branches; flag for reconciliation, do not claim 0.4 already implemented or silently modify runtime.
+
+Documentation only. No Unity changes or gameplay tests.
