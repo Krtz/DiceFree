@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** Active, Rounds25–28; core skill and Iron Guard rules approved, first unlocks and early specialisation approved, exact 150 gate proposal audited and pending sign-off; attributes, advancement and implementation remain open.
+**Status:** Active, Rounds25–29; core mechanics and exact 150 rank gates approved; VIT-primary STR-secondary and shared resource scaling approved. Numeric attributes proposed; advancement and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -946,3 +946,10 @@ User explicitly requires **British English (en-GB)** spelling throughout DiceFre
 | Iron Guard | 25 | 12 | 125 | 12, 16, 21, 26, 30, 35, 40, 44, 49, 54, 59, 63, 68, 73, 77, 82, 87, 92, 96, 101, 106, 110, 115, 120, 125 |
 
 **Mathematical audit PASSED:** 150 entries; all requested first gates match; each skill strictly increases; all gates in1..150; for every integer L=1..150 total eligible rank count >= L, so no forced unspent point on an eligible sequential purchase path. Eligible counts at levels1/10/25/50/65/75/100/125/150 = 1/13/36/78/102/114/137/150/150. All eligible by125, all points only by150. Earlier specialisation trades off other ranks, not extra points. No gameplay validation. Preserve GUARDIAN-029 Iron Guard and prior skill balance. Next: exact schedule sign-off, Guardian attributes/HP and growth, mentor/trial. No Unity changes.
+
+
+## GUARDIAN-031 — 2026-12-08 Round 29: exact rank gates, attribute emphasis and global resource scaling approved
+
+**USER APPROVED:** all 150 exact individual rank gates in GUARDIAN-030; VIT primary, STR secondary dedicated tank. User explicitly states HP scaling should be global for all classes, as should Mana, Mana regeneration and HP regeneration, with possible deliberately designed exceptions rather than routine per-class coefficients. Shared current baseline: MaxHP=class baseHP+15*VIT, HPRegen/sec=0.1*VIT (always active, including combat), before applicable modifiers; shared implemented Mana baseline documented in MARKSMAN_IMPLEMENTATION_2026-11-25.md: MaxMana=class baseMana+5*INT, ManaRegen/sec=4+0.1*SPR. Preserve class base pools and ordinary gear/passive/buff modifiers; no new exceptions approved; non-Mana resources retain their own mechanics. Audit legacy class HP overrides and authoring paths before any coordinated runtime migration. This supersedes older casual per-class coefficient tuning guidance; do not silently rebalance existing classes. No runtime edits.
+
+**Verified committed actor assets:** Assets/_DiceFree/Settings/Defender/Defender class.asset: VIT/STR/AGI/INT/SPR bases23/17/7/6/8 (sum61), growth3.2/2.15/0.7/0.58/0.85 (sum7.48), baseHP10, basePDEF9/MDEF6, movement5, HP override flags off. Berserker class.asset bases25/34/10/5/7 (sum81), growth3/6/1.2/0.5/0.8 (sum11.5), baseHP10, PDEF/MDEF0, override flags on but coefficients15/.1 match shared baseline. Marksman approved bases19/10/34/9/11 sum83, growth2/.9/6/1/1.2 sum11.1. **DESIGNER PROPOSAL, not approved:** Guardian bases35/25/9/8/10 (sum87), growth5.5/3.5/0.85/0.65/1.0 (sum11.5), baseHP10, inherited basePDEF9/MDEF6, shared HP coefficients, baseline movement5. At L150 before gear/passives VIT854.5 STR546.5 AGI135.65 INT104.85 SPR159, HP12827.5, HPRegen85.45/s; L1 HP535, regen3.5/s. No unique HP multiplier or Mana pool. Exact stats/baseHP/defences await sign-off. Next: approve numeric attributes and design mentor/trial. No Unity changes or tests.

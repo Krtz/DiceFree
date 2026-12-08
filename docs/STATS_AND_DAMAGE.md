@@ -1811,3 +1811,8 @@ User approves1 engagement threat on valid zero-contribution hostile attempts aga
 ## 2026-12-07 — Shared threat redesign Round 46 handover
 
 Shared threat design interview consolidated. Use [current implementation specification](THREAT_SYSTEM_IMPLEMENTATION_SPEC.md) and [acceptance test matrix](THREAT_SYSTEM_ACCEPTANCE_TESTS.md) for shared rules; [interview history](THREAT_SYSTEM_DESIGN.md) preserves provenance. Preserve approved class balance, flag missing coefficients, do not change Mana, use phased gates and independent provisional decay toggle. Guardian design may resume at Round25. Documentation only; runtime implementation and validation pending.
+
+
+## 2026-12-08 — Global HP and regeneration standard (Guardian Round29)
+
+all 150 exact individual rank gates in GUARDIAN-030; VIT primary, STR secondary dedicated tank. User explicitly states HP scaling should be global for all classes, as should Mana, Mana regeneration and HP regeneration, with possible deliberately designed exceptions rather than routine per-class coefficients. Shared current baseline: MaxHP=class baseHP+15*VIT, HPRegen/sec=0.1*VIT (always active, including combat), before applicable modifiers; shared implemented Mana baseline documented in MARKSMAN_IMPLEMENTATION_2026-11-25.md: MaxMana=class baseMana+5*INT, ManaRegen/sec=4+0.1*SPR. Preserve class base pools and ordinary gear/passive/buff modifiers; no new exceptions approved; non-Mana resources retain their own mechanics. Audit legacy class HP overrides and authoring paths before any coordinated runtime migration. This supersedes older casual per-class coefficient tuning guidance; do not silently rebalance existing classes. No runtime edits. See [Guardian Round29](classes/GUARDIAN_TIER3_DESIGN.md).
