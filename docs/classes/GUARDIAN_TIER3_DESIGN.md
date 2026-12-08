@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** Active, Rounds25–30; core mechanics, exact 150 rank gates, global resource scaling and numerical attributes approved. Advancement and implementation remain open.
+**Status:** Active, Rounds25–31; core mechanics, exact 150 rank gates, global resource scaling, numerical attributes and advancement concept approved. Trial encounter details and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -958,3 +958,8 @@ User explicitly requires **British English (en-GB)** spelling throughout DiceFre
 ## GUARDIAN-032 — 2026-12-08 Round 30: final Guardian attributes approved
 
 **USER APPROVED first-playtest numeric attributes:** VIT/STR/AGI/INT/SPR at class level1 = 35/25/8/6/9 (total83); per additional class level growth = 6/3/0.80/0.7/1 (total11.5). BaseHP100, basePDEF10, baseMDEF7. Use shared global HP and regeneration formulas (GUARDIAN-031), no Guardian-specific coefficients. Preserve baseline movement5m/s, Resolve rules and all six approved skills and 150 exact rank gates. This supersedes GUARDIAN-031 proposed numeric attributes and base pools/defences, not the global resource policy. New level1 manifestation, no accumulated parent stats added. For class level L, attributes=base+(L-1)*growth before modifiers. L1 bare HP625, HP regen3.5/s; L150 VIT929 STR472 AGI127.2 INT110.3 SPR158 (total1796.5), HP14035, HP regen92.9/s. These are arithmetic projections before gear/passives/buffs, not measured gameplay. No new exception to global HP/Mana rules. Remaining design: mentor, location, advancement quest/trial and associated presentation; implementation and tests pending. No Unity changes.
+
+
+## GUARDIAN-033 — 2026-12-08 Round 31: advancement concept approved
+
+**USER APPROVED:** The Unbroken Shield (option C), a powerful single boss encounter alongside friendly NPCs that periodically threatens allies and tests tanking/positioning/taunts/defensive cooldown management; mentor named exactly Frederik Shineshield in Anvilreach, World 2; group assistance permitted (not solo-only); at least one protected NPC must survive; friendly damage dealers AND healer support the Defender. Preserve existing Defender level60+ eligibility, parent manifestation and separate level1 Guardian advancement with one earned point and zero purchased ranks. Trial uses existing Defender abilities, not future Guardian abilities. Solo with provided NPCs remains intended; no requirement to recruit another player. Existing world-access and advancement transaction rules remain intact. Exact mentor position, boss identity and mechanics, NPC count/stats/AI, player group size/scaling, quest credit, death/retry/extraction and occupancy handling remain open; do not infer new global rules or implement yet. Preserve GUARDIAN-032 final attributes and all approved skill/rank/threat rules. Documentation only; no Unity changes, builds or tests.
