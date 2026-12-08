@@ -1185,3 +1185,21 @@ See [Guardian Round36](classes/GUARDIAN_TIER3_DESIGN.md).
 **USER APPROVED:** dungeon name The Forsaken Quarry; accessible to all classes independently of Guardian advancement quest; recommended level60, no enforced minimum level; existing world access rules still apply. All six authored reward items are item level60: Coppervein Bulwark (shield), Quarryforged Blade (one-handed sword), Deepvein Cuirass (chest), Copperheart Pendant (amulet/necklace), Quarrywalkers (feet), Heart of the Highlands (rare ring, sole rare override under normal shared 5% reward flow). Exact stat packages, rarity labels for ordinary offers, equipment eligibility, XP/gold fallback and ordinary boss XP remain open. No player-level scaling. Voluntary self-respawn during combat returns to registered world resurrection point and cannot rejoin the active dungeon; ordinary in-run healer resurrection before self-respawn remains available under shared rules. Individual quest credit for qualifying dead participants who remain in the run preserved; credit/reward treatment for participants voluntarily leaving via self-respawn requires explicit clarification, do not infer new global rules. Guardian quest remains Defender60+ with active quest, contribution and successful clear with >=1 NPC alive; independent dungeon access does not relax class advancement conditions. Preserve all prior approved normal dungeon lifecycle, fixed difficulty, boss/NPC tuning, and asset-dependent boss identity. Existing LOOT_AND_EQUIPMENT.md states exact stat-budget formulas remain open; do not pretend a globally approved level60 budget exists. Next: authored item stats, starter equipment and final handover. Documentation only; no Unity changes or gameplay tests.
 
 See [Guardian Round37](classes/GUARDIAN_TIER3_DESIGN.md).
+
+
+## GUARDIAN-040 — 2026-12-08 Round 38: Forsaken Quarry final reward values approved
+
+**USER APPROVED:** all items item level60. Five normal offers Uncommon; Heart of the Highlands Rare and sole 5% reward override. Standard weapon-family compatibility for sword/shield; chest, amulet, feet and ring unrestricted by class.
+
+| Item | Slot | Rarity | Approved bonuses |
+|---|---|---|---|
+| Coppervein Bulwark | Shield | Uncommon | VIT25, PDEF60, MDEF30 |
+| Quarryforged Blade | One-handed sword | Uncommon | STR15, VIT30, basic attack damage35 |
+| Deepvein Cuirass | Chest | Uncommon | VIT30, STR10, PDEF40, MDEF15 |
+| Copperheart Pendant | Amulet | Uncommon | INT25, SPR25, MDEF30 |
+| Quarrywalkers | Feet | Uncommon | AGI20, VIT15, movement speed+5% |
+| Heart of the Highlands | Ring | Rare | All five primary attributes15 each, PDEF30, MDEF30, +3% Fire and Metal damage/heal/shield |
+
+User's explicit free-text correction supersedes the earlier ring field: REMOVE flat +3 HP/sec; add +3% increased Metal and Fire damage/heal/shield. **Designer interpretation pending confirmation:** outgoing matching elemental damage, healing and created shield capacity each +3%, no penetration, resistance, incoming healing, element conversion or shield absorption-efficiency change. Follow shared stacking/ordering; verify actual runtime support rather than assert it exists; implement reusable modifier channels if needed once authorised. Boss XP3300; reward-room alternative 3000 XP AND 1000 gold instead of an item; preserve shared normal reward distribution and private reward room. No guaranteed separate equipment drop. Voluntary self-respawn/departure forfeits quest completion and reward room access even if others later win; dead qualifying participants who remain retain eligibility. No changes to earned ordinary boss XP rules. All previous Guardian class and dungeon approvals remain intact. Next starter equipment, class presentation and consolidated implementation handover. No Unity changes or gameplay tests.
+
+See [Guardian Round38](classes/GUARDIAN_TIER3_DESIGN.md).
