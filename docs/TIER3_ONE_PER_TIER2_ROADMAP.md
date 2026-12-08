@@ -691,3 +691,18 @@ See [Guardian Round33](classes/GUARDIAN_TIER3_DESIGN.md).
 **USER APPROVED first-playtest values:** boss basic attack interval2s, raw damage reference1x. Crushing Sweep: frontal Physical cone90 degrees, reach5m, telegraph1s, cooldown10s, raw2x basic. Execution Protocol: targeted interruptible attack against vulnerable NPC, cast3s, cooldown25s, raw6x basic; retain previously proposed interrupt and successful ordinary taunt suppression interaction. Earthshatter: boss-centred Physical AoE radius6m, telegraph2s, cooldown18s, raw3x basic. Piercing Strike: instantaneous interception line total width2m, telegraph3s, cooldown25s, raw5x basic; preserve GUARDIAN-035 furthest eligible player/NPC selection, tracking until release, first eligible intersecting combatant only, any eligible player/NPC may intercept, explicitly uninterruptible and taunt-ignoring. Boss Tenacity50%; apply shared rules without special global changes. Friendly NPCs attempt to avoid ordinary telegraphed AoEs but rely on players for Execution Protocol/Piercing Strike protection. No Armour Breaker. Boss identity remains contingent on suitable existing assets and biome. Preserve fixed difficulty, group assistance, candidate contribution and survival requirements. No arbitrary encounter duration. Actual boss HP/basic damage/defences, NPC stats, attack damage schools where not established, scheduling, lifecycle and exact targeting edge cases remain open. No Unity changes or gameplay tests.
 
 See [Guardian Round34](classes/GUARDIAN_TIER3_DESIGN.md).
+
+
+## GUARDIAN-037 — 2026-12-08 Round 35: trial actor statistics and combat behaviour approved
+
+**USER APPROVED first-playtest tuning:** boss level60, HP50000, basic raw damage350, PDEF150, MDEF150, movement4m/s; preserve Tenacity50%, basic attack interval2s, fixed difficulty regardless of party size, no imposed encounter duration. Derived raw attack reference values: basic350, Crushing Sweep700, Execution Protocol2100, Earthshatter1050, Piercing Strike1750. Preserve GUARDIAN-036 exact geometry, telegraphs, cooldowns and approved interception rules.
+
+| Friendly NPC role | Max HP | PDEF | MDEF | Raw damage/healing per action | Interval seconds |
+|---|---:|---:|---:|---:|---:|
+| Ranged Physical DPS | 3000 | 60 | 30 | 150 damage | 2 |
+| Ranged Magical DPS | 2500 | 30 | 60 | 200 damage | 2 |
+| Healer | 2500 | 45 | 45 | 500 healing | 4 |
+
+Healer selects living ally with lowest HP percentage. NPC resources unlimited for this encounter only; no global resource change. Execution Protocol selects a random living friendly NPC, superseding vulnerable/lowest HP preference. Piercing Strike damage school to be decided according to actual chosen creature and suitable assets/animations; do not lock Physical or Magical Metal now. Independent boss ability cooldowns, only one special cast at a time; no simultaneous special cast overlaps or mandatory repeating rotation. Preserve ordinary AoE avoidance for NPCs and their reliance on players for Execution Protocol and Piercing Strike. Theoretical combined uninterrupted NPC raw DPS175, healing125/sec; not measured throughput. Do not silently add an arbitrary duration, new damage coefficients or global mana exceptions. Previously proposed zero passive boss HP regen was not separately confirmed by this submission; clarify if needed, retaining shared reset rules. Remaining design: entry/instance occupancy, player death/retry/extraction, quest credit persistence, invalid-target/obstruction and scheduling edge cases, equipment/presentation/asset selection. All previous approved Guardian class mechanics, stats and rank gates unchanged. Documentation only; no Unity changes or gameplay tests.
+
+See [Guardian Round35](classes/GUARDIAN_TIER3_DESIGN.md).
