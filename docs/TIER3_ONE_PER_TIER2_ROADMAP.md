@@ -677,3 +677,10 @@ See [Guardian Round31](classes/GUARDIAN_TIER3_DESIGN.md).
 Documentation only. No Unity changes or gameplay tests.
 
 See [Guardian Round32](classes/GUARDIAN_TIER3_DESIGN.md).
+
+
+## GUARDIAN-035 — 2026-12-08 Round 33: interception mechanics and boss roster approved
+
+**USER APPROVED:** Coppervein Elemental is a suggested working boss concept ONLY, expressly contingent on what suitable assets Codex finds in the existing library. Final creature identity/model must fit the local biome; do not mandate this name, model, or a new asset purchase. Preserve the approved Anvilreach mentor Frederik Shineshield and The Unbroken Shield quest. Interception attack is an instantaneous line, not a physical charge or travelling projectile: select furthest living eligible player or friendly NPC regardless of role (including primary aggro if furthest); track that selected target until release, then resolve the line against the first eligible intersecting combatant only. Any eligible player or friendly NPC can intercept, no Defender/Guardian-only restriction. Explicitly uninterruptible and taunt-ignoring encounter mechanic. Remove Armour Breaker; roster is Crushing Sweep, Execution Protocol, Earthshatter, and interception line attack (final name pending). No forced charge movement. Preserve fixed difficulty, group assistance, three NPC roles, survival and candidate contribution/credit rules from GUARDIAN-034. Exact line width, range, telegraph time, damage, cooldown, obstruction/invalid-target handling and other boss ability values remain unapproved. No arbitrary target fight duration. Asset selection deferred to implementation. Continue detailed mechanics and encounter lifecycle. Include optional free-text comments at the end of each questionnaire. Documentation only; no Unity changes or gameplay tests.
+
+See [Guardian Round33](classes/GUARDIAN_TIER3_DESIGN.md).

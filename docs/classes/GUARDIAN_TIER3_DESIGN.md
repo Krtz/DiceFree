@@ -2,7 +2,7 @@
 
 **Started:** 2026-11-27
 **Branch:** `feat/verdant-wilds`
-**Status:** Active, Rounds25–32; core mechanics, exact rank gates, attributes and advancement direction approved. Boss identity, detailed encounter mechanics and implementation remain open.
+**Status:** Active, Rounds25–33; core mechanics, exact rank gates, attributes and advancement direction approved, four boss ability concepts and interception targeting approved; exact encounter values, asset selection and implementation remain open.
 **Sources:** [Defender Tier II design](DEFENDER_TIER2_DESIGN.md), [One-per-Tier-II coverage roadmap](../TIER3_ONE_PER_TIER2_ROADMAP.md), [Class progression](../CLASS_PROGRESSION.md), [Tier II original concepts](../TIER2_CORE_CLASSES_DESIGN_V01.md).
 
 ## GUARDIAN-001 — User selected Defender -> Guardian as next Tier III design (2026-11-27)
@@ -976,3 +976,8 @@ User explicitly requires **British English (en-GB)** spelling throughout DiceFre
 **Resource correction to investigate:** 2026-12-08 resource discrepancy: user recalls shared ManaRegen/sec changed to 0.4+0.1*SPR. Verified committed ClassResourceProfile.cs at a6603c33a3e1e63e226105f4001adb2d2b1ccb85 still declares ManaBaseRegeneration=4, ManaRegenerationPerSpirit=.1f, ManaPerIntelligence=5; ActorResourceController composes profile regeneration with flat modifiers and strongest aura. User recollection not yet verified in local workspace/other branches; flag for reconciliation, do not claim 0.4 already implemented or silently modify runtime.
 
 Documentation only. No Unity changes or gameplay tests.
+
+
+## GUARDIAN-035 — 2026-12-08 Round 33: interception mechanics and boss roster approved
+
+**USER APPROVED:** Coppervein Elemental is a suggested working boss concept ONLY, expressly contingent on what suitable assets Codex finds in the existing library. Final creature identity/model must fit the local biome; do not mandate this name, model, or a new asset purchase. Preserve the approved Anvilreach mentor Frederik Shineshield and The Unbroken Shield quest. Interception attack is an instantaneous line, not a physical charge or travelling projectile: select furthest living eligible player or friendly NPC regardless of role (including primary aggro if furthest); track that selected target until release, then resolve the line against the first eligible intersecting combatant only. Any eligible player or friendly NPC can intercept, no Defender/Guardian-only restriction. Explicitly uninterruptible and taunt-ignoring encounter mechanic. Remove Armour Breaker; roster is Crushing Sweep, Execution Protocol, Earthshatter, and interception line attack (final name pending). No forced charge movement. Preserve fixed difficulty, group assistance, three NPC roles, survival and candidate contribution/credit rules from GUARDIAN-034. Exact line width, range, telegraph time, damage, cooldown, obstruction/invalid-target handling and other boss ability values remain unapproved. No arbitrary target fight duration. Asset selection deferred to implementation. Continue detailed mechanics and encounter lifecycle. Include optional free-text comments at the end of each questionnaire. Documentation only; no Unity changes or gameplay tests.
