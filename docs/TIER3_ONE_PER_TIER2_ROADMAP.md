@@ -858,3 +858,23 @@ See [Bishop Round9](classes/PRIEST_TIER3_DESIGN.md).
 **USER BALANCE DIRECTION:** increase Greater Holy Light Mana cost a bit; exact new endpoints/increments not selected. Current approved25->181 remains recorded baseline pending next numerical approval, not final desired tuning. Mana-intensive healing is intentional: sustained healing must be limited by resource economy so encounters cannot simply be healed through indefinitely, and equipment progression must materially improve healer strength. Do not treat inability to spam every spell on cooldown indefinitely as an automatic defect or create healer-specific global Mana formulas. Audit actual affordable casts, effective healing, gear progression and sustained Mana after attributes chosen. Next propose moderate Holy Light Mana increase, first unlocks and rank gate distribution; exact150 gate schedule requires approval. Parent Priest unchanged. No Unity changes or gameplay tests. Include optional comments field.
 
 See [Bishop Round10](classes/PRIEST_TIER3_DESIGN.md).
+
+
+## PRIEST-T3-011 — 2026-12-09 Round 11: Mana and Radiance revisions, exact rank-gate calculation
+
+**USER APPROVED:** Greater Holy Light Mana30 at rank1 to404 at rank35, linear Mana=30+11*(r-1), supersedes all previous Holy Light Mana endpoints; other potency, CD, casting and double-hit mechanics unchanged. Empowered Divine Radiance four pulses at 0/1/2/3s each30% normal raw potency (120% combined per recipient present throughout), supersedes25%/100%; same fixed ground area, instant empowerment, Mana35+20*(r-1), ordinary cast and other mechanics unchanged. Max-rank four ordinary costs404/615/755/265; combined2039; theoretical cooldown-only demand 404/6+615/15+755/15+265/20=171.9167 Mana/s before Revive, excluding cast scheduling and downtime. Mana-limited healing intentional.
+
+**USER APPROVED:** first/final gates as below and early-specialisation evenly distributed progression. **Designer-calculated exact gate arrays await explicit sign-off**, using a+floor((r-1)*(b-a)/(N-1)); one point per class level1..150, zero free ranks, sequential purchase and available point constraints. Divine Grace and Greater Holy Light both eligible at level1, but only one earned point. Rank0 no Grace aura/empowerment; choosing passive first may leave only basic attacks until active learned.
+
+| Skill | Cap | First | Last | Exact eligibility levels in rank order |
+|---|---:|---:|---:|---|
+| Greater Holy Light | 35 | 1 | 70 | 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 70 |
+| Divine Grace | 25 | 1 | 85 | 1, 4, 8, 11, 15, 18, 22, 25, 29, 32, 36, 39, 43, 46, 50, 53, 57, 60, 64, 67, 71, 74, 78, 81, 85 |
+| Divine Radiance | 30 | 6 | 100 | 6, 9, 12, 15, 18, 22, 25, 28, 31, 35, 38, 41, 44, 48, 51, 54, 57, 61, 64, 67, 70, 74, 77, 80, 83, 87, 90, 93, 96, 100 |
+| Prayer of Restoration | 30 | 12 | 110 | 12, 15, 18, 22, 25, 28, 32, 35, 39, 42, 45, 49, 52, 55, 59, 62, 66, 69, 72, 76, 79, 82, 86, 89, 93, 96, 99, 103, 106, 110 |
+| Purify | 25 | 8 | 125 | 8, 12, 17, 22, 27, 32, 37, 42, 47, 51, 56, 61, 66, 71, 76, 81, 86, 90, 95, 100, 105, 110, 115, 120, 125 |
+| Revive | 5 | 10 | 120 | 10, 37, 65, 92, 120 |
+
+Mathematical audit PASSED: 150 total entries, each skill strictly increasing, exact endpoints, all within1..150; every class level1..150 total eligible >= earned points. Milestones levels1/5/10/12/25/50/60/70/85/100/110/120/125/150 eligible2/5/12/17/38/77/93/110/126/141/146/149/150/150. All eligible by125, points earned by150. No gameplay validation. Next exact gate signoff, starting attributes and growth, base Mana/HP/defences, resource audit. Parent documented provisional VIT/STR/AGI/INT/SPR12/5/6/11/18, growth1.5/.5/.75/1.5/3; not verified runtime asset. Current committed ClassResourceProfile.cs verified shared Mana max=base+5*INT, regen=4+.1*SPR; prior user recollection .4 baseline unresolved, no change authorised. No Unity changes. Include optional comments field.
+
+See [Bishop Round11](classes/PRIEST_TIER3_DESIGN.md).
