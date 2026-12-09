@@ -1,0 +1,35 @@
+# Bishop — acceptance test checklist
+2026-12-09 | NOT EXECUTED. Design checklist, not evidence. Record test ID, build SHA, expected/actual, pass/fail, logs and manual multiplayer evidence. Reference BISHOP_IMPLEMENTATION_SPEC.md and shared threat suite.
+
+- [ ] ADV-01: Priest59 denied, eligible60+ succeeds after prayer/7500/return; standard world access preserved
+- [ ] ADV-02: Separate Bishop Lv1 point1 all ranks0, parent unchanged; compatible staff/gear retained, no starter grant even empty slots; atomic rollback and repeated turn-in safe
+- [ ] ADV-03: Class catalogue, preview, portrait, dev room, tooltips, save/manifestation switching; asset/model choices documented and lore review pending
+- [ ] GATE-01: Compare all150 literal gates; verify sequential purchase, point budget at every level, level1 Grace/Holy Light choice and no free ranks; all by125
+- [ ] GATE-02: Verify attributes at1/150, fractional growth, base HP/Mana/defences, global regen, Physical non-elemental SPR basic attack and no basic Grace
+- [ ] GATE-03: Audit120 fixed-cost ranks at earliest eligibility; test insufficient current Mana, modifiers and rank changes; no new global Mana override
+- [ ] GRACE-01: Rank0 no aura/empowerment; capacity bands10/9/8/7/6/5/4; .75pp Light resistance per rank up to18.75, radius12m, self/allies and strongest same identity
+- [ ] GRACE-02: Ordinary successful damage/full overheal +1, partial effective +2, zero-overheal +3; single best award across multi-hit/recipient cast, no extra award
+- [ ] GRACE-03: Full meter next eligible spell auto-empowered, consumes all only on successful commit; empowered zero generation; failed/interrupted/cancelled no spend; concurrency/overflow no duplicate
+- [ ] GRACE-04: No decay in/out combat, load reset; document death-alone behavior; Revive +1 on success but never consumes; no passive aura threat; shared resistance increases matching incoming heal and reduces matching damage
+- [ ] HOLY-01: All endpoints and intermediate formula, Mana30->404, CD12->6, cast2->1.5, range20, ally/self/enemy
+- [ ] HOLY-02: Empowered instant same target full potency at0/1s, one payment, separate valid resolution, no retarget when dead; persists after caster death and later CC, no new Grace
+- [ ] RAD-01: Ground range12, radius3->8, potency/Mana35->615/CD25->15/cast2->1 formulas; one normal pulse, simultaneous friendly/hostile unlimited targets
+- [ ] RAD-02: Empowered instant four .30P pulses at0/1/2/3 fixed location, 120% raw if all hit, entering/leaving area changes recipients, no extra Mana/Grace; caster death persists
+- [ ] PRAYER-01: Endpoints potency/Mana30->755, cast2->1, CD25->15, initial range12, normal radius5->12, empowered7.5->18; .1s hop and milestones1/7/13/19/25/30
+- [ ] PRAYER-02: Wounded ally lowest HP% then enemies then healthy ally fallback; per-hop LOS and current eligibility, deterministic ties documented, chain terminates if exhausted
+- [ ] PRAYER-03: Normal no revisits and multiplicative .9; empowered full potency max2 hits each with intervening recipient, no consecutive same target; one normal best-heal Grace award, empowered none; committed chain persists on death
+- [ ] PURIFY-01: Exact potency, Mana25->265, CD35->20, cast1.5->.5, range12, removal ranks1/13/25; normal weak single target
+- [ ] PURIFY-02: Empowered instant strong radius3->6 mixed allegiance, full potency each, no undispellable effects; confirm area cap convention
+- [ ] PURIFY-03: Oldest eligible effect first, whole stacks unless authored exception, cleanse/dispel before heal/damage; no removable effects still valid, no extra dispel threat/Grace
+- [ ] REVIVE-01: Eligible fallen party member, strict >50% start Mana, range15+LOS, casts6->4, CD60->50, consumes100->80% current on success; restores15->25% HP/Mana under shared sickness
+- [ ] REVIVE-02: Interrupt/cancel no Mana/Grace loss and cooldown refunded; full Grace not consumed, success +1; invalid targets/repeated simultaneous resurrection atomic
+- [ ] LIFE-01: All committed delayed effects persist through caster death, movement/new spell/CC, but not destroyed instances; no dead threat restoration, no duplicate proc/payment; invalid target and snapshot rules documented
+- [ ] LIFE-02: Shared crit, elemental resistance, damage/heal threat .5 effective healing, no overheal or ordinary dispel/aura threat; support routing and resurrection handling match shared threat suite
+- [ ] QUEST-01: Seraphina in Willowford starts Priest60+ quest; statue prayer unlocks objective, no credit before prayer; preferred Steamroot Vale or reviewed asset-dependent placement
+- [ ] QUEST-02: Actual HP restored from own Priest spell self/ally/NPC, normal/empowered direct/periodic/multi-target, Revive actual HP; credit both worlds and dungeons regardless origin of genuine missing HP
+- [ ] QUEST-03: Exclude overheal, other healer, other class, potion, passive regen, healing services, shield, Development Room, artificial training targets; no quest-only patient requirement
+- [ ] QUEST-04: Save phases/count across death/reload/world switch/class switch; preserve but no new other-class healing credit; replay/duplicate event safe; cap7500 and not automatically advance before statue return
+- [ ] QUEST-05: Return directly to statue grants separate Bishop, no mentor return; no new gear, no dungeon reward; repeated interactions and crash/reconnect atomic; asset review evidence and lore-neutral placeholder only until approved
+- [ ] PLAY-01: Test genuine solo Priest pilgrimage and shared-world/dungeon healing credit in real multiplayer, including resurrection and disconnect
+- [ ] PLAY-02: Test Bishop early and max-level with representative gear and encounter damage; log effective healing/overheal/Mana depletion, avoid claiming mathematical upper bound measured
+- [ ] PLAY-03: Build/compile and shared class/quest/save/death/threat regressions; record SHA, evidence, remaining technical choices, model screenshots and lore blocker; no unrelated Mana/parent changes
